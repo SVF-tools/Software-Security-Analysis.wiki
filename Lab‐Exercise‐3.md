@@ -12,7 +12,7 @@ $tree Lab-Exercise-3
 
 If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
 
-[[https://raw.githubusercontent.com/yuleisui/Software-Security-Analysis/images/GitPull.png|width=600px]]
+[[https://raw.githubusercontent.com/SVF-tools/Software-Security-Analysis/images/GitPull.png|width=600px]]
 
 Make sure to [switch your program to `AEMgr`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 

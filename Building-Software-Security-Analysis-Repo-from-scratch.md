@@ -65,7 +65,7 @@ $ cd ..
 This part is applicable to both Ubuntu/Debian and MacOS. 
 Grab the Software-Security-Analysis sources.
 ```
-$ git clone https://github.com/yuleisui/Software-Security-Analysis
+$ git clone https://github.com/SVF-tools/Software-Security-Analysis
 $ cd Software-Security-Analysis
 ```
 
@@ -115,7 +115,7 @@ VSCode is a source-code editor. This part is applicable to both Ubuntu/Debian an
 
   - Install the necessary extensions for C/C++ development in VSCode, like the Microsoft C/C++ extension for IntelliSense, debugging, and code browsing.
 
-![step6](https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/1.png)
+![step6](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/1.png)
 
 6. **Setup VSCode CMake build**
     - Guide on how to set up the CMake build system within VSCode, including configuring tasks and launch JSON files for building and debugging.
@@ -180,7 +180,7 @@ And for `launch.json`, we need to change the `gdb` to `lldb` as the follwoing.
 ```
 
 Then Click `Run And Debug` and click the triangle button to start the build process.
-![step10](https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/2.png)
+![step10](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/2.png)
 
 If success you can see the following output from the `DEBUG CONSOLE`.
-![step10-2](https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/3.png)
+![step10-2](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/Building-Software-Security-Analysis-Repo-from-scratch/3.png)

@@ -23,7 +23,7 @@ $tree Assignment-2
 
 If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Assignment%E2%80%902/GitPull.png|width=600px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/Assignment%E2%80%902/GitPull.png|width=600px]]
 
 Make sure to [switch your program to `assign-2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
