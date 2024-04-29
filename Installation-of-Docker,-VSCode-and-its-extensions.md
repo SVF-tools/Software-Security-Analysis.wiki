@@ -31,10 +31,7 @@
 
 #### Step2: Create and run a container of the image: 
 
-- Windows X86_64, Mac X86_64, Ubuntu Linux x86_64: `docker run -itd svftools/software-security-analysis:latest /bin/bash`
-
-- Mac Apple (ARM M1-M3 chips): `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
-
+`docker run -itd svftools/software-security-analysis /bin/bash`
 
 [[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Installation-of-Docker%2C-VSCode-and-its-extensions/pullDockerImage.png|width=400px]]
 
