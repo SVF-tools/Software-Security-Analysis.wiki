@@ -25,17 +25,16 @@
 ### 1.2 Pull the pre-built image in Docker hub
 #### Step1: Enter the command in cmd or terminal (shortcut to open a terminal: Ctrl+`):  
 
-- Windows, Mac, Linux x86_64`docker pull svftools/software-security-analysis:latest` 
+- Windows X86_64, Mac X86_64, Ubuntu Linux x86_64: `docker pull svftools/software-security-analysis:latest` 
 
-- Mac Apple Silicon: `docker pull svftools/software-security-analysis:latest-aarch64` 
+- Mac Apple (ARM M1-M3 chips): `docker pull svftools/software-security-analysis:latest-aarch64` 
 
 #### Step2: Create and run a container of the image: 
 
-- Mac & Linux x86_64: `docker run -itd svftools/software-security-analysis:latest /bin/bash`
+- Windows X86_64, Mac X86_64, Ubuntu Linux x86_64: `docker run -itd svftools/software-security-analysis:latest /bin/bash`
 
-- Mac Apple Silicon: `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
+- Mac Apple (ARM M1-M3 chips): `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
 
-- Windows: `docker run -itd svftools/software-security-analysis:latest `
 
 [[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/Installation-of-Docker%2C-VSCode-and-its-extensions/pullDockerImage.png|width=400px]]
 
