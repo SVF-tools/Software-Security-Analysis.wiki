@@ -14,12 +14,12 @@
 - Extension(1): Docker extension
   - Search for `docker` to filter results and select Docker extension authored by Microsoft.
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=400px]]
 
 - Extension(2): Remote Containers extension
   - Search for `dev container` to filter results and select extension authored by Microsoft.
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
 
 ----
 ### 1.2 Pull the pre-built image in Docker hub
@@ -35,7 +35,7 @@
 
 - Mac ARM (M1-M3 chips): `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
 
 #### For further reading and using Docker: [Build docker image of the Software-Security-Analysis project using Dockerfile](https://github.com/SVF-tools/Teaching-Software-Analysis/wiki/Other-ways-to-build-docker-image-of-SVF-example-project) 
@@ -45,16 +45,16 @@
 
 Right click the container item and select 'Attach to Visual Studio Code'
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
 
 #### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Teaching-Software-Analysis`
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
 
 -----
 ### 1.4 Install/Enable C/C++ extension in container
 #### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 #### - Search for `C/C++ ` and select Docker extension authored by Microsoft.
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=400px]]
 
 ----
 # 2. Run and debug your program
@@ -62,9 +62,9 @@ Right click the container item and select 'Attach to Visual Studio Code'
 - SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/SVF-Teaching/blob/main/HelloWorld/hello.cpp)
 - More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/debug-new2.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new2.png|width=400px]]
 
 ## 2.1 Switching programs
 
