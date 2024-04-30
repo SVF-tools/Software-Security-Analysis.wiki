@@ -12,7 +12,7 @@ $tree Assignment-3
 
 Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/Assignment%E2%80%903/Update.png|width=600px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 ## 2. Assignment 3 coding task
 
 ### 2.1 write updateStateOnGep and updateStateOnStore
