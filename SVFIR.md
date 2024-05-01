@@ -14,7 +14,7 @@ SVFIR/
 ## 1. Get the latest code template
 #### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template.
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
 ## 2. LLVM IR Generation
 #### * Use `control + ~` to call out command line
@@ -53,13 +53,13 @@ launch.json in order to run and debug
 
 - Open the dot file under, for example, `/home/SVF-tools/Teaching-Software-Verification/SVFIR/example.ll.icfg.dot` which is the ICFG of the program and call out the command palette
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/hviz_0.png|width=650px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/hviz_0.png|width=650px]]
 
 - Enter `Graphviz` and select `Interactive Preview (beside)
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/hviz_1.png|width=650px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/hviz_1.png|width=650px]]
 
 - You will see the ICFG on the right hand side
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/hviz_2.png|width=650px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/hviz_2.png|width=650px]]
 
