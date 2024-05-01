@@ -1,5 +1,5 @@
 ## Contents
-|#|Slides|Reading Material|Lab exercise|Assignment|
+|#|Slides|Reading Material|Lab Exercise|Assignment|
 |-|------|---------------------|---------------------|--------|
 |0| Configure Programming Environment using VSCode and Docker|[Configure IDE](Installation-of-Docker,-VSCode-and-its-extensions)| | |
 |1| Lecture: [Course Overview and Introduction](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.intro.pdf) <br>Lab: [C++ programming practices and vulnerabilities](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.lab-cpp.pdf) |  | | |
