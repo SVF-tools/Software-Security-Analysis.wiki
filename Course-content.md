@@ -10,7 +10,7 @@
 |6| Study Break | |||
 |7| Lecture: Code Verification using Symbolic Execution<br>Lab: Automated code assertion verification using Z3|||[Assignment2](Assignment%E2%80%902)|
 |8| Lecture: Abstract Interpretation Foundations<br>Lab: Basic concepts and examples |  |||
-|9| Lecture: Code Verification using Abstract Interpretation<br>Lab: Manual assertion-based verification using Z3 | <br>[SVF-AE-APIs](Abstract-Interpretation-APIs) | <br>[Lab-exercise-3](Lab%E2%80%90exercise%E2%80%903)| |
+|9| Lecture: Code Verification using Abstract Interpretation<br>Lab: Manual assertion-based verification using Z3 | <br>[SVF-AE-APIs](Abstract-Interpretation-APIs) | <br>[Lab-exercise-3](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Lab-Exercise-3)| |
 |10| Lecture: Buffer Overflow Detection using Abstract Interpretation<br>Lab: Implementation and testing |  | |<br>[Assignment-3](Assignment%E2%80%903)|
 
 
