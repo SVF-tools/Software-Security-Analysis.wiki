@@ -5,6 +5,28 @@ $tree Assignment-3
 ├── Assignment-3.cpp
 ├── Assignment-3.h
 ├── CMakeLists.txt
+└── Tests
+    ├── CMakeLists.txt
+    ├── ae
+    │   ├── test1.c
+    │   ├── test1.ll    
+    │   ├── test2.c
+    │   ├── test2.ll
+    │   ├── test3.c
+    │   ├── test3.ll
+    │   ├── test4.c
+    │   ├── test4.ll
+    │   ├── test5.c
+    │   ├── test5.ll
+    │   ├── test6.c
+    │   └── test6.ll
+    ├── buf
+    │   ├── test1.c
+    │   ├── test1.ll
+    │   ├── test2.c
+    │   └── test2.ll
+    └── test-ae.cpp
+
 ```
 
 ## 1. Get the latest code template

@@ -3,8 +3,20 @@
 $tree Assignment-1
 ├── Assignment-1.cpp
 ├── Assignment-1.h
-├── Test1.cpp
 ├── CMakeLists.txt
+├── SrcSnk.txt
+└── Tests
+    ├── CMakeLists.txt
+    ├── test-icfg.cpp
+    ├── test-pta.cpp
+    ├── test-taint.cpp
+    └── testcases
+        └── trav
+            ├── test1.c
+            ├── test1.ll
+            ├── test2.c
+            └── test2.ll
+
 ```
 
 ## * You need to update the docker image with the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
