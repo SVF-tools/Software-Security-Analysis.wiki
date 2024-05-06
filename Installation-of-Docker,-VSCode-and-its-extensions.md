@@ -22,7 +22,7 @@
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
 
 ----
-### 1.2 Pull the pre-built image in Docker hub
+### 1.2 Pull and load the pre-built image from Docker hub (or [build from scratch](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch))
 #### Step1: Enter the command in cmd or terminal (shortcut to open a terminal: Ctrl+`):  
 
 - Mac X86_64, Windows X86_64, Ubuntu Linux x86_64: `docker pull svftools/software-security-analysis:latest` 
@@ -38,16 +38,13 @@
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
 
-#### For further reading and using Docker: [Build docker image of the Software-Security-Analysis project using Dockerfile](https://github.com/SVF-tools/Teaching-Software-Analysis/wiki/Other-ways-to-build-docker-image-of-SVF-example-project) 
-
------
-### 1.3 Load Docker container in VSCode 
+#### Step3: Load Docker container in VSCode 
 
 Right click the container item and select 'Attach to Visual Studio Code'
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
 
-#### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Teaching-Software-Analysis`
+#### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Software-Security-Analysis`
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
 
 -----
@@ -59,7 +56,7 @@ Right click the container item and select 'Attach to Visual Studio Code'
 ----
 # 2. Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
-- SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/SVF-Teaching/blob/main/HelloWorld/hello.cpp)
+- SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp)
 - More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]

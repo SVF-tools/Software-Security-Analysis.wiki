@@ -44,11 +44,11 @@ In Assignment-3.cpp we provide implementations such as `updateStateOnAddr`, `upd
 - This task is to implement `StoreStmt` and `GepStmt`. `UpdateStateOnStore` and `updateStateOnGep` need to be implemented. The purpose of the `updateStateOnStore` function is to save the Value of RHS to the state of LHS on `postAbstractTrace`. It should be noted that RHS Var is `IntervalValue` and
 `AddressValue` has two situations. The purpose of the `updateStateOnGep` function is to obtain the virtual address with the offset added to the base pointer based on the base pointer and offset of the RHS to save the state of the LHS on `postAbstractTrace`.
 
-## 2.2 fulfill handleCycle
+## 2.2 Implement handleCycle
 
-In the `handleCycle` function, we need to add widen and narrow logic to enable handleCycle to operate under a very large loop bound (such as `for i = 0; i < 10000; ++i`) after several iterations. Exit the loop and get the correct i value.
+In the `handleCycle` function, we need to add widening and narrowing logic to enable handleCycle to operate under a large loop bound (such as `for i = 0; i < 10000; ++i`) after several iterations. Exit the loop and get the correct i value.
 
-## 2.3 implement buffer flow detection
+## 2.3 Implement buffer flow detection
 In this task, we need to implement the two functions `recordObjSizeOnAddr` and `detectBufOverflowOnGep`. Among them, the function of recordObjSizeOnAddr function is to record the allocated byte size in each `AddrStmt`. The function of `detectBufOverflowOnGep` is to update the effective length of Var corresponding to each `GepStmt`. If an out-of-bounds error occurs, you need to throw `Assign3Exception` and call the `addBugToReporter` function to record the bug into the final report.
 
 Submit Assignment-3.cpp to canvas. Your implementation will be evaluated against our 60 internal tests. You will get the full marks if your code can pass them all. Unfortunately, our internal tests are publicly available. Here, we only provided limited test cases in Test3.cpp. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.

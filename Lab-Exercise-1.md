@@ -8,7 +8,7 @@ $tree Lab-Exercise-1
 ```
 
 ## * You need to update the docker image with the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
-## 1. Lab 1 coding task
+## 1. Lab-Exercise-1 coding task
 
 - Implement methods `printPath` and `DFS` of class `GraphTraversal` in [`GraphTraversal.cpp`](../blob/main/Lab-Exercise-1/GraphTraversal.cpp). 
 - Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)

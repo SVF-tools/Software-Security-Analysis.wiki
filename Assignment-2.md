@@ -9,11 +9,11 @@ $tree Assignment-2
     ├── test-sse.cpp
     └── testcases
         └── sse
-            ├── test1.bc
+            ├── test1.ll
             ├── test1.c
-            ├── test2.bc
+            ├── test2.ll
             ├── test2.c
-            ├── test3.bc
+            ├── test3.ll
             └── test3.c
 
 
