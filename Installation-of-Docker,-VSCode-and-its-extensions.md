@@ -44,7 +44,7 @@ Right click the container item and select 'Attach to Visual Studio Code'
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
 
-#### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Teaching-Software-Analysis`
+#### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Software-Security-Analysis`
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
 
 -----
