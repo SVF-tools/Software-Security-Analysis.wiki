@@ -10,7 +10,7 @@ $tree Lab-Exercise-2
 
 ```
 ## 1. Get the latest Lab-Exercise-2 code template
-#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
+#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before coding.
 
 If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
 
@@ -23,7 +23,7 @@ Make sure to [switch your program to `z3mgr`](Installation-of-Docker,-VSCode-and
 2. Pass the test without any assertion by [`test.cpp`](../blob/main/Assignment-3/Test3.cpp). 
 3. Submit `Z3Mgr.cpp` to canvas.  Your implementation will be evaluated against our 7 internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test0()` in `Test3.cpp` as an example to help get started. 
 
-#### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
+#### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
 ## 3. Visualize ICFG and Debugging
