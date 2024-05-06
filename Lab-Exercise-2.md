@@ -26,3 +26,20 @@ Make sure to [switch your program to `z3mgr`](Installation-of-Docker,-VSCode-and
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
+## 3. Debug
+If you try to check the value of z3Expr, you can use `to_string()` to see the value. For example,
+
+```
+#include <iostream>
+#include <z3++.h>  
+
+int main() {
+    z3::context c;
+    z3::expr x = c.int_const("x");
+    z3::expr y = c.int_const("y");
+    z3::expr formula = x > y;
+    std::string expr_as_string = formula.to_string();
+    std::cout << "The expression is: " << expr_as_string << std::endl;
+    return 0;
+}
+```
