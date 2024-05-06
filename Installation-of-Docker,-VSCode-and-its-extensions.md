@@ -1,7 +1,7 @@
 # 0. Prerequisite: 
 - [Install Docker](https://docs.docker.com/get-docker/)  
      - To know more about Docker - 12 mins video to understand Docker:[YouTube](https://www.youtube.com/watch?v=YFl2mCHdv24) [Bilibili](https://www.bilibili.com/video/BV12x411Y7D8?from=search&seid=9671876010358693359&spm_id_from=333.337.0.0)
-     - If you have installation problems on Windows. Please refer to [windows-docker-problem-solutions](https://github.com/SVF-tools/Teaching-Software-Analysis/wiki/Windows-docker-installation)
+     - If you have installation problems on Windows. Please refer to [windows-docker-problem-solutions](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Windows-docker-installation)
 - [Install VSCode](https://code.visualstudio.com/download)
      - For further using and learning VSCode - [Learn to code with VSCode](https://code.visualstudio.com/learn)
 - If you are using Mac with Apple Silicon, please download image different from x86 user, which is given as follows.
@@ -56,7 +56,7 @@ Right click the container item and select 'Attach to Visual Studio Code'
 ----
 # 2. Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
-- SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp)
+- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp)
 - More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
@@ -65,5 +65,5 @@ Right click the container item and select 'Attach to Visual Studio Code'
 
 ## 2.1 Switching programs
 
-When working on different assignments, change the `"program"` field in [`launch.json`](../blob/main/.vscode/launch.json) (line 9). Values can be `assign-1` for Assignment 1, `assign-2` for Assignment 2, `assign-3` for Assignment 3, `assign-4` for Assignment 4, `hello` for the hello world program, and `codegraph` for the code graph project.
+When working on different assignments, change the `"program"` field in [`launch.json`](../blob/main/.vscode/launch.json) (line 9). Values can be `assign-1` for Assignment 1, `assign-2` for Assignment 2, `assign-3` for Assignment 3, `hello` for the hello world program, and `codegraph` for the code graph project.
 
