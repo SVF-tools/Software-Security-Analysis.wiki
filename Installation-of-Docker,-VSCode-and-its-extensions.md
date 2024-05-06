@@ -22,7 +22,7 @@
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
 
 ----
-### 1.2 Pull the pre-built image in Docker hub
+### 1.2 Pull and load the pre-built image from Docker hub (or [build from scratch](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch))
 #### Step1: Enter the command in cmd or terminal (shortcut to open a terminal: Ctrl+`):  
 
 - Mac X86_64, Windows X86_64, Ubuntu Linux x86_64: `docker pull svftools/software-security-analysis:latest` 
@@ -38,8 +38,7 @@
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
 
------
-### 1.3 Load Docker container in VSCode 
+#### Step3: Load Docker container in VSCode 
 
 Right click the container item and select 'Attach to Visual Studio Code'
 
