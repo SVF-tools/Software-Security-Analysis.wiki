@@ -19,8 +19,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 Make sure to [switch your program to `z3mgr`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3Mgr.cpp`](../blob/main/Assignment-3/Assignment-3.cpp#L92-L369)
-2. Pass the test without any assertion by [`test.cpp`](../blob/main/Assignment-3/Test3.cpp). 
+1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3Mgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp)
+2. Pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
 3. Submit `Z3Mgr.cpp` to canvas.  Your implementation will be evaluated against our 7 internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test0()` in `Test3.cpp` as an example to help get started. 
 
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
