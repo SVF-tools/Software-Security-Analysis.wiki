@@ -24,8 +24,15 @@ Make sure to [switch your program to `AEMgr`](Installation-of-Docker,-VSCode-and
 #### *You will be working on `AEMgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-3 folder
 SVF AEMgr APIs to help with your implementation [SVF AEMgr API](https://github.com/SVF-tools/Software-Security-Analysis/wiki/AE-APIs).
 
-## 3. Visualize ICFG and Debugging
-Visualize ICFG by following [here](SVFIR#4-visualize-icfg-and-pag)
+## 3. Debugging
+If you want to see the value of `AbstractValue`. You can also call `toString()` to print the value (either Interval Value or Address Value).
 
-You can debug by printing all the values of all expressions using `printExprValues()` method in [`AEExampleMgr`]() class.
+```
+int main() {
+    AbstractValue a = IntervalValue(1, 1);
+    std::cout << a.toString() << std::end;
+}
+```
+
+```
 
