@@ -26,7 +26,7 @@ Make sure to [switch your program to `z3mgr`](Installation-of-Docker,-VSCode-and
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
-## 3. Debug
+## 3. Debugging
 If you try to check the value of z3Expr, you can use `to_string()` to see the value. For example,
 
 ```
