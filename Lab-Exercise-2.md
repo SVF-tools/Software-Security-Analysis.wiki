@@ -26,8 +26,3 @@ Make sure to [switch your program to `z3mgr`](Installation-of-Docker,-VSCode-and
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
-## 3. Visualize ICFG and Debugging
-Visualize ICFG by following [here](SVFIR#4-visualize-icfg-and-pag)
-
-You can debug by printing all the values of all expressions using `printExprValues()` method in [`Z3ExampleMgr`](../blob/main/Lab-Exercise-2/Z3ExampleMgr.h) class.
-
