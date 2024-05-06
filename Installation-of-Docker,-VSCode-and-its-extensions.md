@@ -38,8 +38,6 @@
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
 
-#### For further reading and using Docker: [Build docker image of the Software-Security-Analysis project using Dockerfile](https://github.com/SVF-tools/Teaching-Software-Analysis/wiki/Other-ways-to-build-docker-image-of-SVF-example-project) 
-
 -----
 ### 1.3 Load Docker container in VSCode 
 
