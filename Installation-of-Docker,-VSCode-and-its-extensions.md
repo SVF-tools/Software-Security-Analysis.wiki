@@ -56,7 +56,7 @@ Right click the container item and select 'Attach to Visual Studio Code'
 ----
 # 2. Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
-- SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/SVF-Teaching/blob/main/HelloWorld/hello.cpp)
+- SVF-Teaching has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp)
 - More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
