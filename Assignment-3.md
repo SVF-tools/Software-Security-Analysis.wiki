@@ -35,23 +35,21 @@ $tree Assignment-3
 Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
-## 2. Assignment 3 coding task
+2.1 Write updateStateOnGep and updateStateOnStore
+In Assignment-3.cpp, we provide implementations for functions such as updateStateOnAddr and updateStateOnCopy. These functions translate SVF Statements, including AddrStmt, BinaryOpStmt, CmpStmt, LoadStmt, etc.
 
-### 2.1 write updateStateOnGep and updateStateOnStore
+Your task is to implement StoreStmt and GepStmt. The updateStateOnStore function should store the RHS value at the memory address corresponding to the LHS value at `postAbstractTrace`. Note that the RHS variable can be either IntervalValue or AddressValue.
+The updateStateOnGep function aims to compute the virtual address by adding an offset to the base pointer and then store the updated state in LHS during postAbstractTrace.
 
-In Assignment-3.cpp we provide implementations such as `updateStateOnAddr`, `updateStateOnCopy`. Their role is to translate SVF Statement, including `AddrStmt`, `BinaryOpStmt`, `CmpStmt`, `LoadStmt`, etc.
+2.2 Implement handleCycle
+The handleCycle function needs enhancements to include widening and narrowing logic. This will enable the function to handle large loop bounds efficiently (e.g., for i = 0; i < 10000; ++i), allowing it to exit the loop after several iterations and determine the correct value of i.
 
-- This task is to implement `StoreStmt` and `GepStmt`. `UpdateStateOnStore` and `updateStateOnGep` need to be implemented. The purpose of the `updateStateOnStore` function is to save the Value of RHS to the state of LHS on `postAbstractTrace`. It should be noted that RHS Var is `IntervalValue` and
-`AddressValue` has two situations. The purpose of the `updateStateOnGep` function is to obtain the virtual address with the offset added to the base pointer based on the base pointer and offset of the RHS to save the state of the LHS on `postAbstractTrace`.
+2.3 Implement Buffer Overflow Detection
+This task involves implementing two functions: recordObjSizeOnAddr and detectBufOverflowOnGep.
 
-## 2.2 Implement handleCycle
-
-In the `handleCycle` function, we need to add widening and narrowing logic to enable handleCycle to operate under a large loop bound (such as `for i = 0; i < 10000; ++i`) after several iterations. Exit the loop and get the correct i value.
-
-## 2.3 Implement buffer flow detection
-In this task, we need to implement the two functions `recordObjSizeOnAddr` and `detectBufOverflowOnGep`. Among them, the function of recordObjSizeOnAddr function is to record the allocated byte size in each `AddrStmt`. The function of `detectBufOverflowOnGep` is to update the effective length of Var corresponding to each `GepStmt`. If an out-of-bounds error occurs, you need to throw `Assign3Exception` and call the `addBugToReporter` function to record the bug into the final report.
-
-Submit Assignment-3.cpp to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our 60 internal tests. You will get the full marks if your code can pass them all. Unfortunately, our internal tests are publicly available. Here, we only provided limited test cases in Test3.cpp. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+recordObjSizeOnAddr records the allocated byte size for each AddrStmt.
+detectBufOverflowOnGep updates the effective length of the variable associated with each GepStmt. If a buffer overflow occurs, the function should throw an Assign3Exception and call addBugToReporter to log the bug in the final report.
+Please submit Assignment-3.cpp via UNSW's WebCMS or give. Your implementation will be evaluated based on our 60 internal tests. You will receive full marks if your code passes all these tests. Note that our internal tests are not publicly available; we provide only limited test cases in Test3.cpp. You are encouraged to create additional test cases to verify the correctness of your implementation.
 
 
 ## 3. Configuration && debugging 
