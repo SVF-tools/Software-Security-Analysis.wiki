@@ -48,11 +48,20 @@ The `updateStateOnGep` function aims to compute the virtual address by adding an
 The handleCycle function needs enhancements to include widening and narrowing logic. This will enable the function to handle large loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of i.
 
 ### 2.3 Implement Buffer Overflow Detection
-This task involves implementing two functions: `recordObjSizeOnAddr` and `detectBufOverflowOnGep`.
+This task involves implementing the function `bufOverflowDetection`. This function takes an `SVFStmt` as input. If the statement is an `AddrStmt`, it indicates a pointer, array, or variable memory allocation point. You need to record the effective byte size of the `VarID` in `obj2size`. If it is a `GepStmt`, it means that there is an attempt to access an offset of a pointer or array. At this point, you must update the record in `obj2size` to adjust the effective byte size of the `VarID`.
 
-`recordObjSizeOnAddr` records the allocated byte size for each `AddrStmt`.
-`detectBufOverflowOnGep` updates the effective length of the variable associated with each `GepStmt`. If a buffer overflow occurs, the function should throw an `Assign3Exception` and call `addBugToReporter` to log the bug in the final report.
-Please submit Assignment-3.cpp via UNSW's WebCMS or give. Your implementation will be evaluated based on our 60 internal tests. You will receive full marks if your code passes all these tests. Note that our internal tests are not publicly available; we provide only limited test cases in Test3.cpp. You are encouraged to create additional test cases to verify the correctness of your implementation.
+It is important to note that a buffer overflow bug may occur during a `GepStmt`. For example:
+```
+int arr[5];
+arr[10] = 1;
+```
+A buffer overflow might also emerge after multiple `GepStmt`s, such as:
+```
+int arr[5];
+int* ptr = arr + 3;
+ptr[4] = 1;
+```
+Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effective length still supports the current offset. If a bug is detected, an `Assign3Exception` should be thrown.
 
 
 ## 3. Configuration && debugging 
@@ -62,8 +71,15 @@ launch.json in order to run and debug
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/launch1.png|width=800px]]
 
+### 2. Debugging
+If you want to see the value of `AbstractValue`, you can call `toString()` to print the value (either `IntervalValue` or `AddressValue`).
 
-
+```
+int main() {
+    AbstractValue a = IntervalValue(1, 1);
+    std::cout << a.toString() << std::end;
+}
+```
 -------
 
 #### More information about C++
