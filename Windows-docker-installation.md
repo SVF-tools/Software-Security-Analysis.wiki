@@ -1,5 +1,5 @@
 ### Install:
-Try the following steps or Docker's official installation guide on Windows [solutions](https://docs.docker.com/docker-for-windows/)
+Try the following steps or Docker's official installation guide on Windows [solutions](https://docs.docker.com/desktop/install/windows-install/)
 
 ### Problems:
 **1. If you try to run docker engine in Windows but it displays**

@@ -19,7 +19,7 @@ $tree Lab-Exercise-1
 
 ## 2. Configuration && debugging 
 ### 1. [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program" to be the executable file of Lab 1, i.e., "${workspaceFolder}/bin/gTrav"` in
+You need to set the `"program" to be the executable file of Lab 1, i.e., "${workspaceFolder}/bin/Lab-Exercise-1"` in
 launch.json in order to run and debug
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch1.png|width=800px]]

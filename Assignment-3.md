@@ -36,7 +36,6 @@ Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
-## 1. Get the latest code template
 ### 2.1 Write updateStateOnGep and updateStateOnStore
 In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnCopy`. These functions translate SVF Statements, including `AddrStmt`, `BinaryOpStmt`, `CmpStmt`, `LoadStmt`, etc.
 

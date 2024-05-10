@@ -14,7 +14,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
-Make sure to [switch your program to `AEMgr`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
+Make sure to [switch your program to `Lab-Exercise-3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Lab Exercise 3 task
 1. Implement methods from `AbstractExecutionMgr::test1()` to `AbstractExecutionMgr::test8()` in class `AbstractExecutionMgr` in [`AEMgr.cpp`](../blob/main/Lab-Exercise-3/AEMgr.cpp)
