@@ -59,9 +59,10 @@ Reads an address, such as `0x7F000001`, strips the prefix `0x7F000000`, and retu
 
 ## SVF::SVFIR
 
-### `NodeID getGepObjVar(NodeID id, const APOffset& ap)`
+### `NodeID getGepObjAddress(AbstractState& as, u32_t pointer, APOffset offset)
 
-Takes a `NodeID` and an offset. For instance, for `int arr[10]; arr[5] = 1`, where `id` is the NodeID corresponding to the `arr` array and `ap` is the index `5`, it returns a NodeID representing the NodeID of `arr[5]`.
+Takes an AbstractState `as`, a `NodeID` and an offset. For instance, for `int arr[10]; arr[5] = 1`, where `id` is the NodeID corresponding to the `arr` array and `ap` is the index `5`, it returns a NodeID representing the address of `arr[5]`.
+e.g. if the NodeId of `arr[5]` is 8, the address is 0x7F000008.
 
 ## AbstractInterpretation
 
