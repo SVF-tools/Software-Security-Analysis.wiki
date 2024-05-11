@@ -41,6 +41,16 @@ For addresses, two sets of addresses will be merged.
 This function merges two `AbstractStates` together. Each `AbstractValue` tries to merge with another `AbstractValue` with the same ID.
 
 
+### `AbstractValue &load(u32_t addr)`
+
+This function takes an address (a value greater than `0x7F000000`) and returns the `AbstractValue` associated with that address. The returned value might be an `IntervalValue`, for example:
+In the code `int* a = malloc(); *a = 5; int p = *a;`, at the `int p = *a;` line, there will be a `load` instruction. The result of this `load` is an `IntervalValue` representing the interval `[5,5]`. The result could also be an `AddressValue`, if it involves dereferencing a multi-level pointer.
+
+### `void store(u32_t addr, AbstractValue val)`
+
+This function takes an address (a value greater than `0x7F000000`) and an `AbstractValue` and stores the value at the specified address in `AbstractState`. The value might be an `IntervalValue`, for example, in `int* a = malloc(int); *a = 5;`, at the `*a = 5;` line, there is a `store` instruction where the `IntervalValue` `[5,5]` is stored at the address associated with `a` in `AbstractState`. It could also be an `AddressValue`, in which case `addr` would be a pointer to a pointer.
+
+
 # APIs may be used in Assignment-3
 
 ## SVF::AbstractState
