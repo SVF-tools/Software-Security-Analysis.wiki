@@ -36,6 +36,15 @@ Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
+## 2. Assignment 3 task
+1. Implement `bufOverflowDetection`, `handleCycle`, `updateStateOnCopy`, `updateStateOnStore`, `updateStateOnLoad`, `updateStateOnGep` methods of class `AbsExe` in [`Assignment-3.cpp`](../blob/main/Assignment-3/Assignment-3.cpp)
+2. Run `ctest -R ass3 -VV` Pass the test without any assertion by [`test-ae.cpp`](../blob/main/Assignment-3/Tests/test-ae.cpp). 
+3. Submit `Assignment-3.cpp` to UNSW `WebCMS` or `give`.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-3/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+
+
+#### *You will be working on `Assignment-2.cpp` only and there is **NO** need to modify other files under the Assignment-2 folder
+SVF APIs to help with your implementation [SVF CPP API](SVF-CPP-API).
+
 ### 2.1 Write updateStateOnGep and updateStateOnStore
 In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnCopy`. These functions translate SVF Statements, including `AddrStmt`, `BinaryOpStmt`, `CmpStmt`, `LoadStmt`, etc.
 
