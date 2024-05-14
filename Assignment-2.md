@@ -29,7 +29,7 @@ Make sure to [switch your program to `assign-2`](Installation-of-Docker,-VSCode-
 
 ## 2. Assignment 2 task
 1. Implement `dfs`, `printICFGPath` methods of class `ICFGTraversal` in [`Assignment-2.cpp`](../blob/main/Assignment-2/Assignment-2.cpp)
-2. Pass the test without any assertion by [`test-sse.cpp`](../blob/main/Assignment-2/Tests/test-sse.cpp). 
+2. Run `ctest -R ass2 -VV` Pass the test without any assertion by [`test-sse.cpp`](../blob/main/Assignment-2/Tests/test-sse.cpp). 
 3. Submit `Assignment-2.cpp` to UNSW `WebCMS` or `give`.  Your implementation will be evaluated against our 10 internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
    `. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
