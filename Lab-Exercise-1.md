@@ -1,8 +1,8 @@
 ## Lab-Exercise-1 folder layout
 ```
 $tree Lab-Exercise-1
-├── GraphTraversal.cpp
-├── GraphTraversal.h
+├── GraphAlgorithm.cpp
+├── GraphAlgorithm.h
 ├── test.cpp
 ├── CMakeLists.txt
 ```
@@ -10,12 +10,12 @@ $tree Lab-Exercise-1
 ## * You need to update the docker image with the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
 ## 1. Lab-Exercise-1 coding task
 
-- Implement methods `printPath` and `DFS` of class `GraphTraversal` in [`GraphTraversal.cpp`](../blob/main/Lab-Exercise-1/GraphTraversal.cpp). 
+- Implement methods `reachability` and `constraintSolving` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
 - Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
-- Submit `GraphTraversal.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Unfortunately, our internal tests are private. Here, we only provided one test case in `test.cpp`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+- Submit `GraphAlgorithm.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
-#### *You will be working on `GraphTraversal.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
+#### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder
 
 ## 2. Configuration && debugging 
 ### 1. [launch.json](../blob/main/.vscode/launch.json)
