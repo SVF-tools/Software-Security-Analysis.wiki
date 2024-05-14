@@ -10,7 +10,7 @@ $tree Lab-Exercise-1
 ## * You need to update the docker image with the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
 ## 1. Lab-Exercise-1 coding task
 
-- Implement methods `reachability` and `constraintSolving` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
+- Implement methods `reachability` and `solveWorklist` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
 - Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
 - Submit `GraphAlgorithm.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
