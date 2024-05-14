@@ -69,15 +69,19 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 |SVF::ConstraintNode::getStoreOutEdges()| return all the outgoing store constraint edges (StoreCGEdge) of this node|
 |SVF::ConstraintNode::getLoadInEdges()| return all the incoming load constraint edges (LoadCGEdge) of this node|
 |SVF::ConstraintNode::getLoadOutEdges()| return all the outgoing load constraint edges (LoadCGEdge) of this node|
-|SVF::ConstraintNode::getDirectInEdges() | return all the incoming copy/gep constraint edges (CopyCGEdge/GepCGEdge) of this node|
-|SVF::ConstraintNode::getDirectOutEdges()| return all the outgoing copy/gep constraint edges (CopyCGEdge/GepCGEdge) of this node|
+|SVF::ConstraintNode::getCopyInEdges() | return all the incoming copy constraint edges of this node|
+|SVF::ConstraintNode::getCopyOutEdges()| return all the outgoing copy constraint edges of this node|
+|SVF::ConstraintNode::getGepInEdges() | return all the incoming gep (field access) constraint edges of this node|
+|SVF::ConstraintNode::getGepOutEdges()| return all the outgoing gep (field access) constraint edges of this node|
 |SVF::ConstraintEdge::getSrcID()| return the source node id of this edge|
 |SVF::ConstraintEdge::getDstID()| return the target node id of this edge|
 |SVF::ConstraintEdge::getSrcNode()| return the source node of this edge|
 |SVF::ConstraintEdge::getDstNode()| return the target node of this edge|
 |SVF::AndersenPTA::addCopyEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
 |SVF::ConstraintGraph::addCopyCGEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
-
+|SVF::NormalGepCGEdge| a subclass of ConstraintEdge which represents the field access of a struct object|
+|SVF::NormalGepCGEdge::getConstantFieldIdx()| return the field idx when accessing a struct field|
+|SVF::ConstraintGraph::getGepObjVar(fieldIdx)| return the field object given a field index |
 
 ----
 #### SVF::SVFUtil::outs()
