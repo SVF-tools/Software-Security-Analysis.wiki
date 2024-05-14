@@ -11,7 +11,7 @@ $tree Lab-Exercise-1
 ## 1. Lab-Exercise-1 coding task
 
 - Implement methods `reachability` and `solveWorklist` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
-- Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
+- Run `ctest -R Lab-Exercise-1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
 - Submit `GraphAlgorithm.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
