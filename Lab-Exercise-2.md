@@ -20,7 +20,7 @@ Make sure to [switch your program to `Lab-Exercise-2`](Installation-of-Docker,-V
 
 ## 2. Lab-Exercise-2 task
 1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp)
-2. Pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
+2. Run `ctest -R lab2 -VV` and pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
 3. Submit `Z3Mgr.cpp` to UNSW `WebCMS` or `give`.  Your implementation will be evaluated against our 7 internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test0()` in `Test3.cpp` as an example to help get started. 
 
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
