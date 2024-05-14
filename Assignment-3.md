@@ -42,8 +42,8 @@ Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-
 3. Submit `Assignment-3.cpp` to UNSW `WebCMS` or `give`.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-3/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
-#### *You will be working on `Assignment-2.cpp` only and there is **NO** need to modify other files under the Assignment-2 folder
-SVF APIs to help with your implementation [SVF CPP API](SVF-CPP-API).
+#### *You will be working on `Assignment-3.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
+SVF AE APIs to help with your implementation [SVF AE API](AE-APIs).
 
 ### 2.1 Write updateStateOnGep and updateStateOnStore
 In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnCopy`. These functions translate SVF Statements, including `AddrStmt`, `BinaryOpStmt`, `CmpStmt`, `LoadStmt`, etc.
