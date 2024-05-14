@@ -23,7 +23,7 @@ $tree Assignment-1
 ## 1. Assignment 1 coding task
 
 
-- Implement methods `reachability`, `constraintSolving`, `printICFGPath`, `readSrcSnkFromFile` and `aliasCheck` of class `GraphTraversal` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
+- Implement methods `reachability`, `constraintSolving`, `collectICFGPath`, `readSrcSnkFromFile` and `aliasCheck` of class `GraphTraversal` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
 - Pass the tests without any assertion by [`test-icfg.cpp`](../blob/main/Assignment-1/Tests/test-icfg.cpp), [`test-pta.cpp`](../blob/main/Assignment-1/Tests/test-pta.cpp) and [`test-taint.cpp`](../blob/main/Assignment-1/Tests/test-taint.cpp)
 - Submit `Assignment-1.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
