@@ -1,11 +1,11 @@
-# APIs may be used in Lab-Exercise-3.
+# APIs for Lab-Exercise-3 and Assignment-3.
 
 ## AbstractExecutionMgr
 
 ### `NodeID getNodeID(std::string name)`
 
 This function is used in Lab3 to declare a variable. For instance, for `int a`, you can declare a variable using `NodeID a_id = getNodeID("a")`.
-- **Returns:** A `NodeID` (Integer), which will be the ID of variable `a` in `AbstractState`.
+- **Returns:** A `NodeID` (Integer), which will be the ID of the variable `a` in `AbstractState`.
 
 ### `unsigned int getMemObjAddress(std::string name)`
 
