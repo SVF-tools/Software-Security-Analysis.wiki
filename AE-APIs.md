@@ -17,6 +17,9 @@ This function retrieves the address of a variable. Under the framework of abstra
 
 This function creates an `IntervalValue`, which is a type of `AbstractValue` (another type is `AddressValue`). Here, `lb` is the lower bound and `ub` is the upper bound. These typically represent the range of an integer type value.
 
+### `SVFIR::getBaseObjVar(NodeID)`
+Return the base object (e.g., entire array) given one of its elements. This is useful when trying to get the size of an allocated array when handling a GepStmt.
+
 ## AddressValue
 
 ### `AddressValue()`
