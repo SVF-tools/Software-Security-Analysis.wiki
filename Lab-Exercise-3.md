@@ -15,7 +15,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
 ### 1.1 [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program"` to be the executable file of Lab 3, i.e., `"${workspaceFolder}/bin/lab3"` and `"args"` to include one of the eight tests, e.g., `["test1"]` in `launch.json` in order to run and debug
+To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or use the below launch.json.
 
 ```json
 {
