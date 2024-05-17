@@ -29,9 +29,8 @@ You need to set the `"program"` to be the executable file of Lab 1, i.e., `"${wo
       "name": "(gdb) Launch",
       "type": "cppdbg",
       "request": "launch",
-      // Please change to executable of your working assignment e.g. Assignment-1: assign-1
       "program": "${workspaceFolder}/bin/lab1",
-      "args": ["test1"], // may input the test llvm bc file or other options may use
+      "args": ["test1"],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
