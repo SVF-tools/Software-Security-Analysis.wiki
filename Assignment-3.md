@@ -74,13 +74,13 @@ Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effe
 
 ## 3. Configuration && debugging 
 
-### 1. [launch.json](../blob/main/.vscode/launch.json)
+### 3.1 [launch.json](../blob/main/.vscode/launch.json)
 You need to set the `"program"` to be the executable file of Assignment 3, i.e., `"${workspaceFolder}/bin/ass3"` in
 launch.json in order to run and debug
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/launch3.png|width=800px]]
 
-### 2. Debugging
+### 3.2 Debugging
 If you want to see the value of `AbstractValue`, you can call `toString()` to print the value (either `IntervalValue` or `AddressValue`).
 
 ```
