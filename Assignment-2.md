@@ -25,7 +25,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
-Make sure to [switch your program to `assign-2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
+Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Assignment 2 task
 1. Implement `dfs`, `printICFGPath` methods of class `ICFGTraversal` in [`Assignment-2.cpp`](../blob/main/Assignment-2/Assignment-2.cpp)
