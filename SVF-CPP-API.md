@@ -101,10 +101,10 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 
 ----
 #### SVF::ConstraintGraph
-- Given an object `o` and a NormalGepCGEdge `gepEdge`, we could get the field object `fldIdx` via the following code sample.
+- Given an object `o` and a NormalGepCGEdge `gepEdge`, we could get the field object `fldObj` via the following code sample.
 
    ```
-   NodeID fldIdx = consCG->getGepObjVar(o, gepEdge->getConstantFieldIdx());
+   NodeID fldObj = consCG->getGepObjVar(o, gepEdge->getConstantFieldIdx());
 
    ```
 
