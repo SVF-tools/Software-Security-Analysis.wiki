@@ -32,18 +32,18 @@ $ brew install cmake git
 This part is applicable to both Ubuntu/Debian and MacOS.
 Grab the SVF sources.
 ```
-$ git clone https://github.com/SVF-Tools/SVF.git
-$ cd SVF
+git clone https://github.com/SVF-Tools/SVF.git
+cd SVF
 ```
 
 Build. This should take a few minutes (LLVM build may take over 10 mins).
 ```
-$ bash build.sh
+bash build.sh
 ```
 
 Save the full path to our SVF build in a variable (which will be used to build Software-Security-Analysis next).
 ```
-$ bash setup.sh
+source setup.sh
 ```
 
 
@@ -57,7 +57,7 @@ The `SVF_DIR`, `LLVM_DIR`, and `Z3_DIR` are the paths to the SVF source code, LL
 
 Finally, move up a level.
 ```
-$ cd ..
+cd ..
 ```
 
 ## 3 - Build Software-Security-Analysis
@@ -65,18 +65,18 @@ $ cd ..
 This part is applicable to both Ubuntu/Debian and MacOS. 
 Grab the Software-Security-Analysis sources.
 ```
-$ git clone https://github.com/SVF-tools/Software-Security-Analysis
-$ cd Software-Security-Analysis
+git clone https://github.com/SVF-tools/Software-Security-Analysis
+cd Software-Security-Analysis
 ```
 
 Configure. We use the `Debug` build type to make debugging your assignments easier.
 ```
-$ cmake -DCMAKE_BUILD_TYPE=Debug .
+cmake -DCMAKE_BUILD_TYPE=Debug .
 ```
 
 Build.
 ```
-$ make
+make
 ```
 
 Congratulations! All built.
@@ -87,14 +87,14 @@ This part is applicable to both Ubuntu/Debian and MacOS. Grab the SVF sources.
 
 If you take a peak in the `bin` directory, you can see your assignments, the hello world program, and the svfir program. To run the hello world program for example, you can
 ```
-$ ./bin/hello
+bin/hello
 ```
 
 With your favourite text editor, you can modify the sources in directories like `Assignment-1` or `HelloWorld`, run `make` again from the `Software-Security-Analysis` directory, and then rerun your programs.
 
 To debug assignments, simply run your assignment with a debugger (like LLDB or GDB), for example:
 ```
-$ lldb ./bin/hello
+lldb bin/hello
 ```
 
 
