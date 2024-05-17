@@ -31,8 +31,9 @@ $tree Assignment-1
 #### *You will be working on `Assignment-1.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
 
 ## 2. Configuration && debugging 
+
 ### 1. [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program" to be the executable file of Assignment 1, i.e., "${workspaceFolder}/bin/assign-1"` in
+You need to set the `"program"` to be the executable file of Assignment 1, i.e., `"${workspaceFolder}/bin/ass1-pta"` (`"${workspaceFolder}/bin/ass1-icfg"` or `"${workspaceFolder}/bin/ass1-taint"`), and the *.ll file as `"arg"`  in
 launch.json in order to run and debug
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch1.png|width=800px]]

@@ -37,5 +37,11 @@ Make sure to [switch your program to `assign-2`](Installation-of-Docker,-VSCode-
 #### *You will be working on `Assignment-2.cpp` only and there is **NO** need to modify other files under the Assignment-2 folder
 SVF APIs to help with your implementation [SVF CPP API](SVF-CPP-API).
 
-## 3. Debug and visualize ICFG
+## 3. Configuration, Debug and visualize ICFG
+
+In `[launch.json](../blob/main/.vscode/launch.json)`, you need to set the `"program"` to be the executable file of Assignment 2, i.e., `"${workspaceFolder}/bin/ass2"`, and the *.ll file as `"arg"`  in
+launch.json in order to run and debug
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch2.png|width=800px]]
+
 Visualize ICFG by following [here](SVFIR#4-visualize-icfg-and-pag)
