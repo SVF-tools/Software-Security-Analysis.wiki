@@ -7,8 +7,15 @@ $tree Lab-Exercise-1
 ├── CMakeLists.txt
 ```
 
-## * You need to update the docker image with the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
-## 1. Lab-Exercise-1 coding task
+## 1. Get the latest Lab-Exercise-1 code template
+#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before coding.
+
+If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull` again. If you want to retrieve your code back, type `git stash pop`.
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
+
+
+## 2. Lab-Exercise-1 coding task
 
 - Implement methods `reachability` and `solveWorklist` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
 - Run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
@@ -17,8 +24,8 @@ $tree Lab-Exercise-1
 
 #### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder
 
-## 2. Configuration && debugging 
-### 1. [launch.json](../blob/main/.vscode/launch.json)
+## 3. Configuration && debugging 
+### 3.1 [launch.json](../blob/main/.vscode/launch.json)
 You need to set the `"program"` to be the executable file of Lab 1, i.e., `"${workspaceFolder}/bin/lab1"` and `"args"` to include one of the three tests, e.g., `["test1"]` in `launch.json` in order to run and debug
 
 ```json
@@ -49,7 +56,7 @@ You need to set the `"program"` to be the executable file of Lab 1, i.e., `"${wo
 ```
 
 
-### 2. Debug your code
+### 3.2 Debug your code
 
 #### *If there is an assertion or unexpected output, you will need to debug and find bugs.
 
