@@ -32,7 +32,7 @@ $tree Assignment-3
 ## 1. Get the latest code template
 #### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
 
-Make sure to [switch your program to `assign-3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
+Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
@@ -75,7 +75,7 @@ Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effe
 ## 3. Configuration && debugging 
 
 ### 1. [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program"` to be the executable file of Assignment 3, i.e., `"${workspaceFolder}/bin/assign-3"` in
+You need to set the `"program"` to be the executable file of Assignment 3, i.e., `"${workspaceFolder}/bin/ass3"` in
 launch.json in order to run and debug
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/launch3.png|width=800px]]
