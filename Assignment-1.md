@@ -19,8 +19,14 @@ $tree Assignment-1
 
 ```
 
-## * Make sure you have the latest docker image via the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
-## 1. Assignment 1 coding task
+## 1. Get the latest assignment-2 code template
+#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
+
+If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
+
+## 2. Assignment 1 coding task
 
 
 - Implement methods `reachability`, `constraintSolving`, `collectICFGPath`, `readSrcSnkFromFile` and `aliasCheck` of class `ICFGTraversal`, `AndersenPTA` and `TaintGraphTraversal` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
@@ -30,16 +36,16 @@ $tree Assignment-1
 
 #### *You will be working on `Assignment-1.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
 
-## 2. Configuration && debugging 
+## 3. Configuration && debugging 
 
-### 1. [launch.json](../blob/main/.vscode/launch.json)
+### 3.1 [launch.json](../blob/main/.vscode/launch.json)
 You need to set the `"program"` to be the executable file of Assignment 1, i.e., `"${workspaceFolder}/bin/ass1-pta"` (`"${workspaceFolder}/bin/ass1-icfg"` or `"${workspaceFolder}/bin/ass1-taint"`), and the *.ll file as `"arg"`  in
 launch.json in order to run and debug
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch1.png|width=800px]]
 
 
-### 2. Debug your code
+### 3.2 Debug your code
 
 #### *If there is an assertion or unexpected output, you will need to debug and find bugs.
 
