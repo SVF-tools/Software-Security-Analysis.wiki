@@ -58,6 +58,10 @@ Right click the container item and select 'Attach Visual Studio Code'
 - VSCode's built-in debugger helps your editing, compilation and debugging.
 - Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp) in `HelloWorld` folder.
 - More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
+- If you just want to compile without using the VSCode tools you can run this command in the terminal which will compile everything and put the executables inside the `bin` folder
+```bash
+cmake -DCMAKE_BUILD_TYPE=Debug . && make
+```
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
 
@@ -65,5 +69,5 @@ Right click the container item and select 'Attach Visual Studio Code'
 
 ## 2.1 Switching programs
 
-When working on different assignments, change the `"program"` field in [`launch.json`](../blob/main/.vscode/launch.json) (line 9). Values can be `assign-1` for Assignment 1, `assign-2` for Assignment 2, `assign-3` for Assignment 3, `hello` for the hello world program, and `codegraph` for the code graph project.
+When working on different assignments, change the `"program"` field in [`launch.json`](../blob/main/.vscode/launch.json) (line 9). Values can be `ass1` for Assignment 1, `ass2` for Assignment 2, `ass3` for Assignment 3, `hello` for the hello world program, and `codegraph` for the code graph project.
 
