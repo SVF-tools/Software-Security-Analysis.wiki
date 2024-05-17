@@ -39,8 +39,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 ## 3. Configuration && debugging 
 
 ### 3.1 [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program"` to be the executable file of Assignment 1, i.e., `"${workspaceFolder}/bin/ass1-pta"` (`"${workspaceFolder}/bin/ass1-icfg"` or `"${workspaceFolder}/bin/ass1-taint"`), and the *.ll file as `"arg"`  in
-launch.json in order to run and debug
+You need to switch your executable by setting the program and args as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or following the below screenshot.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch1.png|width=800px]]
 
