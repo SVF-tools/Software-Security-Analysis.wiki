@@ -69,5 +69,13 @@ cmake -DCMAKE_BUILD_TYPE=Debug . && make
 
 ## 2.1 Switching programs
 
-When working on different assignments, change the `"program"` field in [`launch.json`](../blob/main/.vscode/launch.json) (line 9). Values can be `ass1` for Assignment 1, `ass2` for Assignment 2, `ass3` for Assignment 3, `hello` for the hello world program, and `codegraph` for the code graph project.
+When working on different labs/assignments, change the `"program"` and `"args"` fields in [`launch.json`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/.vscode/launch.json#L16-L17) 
 
+| Lab/Assignment    | "program"  | "args"  |
+| -------- | ------- | ------- |
+|  Lab-Exercise-1  | "${workspaceFolder}/bin/lab1"      | "test1" |
+|  Lab-Exercise-2  | "${workspaceFolder}/bin/lab2"      | "test1" |
+|  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
+|  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-ifcg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
+|  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
+|  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "Assignment-3/Tests/testcases/ae/test1.ll" |
