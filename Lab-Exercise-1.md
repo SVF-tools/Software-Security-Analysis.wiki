@@ -19,10 +19,34 @@ $tree Lab-Exercise-1
 
 ## 2. Configuration && debugging 
 ### 1. [launch.json](../blob/main/.vscode/launch.json)
-You need to set the `"program" to be the executable file of Lab 1, i.e., "${workspaceFolder}/bin/Lab-Exercise-1"` in
-launch.json in order to run and debug
+You need to set the `"program"` to be the executable file of Lab 1, i.e., `"${workspaceFolder}/bin/lab1"` and `"args"` to include one of the tests, e.g., `["test1"]` in `launch.json` in order to run and debug
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch1.png|width=800px]]
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "(gdb) Launch",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/lab1",
+      "args": ["test1"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "C/C++: cpp build active file"
+    }
+  ]
+}
+```
 
 
 ### 2. Debug your code
