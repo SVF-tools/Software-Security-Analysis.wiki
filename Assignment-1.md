@@ -7,11 +7,23 @@ $tree Assignment-1
 ├── SrcSnk.txt
 └── Tests
     ├── CMakeLists.txt
-    ├── test-icfg.cpp
-    ├── test-pta.cpp
-    ├── test-taint.cpp
+    ├── test.cpp
     └── testcases
-        └── trav
+        └── icfg
+            ├── test1.c
+            ├── test1.ll
+            ├── test2.c
+            └── test2.ll
+        └── pta
+            ├── test1.c
+            ├── test1.ll
+            ├── test2.c
+            └── test2.ll
+            ├── test3.c
+            └── test3.ll
+            ├── test4.c
+            └── test4.ll
+        └── taint
             ├── test1.c
             ├── test1.ll
             ├── test2.c
