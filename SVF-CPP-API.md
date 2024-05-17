@@ -84,6 +84,22 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 |SVF::ConstraintGraph::getGepObjVar(fieldIdx)| return the field object given a field index |
 
 ----
+#### SVF::ConstraintGraph
+- Iterate every constraint node on the graph
+
+    For example,
+
+   ```
+    for (ConstraintGraph::const_iterator nodeIt = consCG->begin(), nodeEit = consCG->end();
+         nodeIt != nodeEit; nodeIt++) {
+        ConstraintNode *cgNode = nodeIt->second;
+    }
+
+   ```
+
+----- 
+
+----
 #### SVF::SVFUtil::outs()
 - Output the content of a node on ICFG
 
