@@ -40,7 +40,7 @@
 
 #### Step3: Load Docker container in VSCode 
 
-Right click the container item and select 'Attach to Visual Studio Code'
+Right click the container item and select 'Attach Visual Studio Code'
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
 
