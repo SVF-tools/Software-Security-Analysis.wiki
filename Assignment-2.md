@@ -39,8 +39,7 @@ SVF APIs to help with your implementation [SVF CPP API](SVF-CPP-API).
 
 ## 3. Configuration, Debug and visualize ICFG
 
-In `[launch.json](../blob/main/.vscode/launch.json)`, you need to set the `"program"` to be the executable file of Assignment 2, i.e., `"${workspaceFolder}/bin/ass2"`, and the *.ll file as `"arg"`  in
-launch.json in order to run and debug
+To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch2.png|width=800px]]
 
