@@ -19,7 +19,7 @@ $tree Assignment-1
 
 ```
 
-## * Make sure you have the latest docker image by following the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
+## * Make sure you have the latest docker image via the steps in this [page](Update%E2%80%90to%E2%80%90the%E2%80%90latest%E2%80%90Docker%E2%80%90Image).
 ## 1. Assignment 1 coding task
 
 
