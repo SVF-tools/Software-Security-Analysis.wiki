@@ -16,7 +16,37 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
-Make sure to [switch your program to `Lab-Exercise-2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
+
+### 1.1 [launch.json](../blob/main/.vscode/launch.json)
+You need to set the `"program"` to be the executable file of Lab 2, i.e., `"${workspaceFolder}/bin/lab2"` and `"args"` to include one of the tests, e.g., `["test1"]` in `launch.json` in order to run and debug
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "(gdb) Launch",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/lab2",
+      "args": ["test1"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "C/C++: cpp build active file"
+    }
+  ]
+}
+```
+
 
 ## 2. Lab-Exercise-2 task
 1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp)
