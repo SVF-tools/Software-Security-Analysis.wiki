@@ -19,13 +19,13 @@ SVFIR/
 
 ## 2. LLVM IR Generation
 #### * Use `control + ~` to call out command line
-#### Option 1: Generate LLVM IR of `example.c` via the following command line 
+#### Option 1: Generate LLVM IR of [`example.c`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/src/example.c) via the following command line 
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
 clang -S -c -O0 -fno-discard-value-names -emit-llvm src/example.c -o example.ll
 ```
 
-#### Option 2:  Generate LLVM IR via `compile.sh`
+#### Option 2:  Generate LLVM IR via [`compile.sh`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/compile.sh)
 ```
 cd /home/SVF-tools/Software-Security-Analysis/CodeGraph
 sh compile.sh src/example.c
@@ -34,7 +34,7 @@ sh compile.sh src/example.c
 The .ll file (i.e., example.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
 
 
-## 3. Run and Debug your SVFIR 
+## 3. Run and debug code under the SVFIR folder 
 #### 3.1 [launch.json](https://github.com/SVF-tools/Teaching-Software-Analysis/edit/main/.vscode/launch.json)
 You need to set the `"program"` to be the executable file of SVFIR, i.e., `"${workspaceFolder}/bin/svfir"` in
 launch.json in order to run and debug
@@ -42,7 +42,7 @@ launch.json in order to run and debug
 You need to set the `"args"` to be the .ll file you have just generated, i.e., `"${workspaceFolder}/SVFIR/example.ll"` in
 launch.json in order to run and debug
 
-#### 3.2 Debug and run [SVFIR.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/SVFIR.cpp)
+#### 3.2 Debug and run [`SVFIR.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/SVFIR.cpp)
 
 - The code in `SVFIR.cpp` shows examples of printing and dumping three types of code graphs, including ICFG, PAG and Constraint Graph.
 
