@@ -6,6 +6,7 @@ SVFIR/
 
 |-- CMakeLists.txt
 |-- SVFIR.cpp
+|-- compile.sh
 `-- src
     |-- swap.c
     `-- example.c
@@ -30,7 +31,7 @@ cd /home/SVF-tools/Software-Security-Analysis/CodeGraph
 sh compile.sh src/example.c
 ```
 
-The .ll file (i.e., example.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/CodeGraph` folder
+The .ll file (i.e., example.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
 
 
 ## 3. Run and Debug your SVFIR 
@@ -41,14 +42,16 @@ launch.json in order to run and debug
 You need to set the `"args"` to be the .ll file you have just generated, i.e., `"${workspaceFolder}/SVFIR/example.ll"` in
 launch.json in order to run and debug
 
-#### 3.2 Click the run button
+#### 3.2 Debug and run [SVFIR.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/SVFIR.cpp)
+
+- The code in `SVFIR.cpp` shows examples of printing and dumping three types of code graphs, including ICFG, PAG and Constraint Graph.
 
 - The two dot files (i.e, `example.ll.icfg.dot` and `example.ll.pag.dot`) will be generated under the `/home/SVF-tools/Teaching-Software-Verification/SVFIR` folder
 
-## 4. Visualize ICFG and SVFIR (PAG) graph
+## 4. Visualize ICFG and SVFIR/PAG graph
 #### 4.1 VSCode Graphviz Interactive Preview extensions
 
-[[https://github.com/yuleisui/Software-Security-Analysis/blob/slides/images/graphviz.png|width=650px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/graphviz.png|width=650px]]
 #### 4.2 Open the dot file and graph visualization
 
 - Open the dot file under, for example, `/home/SVF-tools/Teaching-Software-Verification/SVFIR/example.ll.icfg.dot` which is the ICFG of the program and call out the command palette
