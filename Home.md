@@ -8,8 +8,8 @@
 |5| Lecture: [Automated Theorem Proving]() <br> Lab: [Manual Assertion-based Verification using Z3]()| | | [Assignment-2](Assignment-2)|
 |6| Study Break | |||
 |7| Lecture: [Code Verification using Symbolic Execution]() <br>Lab: [Automated Code Assertion Verification using Z3]()||||
-|8| Lecture: [Abstract Interpretation Foundations]() <br>Lab: [Basic Concepts and Examples]() | [SVF AE APIs](AE-APIs) |[Lab-Exercise-3](Lab-Exercise-3)||
-|9| Lecture: [Code Verification using Abstract Interpretation]() <br>Lab: [Manual Abstract Interpretation]() |  | | [Assignment-3](Assignment-3)|
+|8| Lecture: [Abstract Interpretation Foundations]() <br>Lab: [Basic Concepts and Examples]() | [SVF AE APIs](AE-APIs) |[Lab-Exercise-3](Lab-Exercise-3)| [Assignment-3](Assignment-3)|
+|9| Lecture: [Code Verification using Abstract Interpretation]() <br>Lab: [Manual Abstract Interpretation]() |  | | |
 |10| Lecture: Buffer Overflow Detection using Abstract Interpretation<br>Lab: Implementation and testing |  | ||
 
 
