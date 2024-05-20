@@ -191,7 +191,9 @@ And for `launch.json`, we need to change the `gdb` to `lldb` as the follwoing.
 ```
 
 Then Click `Run And Debug` and click the triangle button to start the build process.
+
 ![step10](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/2.png)
 
 If success you can see the following output from the `DEBUG CONSOLE`.
+
 ![step10-2](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/3.png)
