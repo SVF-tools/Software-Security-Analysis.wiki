@@ -41,7 +41,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 ## 2. Assignment 1 coding task
 
 
-- Implement methods `reachability`, `constraintSolving`, `collectICFGPath`, `readSrcSnkFromFile` and `aliasCheck` of class `ICFGTraversal`, `AndersenPTA` and `TaintGraphTraversal` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
+- Implement methods `reachability`, `constraintSolving`, `collectICFGPath`, `readSrcSnkFromFile` and `aliasCheck` of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
 - Run `ctest -R ass1 -VV` and pass all tests (including those under folders `icfg`, `pta` and `taint`) without any assertion by [`test.cpp`](../blob/main/Assignment-1/Tests/test.cpp).
 - Submit `Assignment-1.cpp` to UNSW `WebCMS` or `give`. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
