@@ -32,7 +32,7 @@ To enable debugging and running, switch your executable by setting the `program`
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "(gdb) Launch",
+      "name": "(lldb) Launch",
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/bin/lab1",
@@ -40,7 +40,7 @@ To enable debugging and running, switch your executable by setting the `program`
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],
-      "MIMode": "gdb",
+      "MIMode": "lldb",
       "setupCommands": [
         {
           "description": "Enable pretty-printing for gdb",
