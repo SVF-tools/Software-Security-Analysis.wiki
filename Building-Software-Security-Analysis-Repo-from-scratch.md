@@ -55,7 +55,7 @@ git clone https://github.com/SVF-tools/Software-Security-Analysis
 cd Software-Security-Analysis
 ```
 
-Edit `env.sh` at this [line](https://github.com/SVF-tools/Software-Security-Analysis/blob/c7719a72449d8ac82eb5b17ea788a8239bb83ba0/env.sh#L20) to set `svf_root` to the directory where you build SVF (the SVF source code directory) so that you can build Software-Security-Analysis using SVF, LLVM, and Z3 as libraries. Then type the following to set up the environmental variables:
+Edit `env.sh` at this [line](https://github.com/SVF-tools/Software-Security-Analysis/blob/c7719a72449d8ac82eb5b17ea788a8239bb83ba0/env.sh#L20) to set `svf_root` to the directory where you just built SVF (the SVF source code directory) so that you can build Software-Security-Analysis using SVF, LLVM, and Z3 as libraries. Then type the following to set up the environmental variables:
 ```
 source env.sh
 ```
