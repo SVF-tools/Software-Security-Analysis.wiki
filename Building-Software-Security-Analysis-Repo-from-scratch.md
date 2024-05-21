@@ -22,7 +22,7 @@ $ sudo apt-get install -y cmake git gcc g++ libtinfo-dev libz-dev zip wget
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-If Homebrew is installed, run the following commands in your terminal.
+If Homebrew is installed, run the following commands in your terminal (cmake version >=3.23 is required).
 ```
 $ brew install cmake git
 ```
@@ -41,20 +41,6 @@ Build. This should take a few minutes (LLVM build may take over 10 mins).
 bash build.sh
 ```
 
-Save the full path to our SVF build in a variable (which will be used to build Software-Security-Analysis next).
-```
-source setup.sh
-```
-
-
-If success, you may see the output in the end like this:
-```angular2html
-SVF_DIR=/Users/z5489735/2023/Teaching/SVF
-LLVM_DIR=/Users/z5489735/2023/Teaching/SVF/llvm-16.0.0.obj
-Z3_DIR=/Users/z5489735/2023/Teaching/SVF/z3.obj
-```
-The `SVF_DIR`, `LLVM_DIR`, and `Z3_DIR` are the paths to the SVF source code, LLVM, and Z3 respectively. We will use these paths in the later step.
-
 Finally, move up a level.
 ```
 cd ..
@@ -68,6 +54,20 @@ Grab the Software-Security-Analysis sources.
 git clone https://github.com/SVF-tools/Software-Security-Analysis
 cd Software-Security-Analysis
 ```
+
+Edit `env.sh` at this [line](https://github.com/SVF-tools/Software-Security-Analysis/blob/c7719a72449d8ac82eb5b17ea788a8239bb83ba0/env.sh#L20) to set `svf_root` to the directory where you build SVF (the SVF source code directory) so that you can build Software-Security-Analysis using SVF, LLVM, and Z3 as libraries. Then type the following to set up the environmental variables:
+```
+source env.sh
+```
+
+If success, you may see the output in the terminal like this:
+```angular2html
+SVF_DIR=/your_path_to_SVF
+LLVM_DIR=/your_path_to_SVF/llvm-16.0.0.obj
+Z3_DIR=/your_path_to_SVF/SVF/z3.obj
+```
+The `SVF_DIR`, `LLVM_DIR`, and `Z3_DIR` are the paths to the SVF source code, LLVM, and Z3 respectively.
+
 
 Configure. We use the `Debug` build type to make debugging your assignments easier.
 ```
