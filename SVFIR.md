@@ -9,7 +9,8 @@ SVFIR/
 |-- compile.sh
 `-- src
     |-- swap.c
-    `-- example.c
+    |-- example.c
+    `-- demo.c
     
 ```
 ## 1. Get the latest code template
