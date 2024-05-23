@@ -74,7 +74,7 @@ Configure. We use the `Debug` build type to make debugging your assignments easi
 cmake -DCMAKE_BUILD_TYPE=Debug .
 ```
 
-Build.
+Build. (-j8 utilize multi-cores on your machine)
 ```
 make -j8
 ```
