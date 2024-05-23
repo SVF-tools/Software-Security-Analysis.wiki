@@ -17,7 +17,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 2. Lab-Exercise-1 coding task
 
-- Implement methods `reachability` and `solveWorklist` of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
+- Implement methods `reachability` (50%) and `solveWorklist` (50%) of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp). 
 - Run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
 - Upload `GraphAlgorithm.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
