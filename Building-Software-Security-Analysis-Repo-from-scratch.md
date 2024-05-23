@@ -41,7 +41,7 @@ Build. This should take a few minutes (LLVM build may take over 10 mins).
 bash build.sh
 ```
 
-Finally, move up a level.
+Finally, **move up one level**.
 ```
 cd ..
 ```
