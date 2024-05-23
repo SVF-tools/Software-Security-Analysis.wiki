@@ -76,7 +76,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug .
 
 Build.
 ```
-make
+make -j8
 ```
 
 Congratulations! All built.
