@@ -48,7 +48,7 @@ launch.json in order to run and debug
 
 - The two dot files (i.e, `example.ll.icfg.dot` and `example.ll.pag.dot`) will be generated under the `/home/SVF-tools/Teaching-Software-Verification/SVFIR` folder
 
-## 4. Visualize ICFG and SVFIR/PAG graph
+## 4. Visualize ICFG, Constraint Graph and SVFIR/PAG graph
 #### 4.1 VSCode Graphviz Interactive Preview extensions
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/graphviz.png|width=650px]]
