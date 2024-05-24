@@ -40,9 +40,15 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 2. Assignment 1 coding task
 
+- Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp).
 
-- Implement methods `reachability` (30%), `constraintSolving`(30%), `readSrcSnkFromFile`(20%) and `aliasCheck`(20%) of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp). 
-- Run `ctest -R ass1 -VV` and pass all tests (including those under folders `icfg`, `pta` and `taint`) without any assertion by [`test.cpp`](../blob/main/Assignment-1/Tests/test.cpp).
+|Function|Description|Marks|
+|-|-|-|
+|readSrcSnkFromFile|Identify sources and sinks by parsing `SrcSnk.txt` for reachability analysis|20%|
+|reachability|Context-sensitive ICFG traversal|30%|
+|solveWorklist|Andersen's Algorithm|30%|
+|aliasCheck|Check aliases of the two variables at source and sink|20%|
+
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
