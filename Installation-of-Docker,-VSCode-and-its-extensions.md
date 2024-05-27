@@ -52,6 +52,7 @@ Right click the container item and select 'Attach Visual Studio Code'
 #### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 #### - Search for `C/C++ ` and select Docker extension authored by Microsoft.
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png|width=400px]]
 
 ----
 # 2. Run and debug your program
