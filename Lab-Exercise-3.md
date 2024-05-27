@@ -15,35 +15,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
 ### 1.1 [launch.json](../blob/main/.vscode/launch.json)
-To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or use the below launch.json.
+To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
-```json
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "(lldb) Launch",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/bin/lab3",
-      "args": ["test1"],
-      "stopAtEntry": false,
-      "cwd": "${workspaceFolder}",
-      "environment": [],
-      "MIMode": "lldb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ],
-      "preLaunchTask": "C/C++: cpp build active file"
-    }
-  ]
-}
-```
-
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch_lab3.png|width=800px]]
 ## 2. Lab Exercise 3 task
 1. Implement methods from `AbstractExecutionMgr::test1()` to `AbstractExecutionMgr::test8()` in class `AbstractExecutionMgr` in [`AEMgr.cpp`](../blob/main/Lab-Exercise-3/AEMgr.cpp)
 2. Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-3/test.cpp). 
