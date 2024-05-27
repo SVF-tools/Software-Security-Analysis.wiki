@@ -126,9 +126,9 @@ VSCode is a source-code editor. This part is applicable to both Ubuntu/Debian an
 
   - Install the necessary extensions for C/C++ development in VSCode, like the Microsoft C/C++ extension for IntelliSense, debugging, and code browsing.
 
-![step6](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png)
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=400px]]
 
-![codelldb](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png)
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png|width=400px]]
 
 6. **Setup VSCode CMake build**
     - Guide on how to set up the CMake build system within VSCode, including configuring tasks and launch JSON files for building and debugging.
