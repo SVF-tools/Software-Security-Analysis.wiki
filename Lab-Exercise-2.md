@@ -18,34 +18,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 
 ### 1.1 [launch.json](../blob/main/.vscode/launch.json)
-To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or use the below launch.json.
+To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
-```json
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "(lldb) Launch",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/bin/lab2",
-      "args": ["test1"],
-      "stopAtEntry": false,
-      "cwd": "${workspaceFolder}",
-      "environment": [],
-      "MIMode": "lldb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ],
-      "preLaunchTask": "C/C++: cpp build active file"
-    }
-  ]
-}
-```
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch_lab2.png|width=800px]]
 
 
 ## 2. Lab-Exercise-2 task
