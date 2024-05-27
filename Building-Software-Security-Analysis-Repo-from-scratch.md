@@ -122,11 +122,13 @@ VSCode is a source-code editor. This part is applicable to both Ubuntu/Debian an
 
   - Visual Studio Code is a source-code editor. It can be installed by downloading it from the official website `https://code.visualstudio.com/`.
 
-### Install VSCode Plugins C/C++
+### Install VSCode Plugins C/C++ and CodeLLDB
 
   - Install the necessary extensions for C/C++ development in VSCode, like the Microsoft C/C++ extension for IntelliSense, debugging, and code browsing.
 
 ![step6](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/1.png)
+
+![codelldb](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png)
 
 6. **Setup VSCode CMake build**
     - Guide on how to set up the CMake build system within VSCode, including configuring tasks and launch JSON files for building and debugging.
