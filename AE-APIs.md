@@ -68,9 +68,6 @@
 | `AndersenPTA::analyze()`                       | Performs alias analysis on the program.                                                               |
 | `ICFGTraversal::identifySources()`             | Identifies sources in taint analysis.                                                                 |
 | `ICFGTraversal::identifySinks()`               | Identifies sinks in taint analysis.                                                                   |
-| `ICFGTraversal::aliasCheck(const CallICFGNode*, const CallICFGNode*)` | Checks for aliasing between two nodes.                                              |
-| `ICFGTraversal::reachability(const ICFGNode*, const ICFGNode*)`    | Checks reachability between two nodes and records all feasible paths.                                |
-| `ICFGTraversal::readSrcSnkFromFile(const string&)` | Reads sources and sinks for taint analysis from a file.                                              |
 | `CallICFGNode::getActualParms()`               | Retrieves the actual parameters of a function call node.                                              |
 | `CallICFGNode::getRetICFGNode()`               | Retrieves the return node of a function call node.                                                    |
 | `SVFVar::getId()`                              | Retrieves the ID of a variable.                                                                       |
