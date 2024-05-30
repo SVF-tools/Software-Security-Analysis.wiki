@@ -21,10 +21,10 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 |Function|Description|Marks|
 |-|-|-|
-|`reachability`|DFS to traverse each program path from src to dst|50%|
-|`solveWorklist`|Constraint solving to mimic points-to analysis |50%|
+|**`reachability`**|DFS to traverse each program path from src to dst|50%|
+|**`solveWorklist`**|Constraint solving to mimic points-to analysis |50%|
 
-- Hints for implementing `solveWorklist`. Each node on the graph represents a pointer and `pts` represents the points-to set of node. <br> The implementation requires iterative solving of the following rules by (1) propagating points-to sets among nodes on CGraph, and (2) adding new COPY edges until a fixed point is reached (i.e., no new copy edges are added). Note that the graph will become larger with newly added COPY edges once the solving reaches the convergence (no need to delete those edges at the end) 
+- **Hints for implementing `solveWorklist`**. Each node on the `CGraph` represents a pointer and `getPts` retrieves the points-to set of a node. The implementation requires iterative solving based on the following rules by (1) propagating points-to sets among nodes on `CGraph`, and (2) adding new COPY edges until a fixed point is reached (i.e., no new copy edges are added). Note that the graph will become larger with newly added COPY edges once the solving reaches the convergence (no need to delete those edges at the end). 
 
 |C-like form|Constraint form|Solving rule|Explaination|
 |-|-|-|-|
@@ -35,7 +35,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 
 
-- Run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
+- To test your implementation, run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
 - Upload `GraphAlgorithm.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. It does **NOT** mean that your solution is correct, even if you pass these two tests. You are encouraged to add **more test cases by yourself** to validate the correctness of your implementation.
 
 #### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder
