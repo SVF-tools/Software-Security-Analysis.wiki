@@ -44,9 +44,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 |Function|Description|Marks|
 |-|-|-|
-|readSrcSnkFromFile|Identify sources and sinks by parsing `SrcSnk.txt` for reachability analysis|20%|
+|readSrcSnkFromFile|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
 |reachability|Context-sensitive ICFG traversal|30%|
-|solveWorklist|Andersen's Algorithm|30%|
+|solveWorklist|Field-sensitive Andersen's Algorithm|30%|
 |aliasCheck|Check aliases of the two variables at source and sink|20%|
 
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
