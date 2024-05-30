@@ -21,8 +21,20 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 |Function|Description|Marks|
 |-|-|-|
-|reachability|DFS to traverse each program path from src to dst|50%|
-|solveWorklist|Constraint solving|50%|
+|`reachability`|DFS to traverse each program path from src to dst|50%|
+|`solveWorklist`|Constraint solving to mimic points-to analysis |50%|
+
+- Hints for implementing `solveWorklist`. Each node on the graph represents a pointer and `pts` represents the points-to set of node. <br> The implementation requires iterative solving of the following rules by (1) propagating points-to sets among nodes on CGraph, and (2) adding new COPY edges until a fixed point is reached (i.e., no new copy edges are added). Note that the graph will become larger with newly added COPY edges once the solving reaches the convergence (no need to delete those edges at the end) 
+
+|C-like form|Constraint form|Solving rule|Explaination|
+|-|-|-|-|
+|p = &o|p <--ADDR-- o   |  pts(p) = {o} | add `o` into `p`'s points-to set|
+|q = p|q <--COPY-- p   |  pts(q) = pts(q) ∪ pts(p) | union `p`'s points-to set into `q`'s one|
+|q = *p| q <--LOAD-- p   |  for each o ∈ pts(p) : q <--COPY-- o | for each `o` in `p`'s points-to set, add a COPY edge from `o` to `q` (if it is not on the graph)|
+|*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
+
+
+
 - Run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
 - Upload `GraphAlgorithm.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. It does **NOT** mean that your solution is correct, even if you pass these two tests. You are encouraged to add **more test cases by yourself** to validate the correctness of your implementation.
 
