@@ -1,93 +1,210 @@
-# APIs for Lab-Exercise-3 and Assignment-3.
+# Essential API Documentation for Labs and Assignments
 
-## AbstractExecutionMgr
-
-### `NodeID getNodeID(std::string name)`
-
-This function is used in Lab3 to declare a variable. For instance, for `int a`, you can declare a variable using `NodeID a_id = getNodeID("a")`.
-- **Returns:** A `NodeID` (Integer), which will be the ID of the variable `a` in `AbstractState`.
-
-### `unsigned int getMemObjAddress(std::string name)`
-
-This function retrieves the address of a variable. Under the framework of abstract interpretation, memory addresses are virtual. Our computation method is `0x7F000000 + NodeID`. For example, if `getNodeID("a")` returns 1, then `getMemObjAddress("a")` would return `0x7F000001`.
-
-## IntervalValue
-
-### `IntervalValue(int lb, int ub)`
-
-This function creates an `IntervalValue`, which is a type of `AbstractValue` (another type is `AddressValue`). Here, `lb` is the lower bound and `ub` is the upper bound. These typically represent the range of an integer type value.
-
-### `SVFIR::getBaseObjVar(NodeID)`
-Return the base object (e.g., entire array) given one of its elements. This is useful when trying to get the size of an allocated array when handling a GepStmt.
-
-## AddressValue
-
-### `AddressValue()`
-### `AddressValue(NodeID addr)`
-### `AddressValue(Set<NodeID> addrs)`
-
-These functions create an `AddressValue`, another type of `AbstractValue`. They store the address of objects pointed to by pointer variables. For example, if `int *a = &p` and `p`'s `NodeID` is 1 while `a`'s `NodeID` is 2, then on `AbstractTrace`, `a` corresponds to an `AddressValue` whose address is `0x7F000000 + 1`.
-
-## AbstractValue
-
-### `void join_with(AbstractValue& val)`
-### `void IntervalValue::join_with(IntervalValue& val)`
-### `void AddressValue::join_with(AddressValue& val)`
-
-This function merges two values into a larger value. For example, if `a` is [1,3] and `b` is [2,4], then `a.join_with(b)` will incorporate the value of `b` into `a`, resulting in `a` being [1,4].
-For addresses, two sets of addresses will be merged.
-
-## AbstractState
-
-### `void join_with(AbstractState& as)`
-
-This function merges two `AbstractStates` together. Each `AbstractValue` tries to merge with another `AbstractValue` with the same ID.
+## Lab-Exercise-1
 
 
-### `AbstractValue &load(u32_t addr)`
+| API                                       | Introduction                                                                                          |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `Node::getNodeID()`                       | Retrieves the node's ID.                                                                              |
+| `Node::getOutEdges()`                     | Retrieves all outgoing edges of the node.                                                             |
+| `CGEdge::getType()`                       | Retrieves the type of the edge.                                                                       |
+| `CGEdge::ADDR`                            | Represents an address edge type.                                                                      |
+| `CGEdge::COPY`                            | Represents a copy edge type.                                                                          |
+| `CGEdge::LOAD`                            | Represents a load edge type.                                                                          |
+| `CGEdge::STORE`                           | Represents a store edge type.                                                                         |
+| `CGraph::addPts(dst, src)`                | Adds the points-to set of the source node to the destination node.                                     |
+| `CGraph::pushIntoWorklist(nodeId)`        | Pushes the node ID into the worklist.                                                                 |
+| `CGraph::getNode(nodeId)`                 | Retrieves the node based on the node ID.                                                              |
+| `CGraph::getPts(nodeId)`                  | Retrieves the points-to set of the node.                                                              |
+| `CGNode::getInEdges()`                    | Retrieves all incoming edges of the node.                                                             |
+| `CGraph::addEdge(src, dst, type)`         | Adds an edge to the graph.                                                                            |
+| `CGNode::getOutEdges()`                   | Retrieves all outgoing edges of the node.                                                             |
+| `CGraph::unionPts(dst, src)`              | Merges the points-to sets of the source node and the destination node.                                 |
 
-This function takes an address (a value greater than `0x7F000000`) and returns the `AbstractValue` associated with that address. The returned value might be an `IntervalValue`, for example:
-In the code `int* a = malloc(); *a = 5; int p = *a;`, at the `int p = *a;` line, there will be a `load` instruction. The result of this `load` is an `IntervalValue` representing the interval `[5,5]`. The result could also be an `AddressValue`, if it involves dereferencing a multi-level pointer.
+## Lab-Exercise-2
 
-### `void store(u32_t addr, AbstractValue val)`
+| API                                       | Introduction                                                                                          |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `getZ3Expr("variable")`                   | Retrieves the Z3 expression of the specified variable.                                                |
+| `addToSolver(expr)`                       | Adds the expression to the solver.                                                                    |
+| `getMemObjAddress("variable")`            | Retrieves the memory object address of the specified variable.                                        |
+| `storeValue(pointer, value)`              | Stores the value at the location pointed to by the pointer.                                           |
+| `loadValue(pointer)`                      | Loads the value from the location pointed to by the pointer.                                          |
+| `getGepObjAddress(base, offset)`          | Retrieves the address of the GEP object based on the base address and offset.                         |
+| `solver.push()`                           | Pushes the current solver state onto the stack.                                                       |
+| `solver.pop()`                            | Pops the solver state from the stack.                                                                 |
+| `solver.check()`                          | Checks if the current solver state satisfies the constraints.                                         |
+| `solver.get_model()`                      | Retrieves the model of the solver.                                                                    |
+| `z3::model::eval(expr)`                   | Evaluates the expression in the model.                                                                |
+| `z3::sat`                                 | Indicates that the constraints are satisfiable.                                                       |
 
-This function takes an address (a value greater than `0x7F000000`) and an `AbstractValue` and stores the value at the specified address in `AbstractState`. The value might be an `IntervalValue`, for example, in `int* a = malloc(int); *a = 5;`, at the `*a = 5;` line, there is a `store` instruction where the `IntervalValue` `[5,5]` is stored at the address associated with `a` in `AbstractState`. It could also be an `AddressValue`, in which case `addr` would be a pointer to a pointer.
-
-
-# APIs may be used in Assignment-3
-
-## SVF::AbstractState
-
-### `unsigned int getByteOffset(const GepStmt* gep)`
-
-Reads a `GepStmt` and outputs the byte offset specified by this GepStmt. For example, `int arr[10]; arr[5] = 1;` will have a GepStmt related to `arr[5]`, and `getByteOffset` would return `4 * 5 = 20`.
-
-### `AbstractState getAbsState(const ICFGNode* node)`
-
-To understand this function, one must first be familiar with ICFG. It retrieves the `AbstractState` that was last analyzed at this `ICFGNode`.
-
-### `NodeID getInternalID(addr)`
-
-Reads an address, such as `0x7F000001`, strips the prefix `0x7F000000`, and returns the NodeID part.
-
-## SVF::SVFIR
-
-### `NodeID getGepObjAddress(AbstractState& as, u32_t pointer, APOffset offset)
-
-Takes an AbstractState `as`, a `NodeID` and an offset. For instance, for `int arr[10]; arr[5] = 1`, where `id` is the NodeID corresponding to the `arr` array and `ap` is the index `5`, it returns a NodeID representing the address of `arr[5]`.
-e.g. if the NodeId of `arr[5]` is 8, the address is 0x7F000008.
-
-## AbstractInterpretation
-
-### `size_t getAllocaInstByteSize(const AddrStmt* stmt)`
-
-Reads an `AddrStmt` and outputs the byte size associated with it. For example, for `int arr[10]`, which corresponds to an `AddrStmt`, it returns `10 * 4 = 40 Bytes`.
+## Lab-Exercise-3
 
 
-### `bool propagateStateIfFeasible(const ICFGNode* curNode)`
+| API                                       | Introduction                                                                                          |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `getNodeID("variable")`                   | Retrieves the node ID of the specified variable.                                                      |
+| `IntervalValue(lower, upper)`             | Creates an interval value.                                                                            |
+| `AbstractState::getInterval()`            | Retrieves the interval value of the abstract state.                                                   |
+| `AbstractState::store(addr, value)`       | Stores the value at the specified address.                                                            |
+| `AbstractState::load(addr)`               | Loads the value from the specified address.                                                           |
+| `AbstractValue::join_with(value)`         | Merges the current value with another value.                                                          |
+| `svf_assert(condition)`                   | Performs an assertion check and throws an exception if the condition is not met.                      |
+| `getMemObjAddress("variable")`            | Retrieves the memory object address of the specified variable.                                        |
+| `AbstractState::getAddrs()`               | Retrieves the set of addresses in the abstract state.                                                 |
+| `AddressValue(getMemObjAddress("variable"))` | Creates an address value initialized to the memory object address of the specified variable.        |
+| `AbstractState::widening(state)`          | Performs widening on the given state.                                                                 |
+| `AbstractState::narrowing(state)`         | Performs narrowing on the given state.                                                                |
+| `AbstractState::joinWith(state)`          | Merges the current state with another state.                                                          |
+| `IntervalValue::plus_infinity()`          | Retrieves an interval value representing positive infinity.                                           |
+| `IntervalValue::minus_infinity()`         | Retrieves an interval value representing negative infinity.                                           |
+| `AbstractValue::meet_with(value)`         | Performs an intersection operation between the current value and another value.                       |
 
-This function is typically used when visiting a new ICFGNode and needs to merge the `AbstractState` from preceding ICFGNodes. If it returns `True`, it indicates that the preceding `AbstractState` is valid. If `False`, it suggests that the preceding node cannot provide valid information, often due to the node not being analyzed or because the path from the preceding node to the current node includes an unsolvable branch decision (e.g., `if(true) {} else { // ICFG Node here is infeasible since the condition is always true}`).
+## Assignment-1
 
-### `bool isFixPointAfterWidening(const ICFGNode* cycle_head, AbstractState& pre_as)`
 
-Given the cycle head node of a loop (usually the node entering the loop) and the last `AbstractState pre_as` that was run at this location, this function performs a widening operation with `pre_as` and the current `AbstractState` recorded in `AbstractTrace`. If the `AbstractState` continues to increase after widening (not reaching a fixpoint), it returns `false`; otherwise, it is considered to have reached a fixpoint and returns `true`. The widened `AbstractState` is saved in `_postAbsTrace[cycle_head]`, meaning `getAbsState(cycle_head)` retrieves the widened `AbstractState`.
+| API                                            | Introduction                                                                                          |
+|------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `AndersenPTA::analyze()`                       | Performs alias analysis on the program.                                                               |
+| `ICFGTraversal::identifySources()`             | Identifies sources in taint analysis.                                                                 |
+| `ICFGTraversal::identifySinks()`               | Identifies sinks in taint analysis.                                                                   |
+| `ICFGTraversal::aliasCheck(const CallICFGNode*, const CallICFGNode*)` | Checks for aliasing between two nodes.                                              |
+| `ICFGTraversal::reachability(const ICFGNode*, const ICFGNode*)`    | Checks reachability between two nodes and records all feasible paths.                                |
+| `ICFGTraversal::readSrcSnkFromFile(const string&)` | Reads sources and sinks for taint analysis from a file.                                              |
+| `CallICFGNode::getActualParms()`               | Retrieves the actual parameters of a function call node.                                              |
+| `CallICFGNode::getRetICFGNode()`               | Retrieves the return node of a function call node.                                                    |
+| `SVFVar::getId()`                              | Retrieves the ID of a variable.                                                                       |
+| `AndersenPTA::alias(NodeID, NodeID)`           | Checks for aliasing between two nodes.                                                                |
+
+
+## Assignment-2
+
+| API                                       | Introduction                                                                                          |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `ICFGEdge::getDstNode()`                  | Retrieves the destination node of the current edge.                                                   |
+| `ICFGNode::getOutEdges()`                 | Retrieves all outgoing edges of the current ICFG node.                                                |
+| `ICFGEdge::isIntraCFGEdge()`              | Checks if the current edge is an intra-CFG edge.                                                      |
+| `SVFUtil::dyn_cast`                       | Performs dynamic type casting; returns null pointer if the cast fails.                                |
+| `CallCFGEdge::getCallSite()`              | Retrieves the call site of the call edge.                                                             |
+| `RetCFGEdge::getCallSite()`               | Retrieves the call site of the return edge.                                                           |
+| `std::set::count`                         | Checks if the set contains the specified element.                                                     |
+| `std::set::insert`                        | Inserts an element into the set.                                                                      |
+| `std::vector::push_back`                  | Adds an element to the end of the vector.                                                             |
+| `std::vector::pop_back`                   | Removes the last element from the vector.                                                             |
+| `std::pair::make_pair`                    | Creates a `std::pair` from two elements.                                                              |
+| `SSE::collectICFGPath()`                  | Collects the current path and adds it to the path set.                                                |
+| `CallCFGEdge::getSrcNode()`               | Retrieves the source node of the call edge.                                                           |
+| `ICFGNode::toString()`                    | Converts the ICFG node to a string representation.                                                    |
+| `SVFUtil::cast`                           | Performs static type casting.                                                                         |
+| `CallCFGEdge::getDstNode()`               | Retrieves the destination node of the call edge.                                                      |
+| `CallICFGNode::getSVFStmts()`             | Retrieves all SVF statements of the call ICFG node.                                                   |
+| `CallICFGNode::getActualParms()`          | Retrieves the actual parameters of the call ICFG node.                                                |
+| `AndersenPTA::getSolver()`                | Retrieves the solver for alias analysis.                                                              |
+| `AndersenPTA::push()`                     | Pushes the current state onto the solver's stack.                                                     |
+| `CallCFGEdge::getCallPEs()`               | Retrieves all call statements of the call edge.                                                       |
+| `getZ3Expr`                               | Converts a variable ID to a Z3 expression.                                                            |
+| `AndersenPTA::addToSolver(expr)`          | Adds the expression to the solver.                                                                    |
+| `RetCFGEdge::getDstNode()`                | Retrieves the destination node of the return edge.                                                    |
+| `RetCFGEdge::getSrcNode()`                | Retrieves the source node of the return edge.                                                         |
+| `RetICFGNode::getSVFStmts()`              | Retrieves all SVF statements of the return ICFG node.                                                 |
+| `RetCFGEdge::getRetPE()`                  | Retrieves the return statement of the return edge.                                                    |
+| `getEvalExpr`                             | Evaluates the value of a Z3 expression.                                                               |
+| `AndersenPTA::pop()`                      | Pops the current state from the solver's stack.                                                       |
+| `IntraCFGEdge::getCondition()`            | Retrieves the condition of the intra-CFG edge.                                                        |
+| `getCtx().int_val()`                      | Retrieves an integer value from the Z3 context.                                                       |
+| `getEvalExpr(cond == successorVal)`       | Evaluates the value of a conditional expression.                                                      |
+| `AndersenPTA::addToSolver(cond != successorVal)` | Adds the conditional expression to the solver.                                               |
+| `ICFGNode::getSVFStmts()`                 | Retrieves all SVF statements of the ICFG node.                                                        |
+| `AddrStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the address statement.                                   |
+| `AddrStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the address statement.                                    |
+| `getMemObjAddress`                        | Retrieves the address of the memory object.                                                           |
+| `CopyStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the copy statement.                                      |
+| `CopyStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the copy statement.                                       |
+| `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.                                      |
+| `LoadStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the load statement.                                       |
+| `z3Mgr->loadValue(rhs)`                   | Loads a value using the Z3 manager.                                                                   |
+| `StoreStmt::getRHSVarID()`                | Retrieves the right-hand side variable ID of the store statement.                                     |
+| `StoreStmt::getLHSVarID()`                | Retrieves the left-hand side variable ID of the store statement.                                      |
+| `z3Mgr->storeValue(lhs, rhs)`             | Stores a value using the Z3 manager.                                                                  |
+| `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the GEP statement.                                       |
+| `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the GEP statement.                                        |
+| `z3Mgr->getGepOffset(gep)`                | Retrieves the GEP offset.                                                                             |
+| `z3Mgr->getGepObjAddress(rhs, offset)`    | Retrieves the GEP object address.                                                                     |
+| `BinaryOPStmt::getOpVarID(0)`             | Retrieves the variable ID of the first operand of the binary operation statement.                     |
+| `BinaryOPStmt::getOpVarID(1)`             | Retrieves the variable ID of the second operand of the binary operation statement.                    |
+| `BinaryOPStmt::getResID()`                | Retrieves the result variable ID of the binary operation statement.                                   |
+| `BinaryOperator::Add`                     | Represents the addition operator.                                                                     |
+| `BinaryOperator::Sub`                     | Represents the subtraction operator.                                                                  |
+| `BinaryOperator::Mul`                     | Represents the multiplication operator.                                                               |
+| `BinaryOperator::SDiv`                    | Represents the signed division operator.                                                              |
+| `BinaryOperator::SRem`                    | Represents the signed remainder operator.                                                             |
+| `BinaryOperator::Xor`                     | Represents the bitwise XOR operator.                                                                  |
+| `BinaryOperator::And`                     | Represents the bitwise AND operator.                                                                  |
+| `BinaryOperator::Or`                      | Represents the bitwise OR operator.                                                                   |
+| `BinaryOperator::AShr`                    | Represents the arithmetic right shift operator.                                                       |
+| `BinaryOperator::Shl`                     | Represents the left shift operator.                                                                   |
+| `CmpStmt::getOpVarID(0)`                  | Retrieves the variable ID of the first operand of the comparison statement.                           |
+| `CmpStmt::getOpVarID(1)`                  | Retrieves the variable ID of the second operand of the comparison statement.                          |
+| `CmpStmt::getResID()`                     | Retrieves the result variable ID of the comparison statement.                                         |
+| `CmpInst::ICMP_EQ`                        | Represents the integer equality comparison operator.                                                  |
+| `CmpInst::ICMP_NE`                        | Represents the integer inequality comparison operator.                                                |
+| `CmpInst::ICMP_UGT`                       | Represents the unsigned greater than comparison operator.                                             |
+| `CmpInst::ICMP_SGT`                       | Represents the signed greater than comparison operator.                                               |
+| `CmpInst::ICMP_UGE`                       | Represents the unsigned greater than or equal comparison operator.                                    |
+| `CmpInst::ICMP_SGE`                       | Represents the signed greater than or equal comparison operator.                                      |
+| `CmpInst::ICMP_ULT`                       | Represents the unsigned less than comparison operator.                                                |
+| `CmpInst::ICMP_SLT`                       | Represents the signed less than comparison operator.                                                  |
+| `CmpInst::ICMP_ULE`                       | Represents the unsigned less than or equal comparison operator.                                       |
+| `CmpInst::ICMP_SLE`                       | Represents the signed less than or equal comparison operator.                                         |
+| `UnaryOPStmt`                             | Base class for unary operation statements.                                                            |
+| `BranchStmt`                              | Base class for branch statements.                                                                     |
+| `SelectStmt::getResID()`                  | Retrieves the result variable ID of the select statement.                                             |
+| `SelectStmt::getTrueValue()`              | Retrieves the true value of the select statement.                                                     |
+| `SelectStmt::getFalseValue()`             | Retrieves the false value of the select statement.                                                    |
+| `SelectStmt::getCondition()`              | Retrieves the condition of the select statement.                                                      |
+| `PhiStmt::getResID()`                     | Retrieves the result variable ID of the Phi statement.                                                |
+| `PhiStmt::getOpVarNum()`                  | Retrieves the number of operands of the Phi statement.                                                |
+| `PhiStmt::getOpVar(i)`                    | Retrieves the variable ID of the ith operand of the Phi statement.                                     |
+| `PhiStmt::getOpICFGNode(i)`               | Retrieves the ith operand node of the Phi statement.                                                  |
+| `CallPE`                                  | Base class for call points.                                                                           |
+| `RetPE`                                   | Base class for return points.                                                                         |
+
+## Assignment-3
+
+
+| API                                       | Introduction                                                         |
+|-------------------------------------------|----------------------------------------------------------------------|
+| `SVFUtil::isa<CallICFGNode>(stmt)`        | Checks if the given statement is a call ICFG node.                   |
+| `SVFUtil::dyn_cast<GepStmt>(stmt)`        | Dynamically casts the given statement to a `GepStmt` type.           |
+| `AbstractExecution::getAbsState(node)`    | Retrieves the abstract state of the given ICFG node.                 |
+| `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the `GepStmt`.           |
+| `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.          |
+| `AbstractState::getAddrs()`               | Retrieves the address values in the abstract state.                  |
+| `AbstractState::getInternalID(addr)`      | Retrieves the internal ID of the given address.                      |
+| `SVFUtil::cast<GepObjVar>(node)`          | Statically casts the given node to a `GepObjVar` type.               |
+| `_svfir->getGNode(id)`                    | Retrieves the SVFVar with the given ID.                              |
+| `_bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds the offset to the GEP object from the base.                     |
+| `_bufOverflowHelper.hasGepObjOffsetFromBase(objVar)` | Checks if the GEP object has an offset from the base.                |
+| `_bufOverflowHelper.getGepObjOffsetFromBase(objVar)` | Retrieves the offset of the GEP object from the base.                |
+| `_svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                          |
+| `_bufOverflowHelper.addBugToReporter(bug, node)` | Adds the detected bug to the reporter.                               |
+| `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                       |
+| `AbstractState::widening(state)`          | Performs widening on the given state.                                |
+| `AbstractState::narrowing(state)`         | Performs narrowing on the given state.                               |
+| `handleSingletonWTO(wto)`                 | Handles a singleton WTO (Weak Topological Order).                    |
+| `handleWTOComponents(components)`         | Handles WTO components.                                              |
+| `mergeStatesFromPredecessors(node, state)` | Merges states from predecessor nodes.                                |
+| `CopyStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the copy statement.      |
+| `CopyStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the copy statement.     |
+| `BinaryOPStmt::getOpVarID(index)`         | Retrieves the operand variable ID of the binary operation statement. |
+| `BinaryOPStmt::getResID()`                | Retrieves the result variable ID of the binary operation statement.  |
+| `BinaryOPStmt::getOpcode()`               | Retrieves the opcode of the binary operation statement.              |
+| `AbstractState::load(addr)`               | Loads the abstract value of the given address.                       |
+| `AbstractState::store(addr, val)`         | Stores the abstract value at the given address.                      |
+| `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.     |
+| `LoadStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the load statement.      |
+| `IntervalValue::getIntNumeral()`          | Retrieves the integer representation of the interval value.          |
+| `getByteOffset(state, gep)`               | Retrieves the byte offset of the GEP statement.                      |
+| `getElementIndex(state, gep)`             | Retrieves the element index of the GEP statement.                    |
+| `getGepObjAddress(state, varID, offset)`  | Retrieves the address of the GEP object.                             |
+
