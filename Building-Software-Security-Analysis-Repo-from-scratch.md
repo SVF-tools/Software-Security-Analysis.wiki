@@ -104,7 +104,7 @@ See the following table for running and debugging other executables in Labs and 
 |  Lab-Exercise-1  | "${workspaceFolder}/bin/lab1"      | "test1" |
 |  Lab-Exercise-2  | "${workspaceFolder}/bin/lab2"      | "test1" |
 |  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
-|  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-ifcg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/icfg/test1.ll"|
+|  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/icfg/test1.ll"|
 |  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
 |  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "Assignment-3/Tests/testcases/ae/test1.ll" |
 
