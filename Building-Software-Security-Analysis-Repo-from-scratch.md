@@ -27,7 +27,7 @@ If Homebrew is installed, run the following commands in your terminal (cmake ver
 $ brew install cmake git
 ```
 
-## 2 - Build SVF
+## 2 - Build [SVF](https://github.com/SVF-tools/SVF)
 
 This part is applicable to both Ubuntu/Debian and MacOS.
 Grab the SVF sources.
