@@ -44,12 +44,24 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 |Function|Description|Marks|
 |-|-|-|
-|readSrcSnkFromFile|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
-|reachability|Context-sensitive ICFG traversal|30%|
-|solveWorklist|Field-sensitive Andersen's Algorithm|30%|
-|aliasCheck|Check aliases of the two variables at source and sink|20%|
+|`readSrcSnkFromFile`|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
+|`reachability`|Context-sensitive ICFG traversal|30%|
+|`solveWorklist`|Field-sensitive Andersen's Algorithm|30%|
+|`aliasCheck`|Check aliases of the two variables at source and sink|20%|
+
+- Hints for implementing `reachability` and `solveWorklist`. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object).
+
+|C-like form|Constraint form|Solving rule|Explaination|
+|-|-|-|-|
+|p = &o|p <--ADDR-- o   |  pts(p) = {o} | add `o` into `p`'s points-to set|
+|q = p|q <--COPY-- p   |  pts(q) = pts(q) ∪ pts(p) | union `p`'s points-to set into `q`'s one|
+|q = *p| q <--LOAD-- p   |  for each o ∈ pts(p) : q <--COPY-- o | for each `o` in `p`'s points-to set, add a COPY edge from `o` to `q` (if it is not on the graph)|
+|*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
+|q = &p->fld | q <--GEP, fld-- p    |  for each o ∈ pts(p) : pts(q) = pts(q) ∪ {o.fld} | for each `o` in `p`'s points-to set, add `o`'s field object `o.fld` into `q`'s points-to set
+
 
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+
 
 
 #### *You will be working on `Assignment-1.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
