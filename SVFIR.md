@@ -24,6 +24,7 @@ SVFIR/
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
 clang -S -c -O0 -fno-discard-value-names -emit-llvm src/example.c -o example.ll
+opt -S -p=mem2reg swap.ll -o swap.ll   # optional command line to simplify the IR to promote memory operations to registers
 ```
 
 #### Option 2:  Generate LLVM IR via [`compile.sh`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/compile.sh)
@@ -46,6 +47,8 @@ launch.json in order to run and debug
 #### 3.2 Debug and run [`SVFIR.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/SVFIR.cpp)
 
 - The code in `SVFIR.cpp` shows examples of printing and dumping three types of code graphs, including ICFG, PAG and Constraint Graph.
+
+- **Tips for debugging:** Always good to use "toString()" method to understand the value of each node and each edge on a code graph
 
 - The two dot files (i.e, `example.ll.icfg.dot` and `example.ll.pag.dot`) will be generated under the `/home/SVF-tools/Teaching-Software-Verification/SVFIR` folder
 
