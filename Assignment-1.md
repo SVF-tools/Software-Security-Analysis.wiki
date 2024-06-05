@@ -59,6 +59,16 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
 |q = &p->fld | q <--GEP, fld-- p    |  for each o ∈ pts(p) : pts(q) = pts(q) ∪ {o.fld} | for each `o` in `p`'s points-to set, add `o`'s field object `o.fld` into `q`'s points-to set
 
+- To test your implementation (sanity checks)
+
+|Your implementation|ctest command line|
+|-|-|
+|Your reachability analysis| `ctest -R ass1-icfg -VV`|
+|Your points-to analysis | `ctest -R ass1-pta -VV` |
+|Your taint analysis | `ctest -R ass1-taint -VV` |
+|The entire Assignment-1 | `ctest -R ass1 -VV` |
+
+
 
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
