@@ -45,7 +45,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Function|Description|Marks|
 |-|-|-|
 |`readSrcSnkFromFile`|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
-|`reachability`|Context-sensitive ICFG traversal|30%|
+|`reachability`|Context-sensitive reachability analysis on the ICFG|30%|
 |`solveWorklist`|Field-sensitive inclusion-based points-to analysis (Andersen's analysis)|30%|
 |`aliasCheck`|Check aliases of the two variables at source and sink. Two variables <br> are aliases if their points-to sets have at least one overlapping element. |20%|
 
