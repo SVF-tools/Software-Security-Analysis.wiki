@@ -49,7 +49,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |`solveWorklist`|Field-sensitive Andersen's points-to analysis|30%|
 |`aliasCheck`|Check aliases of the two variables at source and sink. Two variables <br> are aliases if their points-to sets have at least one overlapping element. |20%|
 
-- Hints for implementing `reachability` and `solveWorklist`. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object).
+- **Tainted Information Flow**: Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(v1) ∩ pts(v2) = ∅ inferred by Andersen's field-sensitive analysis.
+
+- **Hints for implementing `reachability` and `solveWorklist`**. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object).
 
 |C-like form|Constraint form|Solving rule|Explaination|
 |-|-|-|-|
@@ -59,7 +61,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
 |q = &p->fld | q <--GEP, fld-- p    |  for each o ∈ pts(p) : pts(q) = pts(q) ∪ {o.fld} | for each `o` in `p`'s points-to set, add `o`'s field object `o.fld` into `q`'s points-to set
 
-- To test your implementation (sanity checks)
+- **To test your implementation (sanity checks)**
 
 |Your implementation|ctest command line|
 |-|-|
