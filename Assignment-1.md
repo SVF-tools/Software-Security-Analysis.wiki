@@ -46,8 +46,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |-|-|-|
 |`readSrcSnkFromFile`|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
 |`reachability`|Context-sensitive ICFG traversal|30%|
-|`solveWorklist`|Field-sensitive Andersen's Algorithm|30%|
-|`aliasCheck`|Check aliases of the two variables at source and sink|20%|
+|`solveWorklist`|Field-sensitive Andersen's points-to analysis|30%|
+|`aliasCheck`|Check aliases of the two variables at source and sink. <br> Two variables are aliases if their points-to sets have at least one overlapping element. |20%|
 
 - Hints for implementing `reachability` and `solveWorklist`. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object).
 
