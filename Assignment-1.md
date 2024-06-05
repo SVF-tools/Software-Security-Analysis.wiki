@@ -49,7 +49,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |`solveWorklist`|Field-sensitive inclusion-based points-to analysis (Andersen's analysis)|30%|
 |`aliasCheck`|Check aliases of the two variables at source and sink. Two variables <br> are aliases if their points-to sets have at least one overlapping element. |20%|
 
-- **Tainted Information Flow**: Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(v1) ∩ pts(v2) = ∅ inferred by Andersen's field-sensitive analysis.
+- **Tainted Information Flow**: Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(v1) ∩ pts(v2) != ∅ inferred by Andersen's field-sensitive analysis.
 
 - **Hints for implementing `reachability` and `solveWorklist`**. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object).
 
