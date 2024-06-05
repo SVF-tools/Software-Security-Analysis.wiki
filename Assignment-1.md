@@ -46,7 +46,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |-|-|-|
 |`readSrcSnkFromFile`|Identify sources and sinks by parsing APIs in `SrcSnk.txt` for reachability analysis|20%|
 |`reachability`|Context-sensitive ICFG traversal|30%|
-|`solveWorklist`|Field-sensitive Andersen's points-to analysis|30%|
+|`solveWorklist`|Field-sensitive inclusion-based points-to analysis (Andersen's analysis)|30%|
 |`aliasCheck`|Check aliases of the two variables at source and sink. Two variables <br> are aliases if their points-to sets have at least one overlapping element. |20%|
 
 - **Tainted Information Flow**: Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(v1) ∩ pts(v2) = ∅ inferred by Andersen's field-sensitive analysis.
