@@ -62,7 +62,7 @@ launch.json in order to run and debug
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/hviz_0.png|width=650px]]
 
-- Enter `Graphviz` and select `Interactive Preview (beside)
+- Enter `> Graphviz` and select `Interactive Preview (beside)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/hviz_1.png|width=650px]]
 
