@@ -100,7 +100,7 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 ----- 
 
 ----
-#### SVF::ConstraintGraph
+#### SVF::ConstraintGraph::getGepObjVar
 - Given an object `o` and a NormalGepCGEdge `gepEdge`, we could get the field object `fldObj` via the following code sample.
 
    ```
