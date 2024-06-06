@@ -70,7 +70,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Your taint analysis | `ctest -R ass1-taint -VV` |
 |The entire Assignment-1 | `ctest -R ass1 -VV` |
 
-- **Print out the points-to sets of each node**. Add `-print-pts` as an extra option for your `ass1` when you try to print all the points-to sets to validate your MAYALIAS and NOALIAS results. 
+- **Debugging TIPs for printing out the points-to sets of each node**. Add `-print-pts` as an extra option for your `ass1` when you try to print all the points-to sets to validate your MAYALIAS and NOALIAS results. 
 
 
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
