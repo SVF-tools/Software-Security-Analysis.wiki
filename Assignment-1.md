@@ -70,7 +70,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Your taint analysis | `ctest -R ass1-taint -VV` |
 |The entire Assignment-1 | `ctest -R ass1 -VV` |
 
-- **Debugging TIPs for printing out the points-to sets and Constraint Graph**. Add `-print-pts` as an extra option for your `ass1` when you try to print the points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the constraint graph (edges and nodes) or `-dump-constraint-graph` to dump it into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions).
+- **Debugging Tips for points-to sets and Constraint Graph**. Add `-print-pts` as an extra option for your `ass1` executable when you try to print out the points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the constraint graph (edges and nodes) or `-dump-constraint-graph` to dump it into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions).
 
 
 - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
