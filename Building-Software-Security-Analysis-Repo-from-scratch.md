@@ -167,28 +167,26 @@ And for `launch.json`, we need to change the `gdb` to `lldb` as the follwoing.
 
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "(lldb) Launch",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/bin/hello",
-            "args": [], 
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "environment": [],
-            "MIMode": "lldb",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ],
-            "preLaunchTask": "C/C++: cpp build active file"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "(lldb) Launch",
+      "type": "lldb",
+      "request": "launch",
+      // Please change to the executable of your current lab or assignment
+      // |  Lab/Assignment  | "program"                          | "args"  |
+      // |  Lab-Exercise-1  | "${workspaceFolder}/bin/lab1"      | "test1" |
+      // |  Lab-Exercise-2  | "${workspaceFolder}/bin/lab2"      | "test1" |
+      // |  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
+      // |  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
+      // |  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
+      // |  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "Assignment-3/Tests/testcases/ae/test1.ll" |
+      "program": "${workspaceFolder}/bin/hello",
+      "args": [], // may input the test llvm bc file or other options and flags the program may use
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "C/C++: cpp build active file"
+    }
+  ]
 }
 ```
 
