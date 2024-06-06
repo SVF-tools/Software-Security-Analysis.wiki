@@ -92,7 +92,7 @@ bin/hello
 
 With your favourite text editor, you can modify the sources in directories like `Assignment-1` or `HelloWorld`, run `make` again from the `Software-Security-Analysis` directory, and then rerun your programs.
 
-To debug assignments, simply run your assignment with a debugger (like LLDB or GDB), for example:
+To debug an executable in the command line, simply run your assignment with a debugger (like LLDB or GDB). **If you want to use VSCode, just skip this**:
 ```
 lldb bin/hello
 ```
