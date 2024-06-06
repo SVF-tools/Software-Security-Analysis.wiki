@@ -50,6 +50,7 @@ A [points-to set](https://github.com/SVF-tools/SVF/blob/master/include/Util/SVFB
 |SVF::BVDataPTAImpl::addPts(NodeID ptr, NodeID obj)| add `obj` into the points-to set of `ptr`; return true if the points-to set of `ptr` is changed|
 |SVF::BVDataPTAImpl::unionPts(NodeID ptr1, NodeID ptr2)| union the points-to set of `ptr2` into that of `ptr1`; return true if the points-to set of `ptr1` is changed after the union|
 |SVF::BVDataPTAImpl::getPts(NodeID ptr) | return the points-to set of `ptr`|
+|SVF::PointerAnalysis::dumpPts(NodeID ptr, PointsTo pts)| print out the points-to set of `ptr`|
 
 ## [Alias Relations]() 
 Two pointers (SVFVars) are aliases if their points-to sets share common object(s) determined by points-to analysis (e.g., AndersenPTA)
