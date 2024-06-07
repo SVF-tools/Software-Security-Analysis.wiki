@@ -30,10 +30,10 @@ opt -S -p=mem2reg swap.ll -o swap.ll   # optional command line to simplify the I
 #### Option 2:  Generate LLVM IR via [`compile.sh`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/compile.sh)
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
-sh compile.sh src/example.c
+sh compile.sh src/swap.c
 ```
 
-The .ll file (i.e., example.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
+The .ll file (i.e., swap.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
 
 
 ## 3. Run and debug code under the SVFIR folder 
