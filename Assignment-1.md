@@ -76,7 +76,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Constraint Edge | Corresponding Color in Dot graphs <br>(PAG and ConstraintGraph)|
 |-|-|
 |ADDR|Green|
-|COPY|Black|
+|COPY|Black or Grey (for interprocedural COPY edges)|
 |LOAD|Red|
 |STORE|Blue|
 |GEP|Purple|
