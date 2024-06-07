@@ -23,7 +23,7 @@ SVFIR/
 #### Option 1: Generate LLVM IR of [`example.c`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/src/example.c) via the following command line 
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
-clang -S -c -O0 -fno-discard-value-names -emit-llvm src/example.c -o example.ll
+clang -S -c -O0 -fno-discard-value-names -emit-llvm src/swap.c -o swap.ll
 opt -S -p=mem2reg swap.ll -o swap.ll   # optional command line to simplify the IR to promote memory operations to registers
 ```
 
