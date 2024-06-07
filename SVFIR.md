@@ -29,7 +29,7 @@ opt -S -p=mem2reg swap.ll -o swap.ll   # optional command line to simplify the I
 
 #### Option 2:  Generate LLVM IR via [`compile.sh`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/compile.sh)
 ```
-cd /home/SVF-tools/Software-Security-Analysis/CodeGraph
+cd /home/SVF-tools/Software-Security-Analysis/SVFIR
 sh compile.sh src/example.c
 ```
 
