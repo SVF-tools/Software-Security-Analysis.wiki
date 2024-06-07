@@ -9,6 +9,7 @@ SVFIR/
 |-- compile.sh
 `-- src
     |-- swap.c
+    |-- control-flow.c
     |-- example.c
     `-- demo.c
     
@@ -23,17 +24,17 @@ SVFIR/
 #### Option 1: Generate LLVM IR of [`example.c`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/src/example.c) via the following command line 
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
-clang -S -c -O0 -fno-discard-value-names -emit-llvm src/swap.c -o swap.ll
-opt -S -p=mem2reg swap.ll -o swap.ll   # optional command line to simplify the IR to promote memory operations to registers
+clang -S -c -O0 -fno-discard-value-names -emit-llvm src/example.c -o example.ll
+opt -S -p=mem2reg example.ll -o example.ll   # optional command line to simplify the IR to promote memory operations to registers
 ```
 
 #### Option 2:  Generate LLVM IR via [`compile.sh`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/SVFIR/compile.sh)
 ```
 cd /home/SVF-tools/Software-Security-Analysis/SVFIR
-sh compile.sh src/swap.c
+sh compile.sh src/example.c
 ```
 
-The .ll file (i.e., swap.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
+The .ll file (i.e., example.ll) will be generated under the `/home/SVF-tools/Software-Security-Analysis/SVFIR` folder
 
 
 ## 3. Run and debug code under the SVFIR folder 
