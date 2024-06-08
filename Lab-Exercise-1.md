@@ -30,8 +30,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |-|-|-|-|
 |p = &o|p <--ADDR-- o   |  pts(p) = pts(p) ∪ {o} | add `o` into `p`'s points-to set|
 |q = p|q <--COPY-- p   |  pts(q) = pts(q) ∪ pts(p) | union `p`'s points-to set into `q`'s one|
-|q = *p| q <--LOAD-- p   |  for each o ∈ pts(p) : q <--COPY-- o | for each `o` in `p`'s points-to set, add a COPY edge from `o` to `q` (if it is not on the graph)|
-|*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
+|q = *p| q <--LOAD-- p   |  for each o ∈ pts(p) : add q <--COPY-- o | for each `o` in `p`'s points-to set, add a COPY edge from `o` to `q` (if it is not on the graph)|
+|*q = p| q <--STORE-- p  |  for each o ∈ pts(q) : add o <--COPY-- p | for each `o` in `q`'s points-to set, add a COPY edge from `p` to `o` (if it is not on the graph)|
 
 
 
