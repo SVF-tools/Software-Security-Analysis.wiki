@@ -40,7 +40,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 2. Assignment 1 coding task
 
-- Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp).
+- Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp) by using some SVF APIs [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API).
 
 |Function|Description|Marks|
 |-|-|-|
