@@ -22,7 +22,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Function|Description|Marks|
 |-|-|-|
 |**`reachability`**|DFS to traverse and record each path from `src` to `dst` (each node appear at most once on each path) |50%|
-|**`solveWorklist`**|Constraint solving to mimic inclusion-based points-to analysis |50%|
+|**`solveWorklist`**|Constraint solving to mimic Andersen’s inclusion-based points-to analysis |50%|
 
 - **Hints for implementing `solveWorklist`**. Each node on the `CGraph` represents a pointer and `getPts` retrieves the points-to set of a node. The implementation requires iterative solving based on the following rules by (1) propagating points-to sets among nodes on `CGraph`, and (2) adding new COPY edges until a fixed point is reached (i.e., no new copy edges are added). Note that the graph will become larger with newly added COPY edges once the solving reaches the convergence (no need to delete those edges at the end). 
 
