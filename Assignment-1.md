@@ -40,7 +40,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 2. Assignment 1 coding task
 
-- Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp) by using some SVF APIs [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API).
+#### - Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment-1.cpp`](../blob/main/Assignment-1/Assignment-1.cpp) by using some SVF APIs [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API).
 
 |Function|Description|Marks|
 |-|-|-|
@@ -49,9 +49,11 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |`solveWorklist`|Field-sensitive inclusion-based points-to analysis (Andersen's analysis)|30%|
 |`aliasCheck`|Check aliases of the two variables at source and sink. Two variables <br> are aliases if their points-to sets have at least one overlapping element. |20%|
 
-- **Tainted Information Flow**: Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if both the following conditions satisfy: (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(`v1`) ∩ pts(`v2`) ≠ ∅ inferred by Andersen's field-sensitive analysis. Note that in this assignment, `v1` is the [return value](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#icfgnode) when calling a source function, and `v2` is any [argument](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#icfgnode) of the sink function.
+#### - Tainted Information Flow: 
+Given a _tainted_ source `v1@src` (variable `v1` at program point `src`), we say that a sink `v2@snk` is also _tainted_ if both the following conditions satisfy: (1) `src` reaches `snk` on the ICFG via context-sensitive reachability analysis, and (2) pts(`v1`) ∩ pts(`v2`) ≠ ∅ inferred by Andersen's field-sensitive analysis. Note that in this assignment, `v1` is the [return value](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#icfgnode) when calling a source function, and `v2` is any [argument](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#icfgnode) of the sink function.
 
-- **Tips for implementing `reachability` and `solveWorklist`**. The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object). Please refer to [this API](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#svfconstraintgraphgetgepobjvar) to obtain a field object (`getGepObjVar`) given a struct object and a field index. The constraint solving stops until a fixed point is reached (i.e., no new COPY edges are added and the points-to sets are unchanged). No particular order when resolving edges is needed when performing the constraint solving.
+#### - Tips for implementing `reachability` and `solveWorklist`. 
+The implementation of `reachability` differs from the one in Lab-Exercise-1 in that the paths collected need to be feasible in terms of context sensitivity (calls and returns ICFGNodes must match on each program path). The implementation of `solveWorklist` also differs from the one in Lab-Exercise-1 by following an additional field-sensitive rule, which distinguishes fields of each struct but is array-insensitive (treating all elements of an array as one object). Please refer to [this API](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#svfconstraintgraphgetgepobjvar) to obtain a field object (`getGepObjVar`) given a struct object and a field index. The constraint solving stops until a fixed point is reached (i.e., no new COPY edges are added and the points-to sets are unchanged). No particular order when resolving edges is needed when performing the constraint solving.
 
 |C-like form|Constraint form|Solving rule|Explaination|
 |-|-|-|-|
@@ -62,7 +64,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |q = &p->fld | q <--GEP, fld-- p    |  for each o ∈ pts(p) : pts(q) = pts(q) ∪ {o.fld} | for each `o` in `p`'s points-to set, add `o`'s field object `o.fld` into `q`'s points-to set
 
 
-- **To test your implementation (sanity checks)**
+#### - To test your implementation (sanity checks)
+
+Use `control + ~` to open a terminal in VSCode and then type the below command line
 
 |Your implementation|ctest command line|
 |-|-|
@@ -71,7 +75,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |Your taint analysis | `ctest -R ass1-taint -VV` |
 |The entire Assignment-1 | `ctest -R ass1 -VV` |
 
-- **Debugging Tips for points-to sets and Constraint Graph**. Add `-print-pts` as an extra option for your `ass1` executable when you try to print out the final points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the final constraint graph (edges and nodes) or `-dump-constraint-graph` to dump it into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). Retrieve a variable's points-to set, perform union operations or print out the points-to set using [these APIs](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#points-to-set-operations)
+#### - Debugging Tips for points-to sets and Constraint Graph. 
+Add `-print-pts` as an extra option for your `ass1` executable when you try to print out the final points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the final constraint graph (edges and nodes) or `-dump-constraint-graph` to dump it into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). Retrieve a variable's points-to set, perform union operations or print out the points-to set using [these APIs](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#points-to-set-operations)
 
 |Constraint Edge | Corresponding Color in Dot graphs <br>(PAG and ConstraintGraph)|
 |-|-|
@@ -81,11 +86,11 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 |STORE|Blue|
 |GEP|Purple|
 
-- Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission when you are finished with this assignment. Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+#### - Upload `Assignment-1.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission. 
 
+Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
-
-#### *You will be working on `Assignment-1.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
+#### - You will be working on `Assignment-1.cpp` only and there is **NO** need to modify other files under the Assignment-1 folder
 
 ## 3. Configuration && debugging 
 
