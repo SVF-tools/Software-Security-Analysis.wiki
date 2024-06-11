@@ -81,7 +81,7 @@ Add `-print-pts` as an extra option for your `ass1` executable when you try to p
 |Constraint Edge | Corresponding Color in Dot graphs <br>(PAG and ConstraintGraph)|
 |-|-|
 |ADDR|Green|
-|COPY|Black or Grey (for interprocedural COPY edges)|
+|COPY|Black or (dashed arrow for interprocedural COPY edges)|
 |LOAD|Red|
 |STORE|Blue|
 |GEP|Purple|
