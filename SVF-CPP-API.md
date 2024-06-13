@@ -144,7 +144,7 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
     For example,
 
     ```
-    SVFUtil::cast<CallICFGNode>(inode)->getParent()
+    SVFUtil::cast<CallICFGNode>(inode)->getCallSite()
     ```
 -----
 
