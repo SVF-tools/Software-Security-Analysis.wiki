@@ -1,4 +1,4 @@
-#### We describe the API of `Z3Mgr` and its subclasses `Z3ExampleMgr` (used in Assignment-3) and `Z3SSEMgr` (used in Assignment-4).
+#### We describe the API of `Z3Mgr` and its subclasses `Z3ExampleMgr` (used in Lab-Exercise-2) and `Z3SSEMgr` (used in Assignment-2).
 
 
 ## [Z3Mgr (Z3 Manager)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Z3Manager/Z3Mgr.h)
