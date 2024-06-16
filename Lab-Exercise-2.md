@@ -24,7 +24,7 @@ To enable debugging and running, switch your executable by setting the `program`
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions.
+1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions. SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
 |Method|Description|Marks|
 |-|-|-|
@@ -40,7 +40,6 @@ To enable debugging and running, switch your executable by setting the `program`
 3. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test0()` in `Test3.cpp` as an example to help get started. 
 
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
-SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
 
 ## 3. Debugging
 If you try to check the value of z3Expr, you can use `to_string()` to see the value. For example,
