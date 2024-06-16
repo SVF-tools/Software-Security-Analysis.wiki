@@ -28,9 +28,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Assignment 2 task
-1. Implement `dfs`, `printICFGPath` methods of class `ICFGTraversal` in [`Assignment-2.cpp`](../blob/main/Assignment-2/Assignment-2.cpp)
+1. Implement the following methods of class `SSE` in [`Assignment-2.cpp`](../blob/main/Assignment-2/Assignment-2.cpp)
 
-|Function|Description|Marks|
+|Method|Description|Marks|
 |-|-|-|
 |`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program |10%|
 |`SSE::collectICFGPath`|Collect each program path from the entry to each assertion of the program. In this function, you will need (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |10%|
