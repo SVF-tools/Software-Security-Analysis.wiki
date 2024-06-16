@@ -15,7 +15,7 @@
 |solver.push() | creates a new scope by saving the current stack |
 |solver.pop() | pop removes any expressions performed between it and the matching push|
 
-## [Z3ExampleMgr (Assign-3)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Assignment-2/Assignment-2.h)
+## [Z3ExampleMgr (Lab-Exercise-2)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Assignment-2/Assignment-2.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF::Z3ExampleMgr::getZ3Expr(u32_t val)| return the Z3 expression given a constant integer value (e.g., `getZ3Expr(5)` returns the expression `5`) |
@@ -28,7 +28,7 @@
 
 
 
-## [Z3SSEMgr (Assign-4)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Z3Manager/Z3Mgr.h)
+## [Z3SSEMgr (Assignment-2)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Z3Manager/Z3Mgr.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3SSEMgr:: createExprForValVar(const ValVar* val) | initialize the expr value for a top-level pointer|
