@@ -24,7 +24,18 @@ To enable debugging and running, switch your executable by setting the `program`
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp)
+1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test7()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions.
+
+|Method|Description|Marks|
+|-|-|-|
+|`test1`|Code statements with simple integers|12%|
+|`test2`|Code statements with single-level pointers|12%|
+|`test3`|Code statements with multi-level pointers|12%|
+|`test4`|Code statements with array and pointers|12%|
+|`test5`|Code statements with struct and pointers|12%|
+|`test6`|Code statements with branches |20%|
+|`test7`|Code statements with calls |20%|
+
 2. Run `ctest -R lab2 -VV` and pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
 3. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test0()` in `Test3.cpp` as an example to help get started. 
 
