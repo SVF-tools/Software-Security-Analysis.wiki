@@ -118,6 +118,10 @@ To enable debugging and running, switch your executable by setting the `program`
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug2.png|width=800px]]
 
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug3.png|width=800px]]
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug4.png|width=800px]]
+
 #### Step 3: During your debugging, you can also watch the value of a variable you are interested in. 
 
 -------
