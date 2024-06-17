@@ -105,13 +105,13 @@ To enable debugging and running, switch your executable by setting the `program`
 
 ### 3.2 Debug your code
 
-From [Configure-IDE](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Configure-IDE), we know how to set breakpoint, debug and watch the variables. If we want to check more complicated data structures like ICFG, Constraints Graph and Point-to Sets. Please read the following instructions.
+From [Configure-IDE](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Configure-IDE), we know how to set breakpoint, debug and watch the variables. If we want to check more complicated data structures like ICFG, ConstraintGraph and Point-to Sets. Please read the following instructions.
 
-#### Debugging tips for icfg
+#### Debugging for icfg
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug3.png|width=800px]]
 
-#### Debugging tips for constraintgraph and points-to-sets
+#### Debugging for ConstraintGraph and points-to-sets
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug4.png|width=800px]]
 
