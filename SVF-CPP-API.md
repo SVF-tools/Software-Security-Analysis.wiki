@@ -80,7 +80,7 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 |SVF::ConstraintEdge::getDstNode()| return the target node of this edge|
 |SVF::AndersenPTA::addCopyEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
 |SVF::ConstraintGraph::addCopyCGEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
-|SVF::NormalGepCGEdge| a subclass of ConstraintEdge which represents the field access of a struct object (SVF::VariantGEP is used to model pointer arithmetic for field access in C. We will not need to handle VariantGEP in this course.)|
+|SVF::NormalGepCGEdge| a subclass of ConstraintEdge which represents the field access of a struct object (Note that SVF::VariantGEPEdge as a subclass of GepCGEdge is used to model pointer arithmetic for field access in C. You don't need to handle VariantGEP in this assignment/course.)|
 |SVF::NormalGepCGEdge::getConstantFieldIdx()| return the field idx when accessing a struct field|
 |SVF::ConstraintGraph::getGepObjVar(fieldIdx)| return the field object given a field index |
 
