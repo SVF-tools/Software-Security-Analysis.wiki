@@ -116,13 +116,13 @@ If we want to check more complicated data structures like ICFG, ConstraintGraph 
 
 #### Debugging for ICFG
 
-according to [debugging-tips-for-icfg](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-1#--debugging-tips-for-icfg)
+As per [debugging-tips-for-icfg](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-1#--debugging-tips-for-icfg)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug3.png|width=800px]]
 
 #### Debugging for ConstraintGraph and points-to-sets
 
-according to [debugging-tips-for-constraintgraph-and-points-to-sets](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-1#--debugging-tips-for-constraintgraph-and-points-to-sets)
+As per [debugging-tips-for-constraintgraph-and-points-to-sets](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-1#--debugging-tips-for-constraintgraph-and-points-to-sets)
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug4.png|width=800px]]
 
