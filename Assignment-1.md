@@ -105,22 +105,17 @@ To enable debugging and running, switch your executable by setting the `program`
 
 ### 3.2 Debug your code
 
-#### *If there is an assertion or unexpected output, you will need to debug and find bugs.
+From [Configure-IDE](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Configure-IDE), we know how to set breakpoint, debug and watch the variables. If we want to check more complicated data structures like ICFG, Constraints Graph and Point-to Sets. Please read the following instructions.
 
-#### Step 1: Set the breakpoint where you want to stop your program and press the 'debug' button
-
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug1.png|width=800px]]
-
-#### Step 2: 'Step over' /'Step in' / 'Step out' 
-- 'Step over' to the next step of your program
-- 'Step in' to the current line of your program
-- 'Step out' to mainstream of your program where you stepped in before
-
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug2.png|width=800px]]
+#### Debugging tips for icfg
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug3.png|width=800px]]
 
+#### Debugging tips for constraintgraph and points-to-sets
+
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug4.png|width=800px]]
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug5.png|width=800px]]
 
 #### Step 3: During your debugging, you can also watch the value of a variable you are interested in. 
 
