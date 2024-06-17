@@ -75,8 +75,11 @@ Use `control + ~` to open a terminal in VSCode and then type the below command l
 |Your taint analysis | `ctest -R ass1-taint -VV` |
 |The entire Assignment-1 | `ctest -R ass1 -VV` |
 
-#### - Debugging tips for points-to sets and ICFG and Constraint Graph. 
-Add `-print-pts` as an extra option for your `ass1` executable when you try to print out the final points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the final constraint graph (edges and nodes) or `-dump-constraint-graph` and `-dump-icfg` to dump the code graphs into [dot files to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). Retrieve a variable's points-to set, perform union operations or print out the points-to set using [these APIs](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#points-to-set-operations)
+#### - Debugging tips for ICFG. 
+Add `-dump-icfg` as an extra option of `-icfg` for your `ass1` executable when debugging your `reachability` implementation. This will dump ICFG into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). 
+
+#### - Debugging tips for ConstraintGraph and points-to sets. 
+Add `-print-pts` as an extra option of `-pta` for your `ass1` executable when debugging your `solveWorklist` implementation and you could print out the final points-to set of each node to validate your MAYALIAS and NOALIAS results. You could also use `-print-constraint-graph` to print out the final constraint graph (edges and nodes) or `-dump-constraint-graph` to dump it into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). Retrieve a variable's points-to set, perform union operations or print out the points-to set using [these APIs](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-CPP-API#points-to-set-operations)
 
 |Constraint Edge | Corresponding Color in Dot graphs <br>(PAG and ConstraintGraph)|
 |-|-|
