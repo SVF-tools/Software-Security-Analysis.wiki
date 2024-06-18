@@ -33,7 +33,7 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 |Method|Description|Marks|
 |-|-|-|
 |`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program |10%|
-|`SSE::collectICFGPath`|Collect each program path from the entry to each assertion of the program. In this function, you will need (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |10%|
+|`SSE::collectAndTranslatePath`|Collect each program path from the entry to each assertion of the program. In this function, you will need (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |10%|
 |`SSE::handleCall`|Translate callPE and return true if the path is feasible, infeasible otherwise |10%|
 |`SSE::handleRet`|Translate retPE and return true if the path is feasible, infeasible otherwise |10%|
 |`SSE::handleBranch`|Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, infeasible otherwise)|10%|
