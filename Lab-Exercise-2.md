@@ -24,7 +24,7 @@ To enable debugging and running, switch your executable by setting the `program`
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions. SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API).
+1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions. SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API). We have provided `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test3()` with results validations in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp#L49) as examples to help you write your validation for the remaining `test4()` to `test10()`.
 
 |Method|Description|Marks|
 |-|-|-|
@@ -40,7 +40,7 @@ To enable debugging and running, switch your executable by setting the `program`
 |`test10`|Code statements with calls |10%|
 
 2. Run `ctest -R lab2 -VV` and pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
-3. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. We have provided `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test3()` with results validations in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp#L49) as examples to help you write your validation for the remaining `test4()` to `test10()`.
+3. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
 
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 
