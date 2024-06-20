@@ -37,7 +37,7 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 |`SSE::handleCall`|Translate callPE and return true if the path is feasible, otherwise infeasible (returning false) |10%|
 |`SSE::handleRet`|Translate retPE and return true if the path is feasible, otherwise infeasible (returning false) |10%|
 |`SSE::handleBranch`|Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, otherwise infeasible|20%|
-|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt`|30% (5% each)|
+|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt` into constraints |30% (5% each)|
 
 #### - Run `ctest -R ass2 -VV` Pass the test without any assertion by [`test-sse.cpp`](../blob/main/Assignment-2/Tests/test-sse.cpp). 
 #### - Upload `Assignment-2.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
