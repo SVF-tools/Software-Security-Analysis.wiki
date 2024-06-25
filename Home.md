@@ -5,7 +5,7 @@
 |2| Lecture: [LLVM, SVFIR and Control-Flow]() <br> Lab: [Code Graphs, Control-Flow Reachability]()  | [LLVM-IR](https://godbolt.org/z/sra58dhbG) [SVF-IR](SVFIR) <br> [SVF APIs](SVF-CPP-API)   |  | [Assignment-1](Assignment-1) | |
 |3| Lecture: [Data-Flow and Taint Analysis]()<br>Lab: [Information Flow Tracking]() |  | | |
 |4| Lecture: [Code Verification and Theorem Prover]() <br> Lab: [z3 theorem prover]() | [Z3 Constraints](https://jfmc.github.io/z3-play)| [Lab-Exercise-2](Lab-Exercise-2)| |
-|5| Lecture: [Automated Theorem Proving]() <br> Lab: [Manual Assertion-based Verification using Z3]()| [SVF Z3 APIs](SVF-Z3-API)| | [Assignment-2](Assignment-2)|
+|5| Lecture: [Assertion Verification Using Symbolic Execution]() <br> Lab: [Manual Assertion-based Verification using Z3]()| [SVF Z3 APIs](SVF-Z3-API)| | [Assignment-2](Assignment-2)|
 |6| Study Break | |||
 |7| Lecture: [Code Verification using Symbolic Execution]() <br>Lab: [Automated Code Assertion Verification using Z3]()||||
 |8| Lecture: [Abstract Interpretation Foundations]() <br>Lab: [Basic Concepts and Examples]() |  |[Lab-Exercise-3](Lab-Exercise-3)| [Assignment-3](Assignment-3)|
