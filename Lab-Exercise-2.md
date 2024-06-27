@@ -24,7 +24,11 @@ To enable debugging and running, switch your executable by setting the `program`
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions. SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API). We have provided `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test3()` with results validations in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp#L49) as examples to help you write your validation for the remaining `test4()` to `test10()`.
+1. Implement methods from `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3ExampleMgr.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Z3ExampleMgr.cpp) to translate C code into Z3 logic expressions and solve them to prove assertions. SVF Z3Mgr APIs to help with your implementation [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API). We have provided `Z3ExampleMgr::test1()` to `Z3ExampleMgr::test3()` with some result  validation code in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp#L49) as examples to help you write your validation for the remaining `test4()` to `test10()`. 
+
+2. Note that the validation code in `test1()` to `test2()` is not meant to be complete. You will need to check counterexamples to validate your translation. For example, given a program `prog` and an assert `Q`, you will need to translate the negation of Q and check unsat of `prog ∧ ¬Q` to prove the non-existence of counterexamples, and also evaluate individual variables' values (e.g., variable a) if you know `a`'s value. For example, z3Mgr->getEvalExpr("a") == 3. 
+
+3. For closed-world programs (value initializations are fixed and there are no inputs from externals), checking sat of `prog ∧ Q` is the same as checking unsat `prog ∧ ¬Q`
 
 |Method|Description|Marks|
 |-|-|-|
@@ -39,8 +43,8 @@ To enable debugging and running, switch your executable by setting the `program`
 |`test9`|Code statements with struct and pointers|10%|
 |`test10`|Code statements with calls |10%|
 
-2. Run `ctest -R lab2 -VV` and pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
-3. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
+4. Run `ctest -R lab2 -VV` and pass the test without any assertion by [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/test.cpp). 
+5. Upload `Z3Example.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
 
 #### *You will be working on `Z3Mgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-2 folder
 
