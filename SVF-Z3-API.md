@@ -39,6 +39,7 @@
 |SVF::Z3SSEMgr::callingCtxToStr| return the calling context in the form of string.|
 |SVF::Z3SSEMgr::getZ3Expr(u32_t idx, const CallStack& callingCtx)| return the z3 expression given an SVFVarID and a calling context|
 |SVF::SSE::getZ3Expr(u32_t idx)| return the z3 expression given an SVFVarID and the current calling context `callingCtx`|
+|SVF::SSE::getCtx().int_val(0)|return the z3 expression for int literal 0 (don't use getZ3Expr(0) in Assignment-2)| 
 |SVF::SSE::getEvalExpr(z3::expr e)|  checks if the constraints added to the Z3 solver are satisfiable. If so, evaluates e within this model, returning the evaluated result like bool, int, real and string |
 |SVF::Z3Mgr::printZ3Exprs()|print all z3 expressions in the solver without solving or evaluation|
 |SVFIR::getValueNode(SVF::Value*)| get the VarID given an SVF Value*| 
