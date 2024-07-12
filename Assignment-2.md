@@ -45,7 +45,7 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 
 
 #### *You will be working on `Assignment-2.cpp` only and there is **NO** need to modify other files under the Assignment-2 folder
-SVF APIs to help with your implementation [SVF CPP API](SVF-CPP-API).
+SVF APIs to help with your implementation [SVF Z3 API](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVF-Z3-API).
 
 ## 3. Configuration, Debug and visualize ICFG
 
