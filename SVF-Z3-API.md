@@ -34,7 +34,7 @@
 |SVF:: Z3SSEMgr:: createExprForObjVar(const ObjVar* obj)| initialize the expr value for an object (address-taken variables and constants)|
 |SVF:: Z3SSEMgr::getMemObjAddress(u32_t idx) |return the address expr of a ObjVar | 
 |SVF:: Z3SSEMgr::getGepObjAddress(z3::expr pointer, u32_t offset)| return the field address given a pointer pointing to a struct object and an offset| 
-|SVF:: Z3SSEMgr::getGepOffset(const GepStmt* gep) |return the offset (`u32_t`) given a GepStmt | 
+|SVF:: Z3SSEMgr::getGepOffset(const GepStmt* gep, const CallStack& callingCtx) |return the offset (`u32_t`) given a GepStmt and the current calling context | 
 |SVF:: Z3SSEMgr:: printExprValues | dump the values of all expressions added to the solver|
 |SVF::Z3SSEMgr::callingCtxToStr| return the calling context in the form of string.|
 |SVF::Z3SSEMgr::getZ3Expr(u32_t idx, const CallStack& callingCtx)| return the z3 expression given an SVFVarID and a calling context|
