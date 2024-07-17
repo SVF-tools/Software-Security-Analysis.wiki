@@ -40,25 +40,25 @@
 
 ## Lab-Exercise-3
 
-
 | API                                       | Introduction                                                                                          |
 |-------------------------------------------|------------------------------------------------------------------------------------------------------|
 | `getNodeID("variable")`                   | Retrieves the node ID of the specified variable.                                                      |
 | `IntervalValue(lower, upper)`             | Creates an interval value.                                                                            |
-| `AbstractState::getInterval()`            | Retrieves the interval value of the abstract state.                                                   |
-| `AbstractState::store(addr, value)`       | Stores the value at the specified address.                                                            |
-| `AbstractState::load(addr)`               | Loads the value from the specified address.                                                           |
+| `AEState::getInterval()`                  | Retrieves the interval value of the abstract state.                                                   |
 | `AbstractValue::join_with(value)`         | Merges the current value with another value.                                                          |
 | `svf_assert(condition)`                   | Performs an assertion check and throws an exception if the condition is not met.                      |
 | `getMemObjAddress("variable")`            | Retrieves the memory object address of the specified variable.                                        |
-| `AbstractState::getAddrs()`               | Retrieves the set of addresses in the abstract state.                                                 |
+| `AEState::getAddrs()`                     | Retrieves the set of addresses in the abstract state.                                                 |
 | `AddressValue(getMemObjAddress("variable"))` | Creates an address value initialized to the memory object address of the specified variable.        |
-| `AbstractState::widening(state)`          | Performs widening on the given state.                                                                 |
-| `AbstractState::narrowing(state)`         | Performs narrowing on the given state.                                                                |
-| `AbstractState::joinWith(state)`          | Merges the current state with another state.                                                          |
+| `AEState::widening(state)`                | Performs widening on the given state.                                                                 |
+| `AEState::narrowing(state)`               | Performs narrowing on the given state.                                                                |
+| `AEState::joinWith(state)`                | Merges the current state with another state.                                                          |
 | `IntervalValue::plus_infinity()`          | Retrieves an interval value representing positive infinity.                                           |
 | `IntervalValue::minus_infinity()`         | Retrieves an interval value representing negative infinity.                                           |
 | `AbstractValue::meet_with(value)`         | Performs an intersection operation between the current value and another value.                       |
+| `getGepObjAddress("variable", offset)`    | Retrieves the GEP (GetElementPtr) object address of the specified variable with the given offset.     |
+| `AEState::loadValue(varId)`               | Loads the abstract value from the variable ID's address.                                              |
+| `AEState::storeValue(varId, val)`         | Stores the abstract value at the variable ID's address.                                               |
 
 ## Assignment-1
 
