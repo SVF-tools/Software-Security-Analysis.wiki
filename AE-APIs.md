@@ -37,11 +37,11 @@
 | `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
 | `AEState::getInternalID(addr)`            | Retrieves the internal ID of the given address.                                 |
 | `SVFUtil::cast<GepObjVar>(node)`          | Statically casts the given node to a `GepObjVar` type.                          |
-| `_svfir->getGNode(id)`                    | Retrieves the SVFVar with the given ID.                                         |
-| `_bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds the offset to the GEP object from the base.                                |
-| `_bufOverflowHelper.hasGepObjOffsetFromBase(objVar)` | Checks if the GEP object has an offset from the base.                           |
-| `_bufOverflowHelper.getGepObjOffsetFromBase(objVar)` | Retrieves the offset of the GEP object from the base.                           |
-| `_svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
+| `svfir->getGNode(id)`                    | Retrieves the SVFVar with the given ID.                                         |
+| `bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds the offset to the GEP object from the base.                                |
+| `bufOverflowHelper.hasGepObjOffsetFromBase(objVar)` | Checks if the GEP object has an offset from the base.                           |
+| `bufOverflowHelper.getGepObjOffsetFromBase(objVar)` | Retrieves the offset of the GEP object from the base.                           |
+| `svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
@@ -79,3 +79,193 @@
 | `AbstractExecutionHelper::addToGepObjOffsetFromBase(obj, offset)` | Adds the offset to the GEP object from the base.                               |
 | `AbstractExecutionHelper::hasGepObjOffsetFromBase(obj)` | Checks if the GEP object has an offset from the base.                          |
 | `AbstractExecutionHelper::getGepObjOffsetFromBase(obj)` | Retrieves the offset of the GEP object from the base.                          |
+
+
+----
+#### AEState::getInternalID(addr)
+- Retrieve the internal ID associated with a given address.
+
+    For example,
+
+    ```cpp
+    // Assuming 'addr' is a valid address object
+    int internalID = AEState::getInternalID(addr);
+    std::cout << "Internal ID: " << internalID << std::endl;
+    ```
+
+    **Input:** `addr` (an address object starting with 0x7f****), e.g. 0x7f0005
+    
+    **Output:** Internal ID associated with `addr` (remove the mask of 0x7f0000), e.g. 5 (0x7f0005 remove the mask)
+
+-----
+
+#### bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)
+- Add an offset to the GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'GepObjVar' is a valid Gep object variable and 'offset' is an integer
+    bufOverflowHelper.addToGepObjOffsetFromBase(gepObjVar, offset);
+    ```
+
+    **Input:** `gepObjVar` (a gep object variable), `offset` (an Interval Value)
+    
+    **Output:** None (operation performed)
+
+-----
+
+#### bufOverflowHelper.hasGepObjOffsetFromBase(objVar)
+- Check if there is a GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'objVar' is a valid object variable
+    bool hasOffset = bufOverflowHelper.hasGepObjOffsetFromBase(gepObjVar);
+    ```
+
+    **Input:** `gepObjVar` (a gep object variable)
+    
+    **Output:** Boolean indicating if there is a GEP object offset from the base
+
+-----
+
+#### bufOverflowHelper.getGepObjOffsetFromBase(objVar)
+- Retrieve the GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'objVar' is a valid object variable
+    IntervalValue accessOffset = _bufOverflowHelper.getGepObjOffsetFromBase(objVar);
+    std::cout << "GEP object offset from base: " << accessOffset.toString() << std::endl;
+    ```
+
+    **Input:** `gepObjVar` (a gep object variable)
+    
+    **Output:** Interval value representing the GEP object offset from the base
+
+-----
+
+#### svfir->getBaseObj(id)->getByteSizeOfObj()
+- Get the byte size of a base object given its ID.
+
+    For example,
+
+    ```cpp
+    // Assuming 'id' is a valid object ID
+    u32_t byteSize = svfir->getBaseObj(id)->getByteSizeOfObj();
+    std::cout << "Byte size of base object: " << byteSize << std::endl;
+    ```
+
+    **Input:** `id` (an object ID)
+    
+    **Output:** Unsigned integer representing the byte size of the base object
+
+-----
+
+#### AEState::getByteOffset(gep)
+- Retrieve the byte offset (has lower and upper bound) for a given GEP instruction.
+
+    For example,
+
+    ```cpp
+    // Assuming 'gep' is a valid GEP instruction
+    IntervalValue byteOffset = AEState::getByteOffset(gep);
+    std::cout << "Byte offset: " << byteOffset.toString() << std::endl;
+    ```
+
+    **Input:** `gep` (a GEP instruction)
+    
+    **Output:** IntervalValue representing the byte offset
+
+-----
+
+#### AEState::getGepObjAddrs(varID, offset)
+- Get the addresses of GEP objects given a variable ID and an offset.
+
+    For example,
+
+    ```cpp
+    // Assuming 'varID' is a valid variable ID and 'offset' is an integer
+    auto gepObjAddrs = AEState::getGepObjAddrs(varID, offset);
+    std::cout << "GEP object addresses: ";
+    for (const auto& addr : gepObjAddrs) {
+        std::cout << "0x" << std::hex << addr << ", ";
+    }
+    std::cout << std::endl;
+    ```
+
+    **Input:** `varID` (a variable ID), `offset` (an Interval Value)
+    
+    **Output:** List of addresses of GEP objects
+
+-----
+
+#### AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)
+- Update the GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'gepAddrs' and 'objAddrs' are valid address lists and 'offset' is an integer
+    AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset);
+    ```
+
+    **Input:** `gepAddrs` (list of GEP addresses), `objAddrs` (list of object addresses), `offset` (an IntervalValue)
+    
+    **Output:** None (operation performed). For example, for $gepObj = getelementptr $obj, 20. gepAddrs is the addresses of $gepObj, objAddrsis the addresses of $obj, 20 is the offset (if it is concrete value, the lower bound and the upper bound are both equal to 20.)
+
+-----
+
+#### AbstractExecution::getAccessOffset(objId, gep)
+- Retrieve the access offset for a given object ID and GEP instruction.
+
+    For example,
+
+    ```cpp
+    // Assuming 'objId' is a valid object ID and 'gep' is a valid GEP instruction
+    IntervalValue accessOffset = AbstractExecution::getAccessOffset(objId, gep);
+    std::cout << "Access offset: " << accessOffset.toString() << std::endl;
+    ```
+
+    **Input:** `objId` (an object ID), `gep` (a GEP instruction)
+    
+    **Output:** IntervalValue representing the access offset
+
+-----
+
+#### AbstractExecutionHelper::addToGepObjOffsetFromBase(gepObjVar, offset)
+- Add an offset to the GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'gepObjVar' is a valid object and 'offset' is an interval value
+    AbstractExecutionHelper::addToGepObjOffsetFromBase(gepObjVar, offset);
+    std::cout << "Added offset to GEP object from base." << std::endl;
+    ```
+
+    **Input:** `gepObjVar` (an gepObjVar), `offset` (an Interval Value)
+    
+    **Output:** None (operation performed)
+
+-----
+
+#### AbstractExecutionHelper::getGepObjOffsetFromBase(gepObjVar)
+- Retrieve the GEP object offset from the base object.
+
+    For example,
+
+    ```cpp
+    // Assuming 'gepObjVar' is a valid gep object
+    IntervalValue offset = AbstractExecutionHelper::getGepObjOffsetFromBase(gepObjVar);
+    std::cout << "GEP object offset from base: " << offset.toString() << std::endl;
+    ```
+
+    **Input:** `gepObjVar` (an gep object)
+    
+    **Output:** Interval Value representing the GEP object offset from the base
+
+-----
