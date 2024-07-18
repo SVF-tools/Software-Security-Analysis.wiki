@@ -269,3 +269,29 @@
     **Output:** Interval Value representing the GEP object offset from the base
 
 -----
+#### AEState::printAbstractTrace()
+- Print the abstract trace of the execution.
+
+    For example,
+
+    ```cpp
+    // Assuming `AEState` is an Abstract Trace
+    AEState& as = getAbsStateFromTrace(icfgNode);
+    as.printAbstractTrace();
+    ```
+
+    **Input:** None
+    
+    **Output:** Prints the abstract trace to the standard output, e.g.
+
+   ```
+-----------Var and Value-----------
+Var4                 Value: [5, 5]
+Var2                 Value: [5, 5]
+Var1                 Value: {0x7f000005}
+0x7f000005           Value: [5, 5]
+-----------------------------------------
+   ```
+
+
+-----
