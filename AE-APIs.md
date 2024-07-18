@@ -45,7 +45,7 @@
 
 -----
 
-#### `AEState::loadValue(varId)` and `AEState::storeValue(varId, val)`
+#### AEState::loadValue(varId) and AEState::storeValue(varId, val)
 
     For example,
 
