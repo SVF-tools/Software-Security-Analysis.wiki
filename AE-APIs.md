@@ -21,6 +21,87 @@
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the variable ID's address.                                               |
 | `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
 
+-----
+
+#### `AEState::widening(state)`
+- Perform widening on the current state with another state.
+
+    For example,
+
+    ```cpp
+    void exampleWidening() {
+        AEState as1, as2;
+        NodeID a = getNodeID("a");
+        as1[a] = IntervalValue(1, 5); // as1: a in [1, 5]
+        as2[a] = IntervalValue(3, 10); // as2: a in [3, 10]
+        AEState widenedState = as1.widening(as2); widenedState: a in [1, +inf]
+    }
+   
+    ```
+
+    **Input:** `state` (an AEState)
+    
+    **Output:** Widened state (an AEState)
+
+-----
+
+#### `AEState::loadValue(varId)` and `AEState::storeValue(varId, val)`
+
+    For example,
+
+    ```cpp
+
+    void exampleLoadValue() {
+        AEState as;
+        NodeID a = getNodeID("a");
+        NodeID p = getNodeID("p");
+        as[p] = AddressValue(getMemObjAddress("malloc"));
+        as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
+        AbstractValue loadedValue = as.loadValue(p);
+        std::cout << loadedValue.toString() << std::endl;
+    }
+    ```
+
+    **Input:** `varId` (a NodeID)
+    
+    **Output:** Loaded value (an AbstractValue, can be Interval Value or Address Value)
+
+-----
+
+#### `AEState::printAbstractTrace()`
+- Print the abstract trace for debugging purposes.
+
+    For example,
+
+    ```cpp
+
+    void examplePrintAbstractTrace() {
+        AEState as;
+        NodeID a = getNodeID("a");
+        NodeID b = getNodeID("b");
+
+        as[a] = IntervalValue(1, 5); // a in [1, 5]
+        as[b] = IntervalValue(3, 7); // b in [3, 7]
+
+        as.printAbstractTrace(); // Print the abstract trace for debugging
+    }
+
+    ```
+
+    **Input:** None
+    
+    **Output:** None (prints the abstract trace)
+
+```
+-----------Var and Value-----------
+Var4                 Value: [5, 5]
+Var2                 Value: [5, 5]
+Var1                 Value: {0x7f000005}
+0x7f000005           Value: [5, 5]
+——————————————---------------------
+```
+
+-----
 
 
 ## Assignment-3
