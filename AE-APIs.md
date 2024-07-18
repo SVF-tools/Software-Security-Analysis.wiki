@@ -34,7 +34,7 @@
         NodeID a = getNodeID("a");
         as1[a] = IntervalValue(1, 5); // as1: a in [1, 5]
         as2[a] = IntervalValue(3, 10); // as2: a in [3, 10]
-        AEState widenedState = as1.widening(as2); widenedState: a in [1, +inf]
+        AEState widenedState = as1.widening(as2); // widenedState: a in [1, +inf]
     }
    
     ```
