@@ -61,6 +61,7 @@
 | `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
 | `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
 | `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
+| `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
 | `AbstractExecution::runOnModule(icfg)`    | Runs the abstract execution on the given ICFG module.                           |
 | `AbstractExecution::handleSingletonWTO(node)` | Handles a singleton WTO node in the control flow graph.                        |
 | `AbstractExecution::handleCycleWTO(cycle)` | Handles a WTO cycle in the control flow graph.                                  |
