@@ -45,24 +45,33 @@
 
 -----
 
-#### AEState::loadValue(varId) and AEState::storeValue(varId, val)
+#### `AEState::loadValue(varId)` and `AEState::storeValue(varId, val)`
+- Load and store values associated with a variable ID.
 
     For example,
 
     ```cpp
+    #include "AEMgr.h"
 
-    void exampleLoadValue() {
-        AEState as;
-        NodeID a = getNodeID("a");
-        NodeID p = getNodeID("p");
-        as[p] = AddressValue(getMemObjAddress("malloc"));
-        as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
-        AbstractValue loadedValue = as.loadValue(p);
-        std::cout << loadedValue.toString() << std::endl;
+    namespace SVF {
+
+        void exampleLoadValue() {
+            AEState as;
+            NodeID a = getNodeID("a");
+            NodeID p = getNodeID("p");
+
+            as[p] = AddressValue(getMemObjAddress("malloc"));
+            as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
+
+            AbstractValue loadedValue = as.loadValue(p);
+
+            std::cout << loadedValue.toString() << std::endl;
+        }
+
     }
     ```
 
-    **Input:** `varId` (a NodeID)
+    **Input:** `varId` (a NodeID), `val` (an AbstractValue)
     
     **Output:** Loaded value (an AbstractValue, can be Interval Value or Address Value)
 
