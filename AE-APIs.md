@@ -3,6 +3,7 @@
 
 ## Lab-Exercise-3
 
+
 | API                                       | Introduction                                                                                          |
 |-------------------------------------------|------------------------------------------------------------------------------------------------------|
 | `getNodeID("variable")`                   | Retrieves the node ID of the specified variable.                                                      |
@@ -14,13 +15,12 @@
 | `AEState::widening(state)`                | Performs widening on the given state.                                                                 |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                                                |
 | `AEState::joinWith(state)`                | Merges the current state with another state.                                                          |
-| `IntervalValue::plus_infinity()`          | Retrieves an interval value representing positive infinity.                                           |
-| `IntervalValue::minus_infinity()`         | Retrieves an interval value representing negative infinity.                                           |
 | `AbstractValue::meet_with(value)`         | Performs an intersection operation between the current value and another value.                       |
 | `getGepObjAddress("variable", offset)`    | Retrieves the GEP (GetElementPtr) object address of the specified variable with the given offset.     |
 | `AEState::loadValue(varId)`               | Loads the abstract value from the variable ID's address.                                              |
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the variable ID's address.                                               |
 | `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
+
 
 
 ## Assignment-3
