@@ -284,14 +284,14 @@
     
     **Output:** Prints the abstract trace to the standard output, e.g.
 
-   ```
+```
 -----------Var and Value-----------
 Var4                 Value: [5, 5]
 Var2                 Value: [5, 5]
 Var1                 Value: {0x7f000005}
 0x7f000005           Value: [5, 5]
------------------------------------------
-   ```
+——————————————
+```
 
 
 -----
