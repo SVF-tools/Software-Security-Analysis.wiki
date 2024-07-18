@@ -9,7 +9,6 @@
 | `IntervalValue(lower, upper)`             | Creates an interval value.                                                                            |
 | `AbstractValue::getInterval()`                  | Retrieves the interval value of the abstract state.                                                   |
 | `AbstractValue::join_with(value)`         | Merges the current value with another value.                                                          |
-| `svf_assert(condition)`                   | Performs an assertion check and throws an exception if the condition is not met.                      |
 | `getMemObjAddress("variable")`            | Retrieves the memory object address of the specified variable.                                        |
 | `AddressValue(getMemObjAddress("variable"))` | Creates an address value initialized to the memory object address of the specified variable.        |
 | `AEState::widening(state)`                | Performs widening on the given state.                                                                 |
