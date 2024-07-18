@@ -61,3 +61,21 @@
 | `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
 | `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
 | `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
+| `AbstractExecution::runOnModule(icfg)`    | Runs the abstract execution on the given ICFG module.                           |
+| `AbstractExecution::handleSingletonWTO(node)` | Handles a singleton WTO node in the control flow graph.                        |
+| `AbstractExecution::handleCycleWTO(cycle)` | Handles a WTO cycle in the control flow graph.                                  |
+| `AbstractExecution::handleGlobalNode()`   | Handles global variables and initializations.                                   |
+| `AbstractExecution::analyse()`            | The driver function to conduct the overall analysis of the program.             |
+| `AbstractExecution::updateAbsState(stmt)` | Updates the abstract state for each type of SVF statement.                      |
+| `AbstractExecution::reportBufOverflow(node)` | Reports a buffer overflow for a given ICFG node.                               |                                           
+| `AbstractExecution::handleStubFunctions(call)` | Handles stub functions for verifying abstract interpretation results.          |
+| `AbstractExecution::handleCallSite(callnode)` | Handles a call site in the control flow graph.                                 |
+| `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base.    |
+| `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
+| `AbstractExecution::ensureAllAssertsValidated()` | Ensures all assertions are validated.                                          |
+| `AbstractExecution::initWTO()`            | Marks recursive functions in the call graph.                                    |
+| `AbstractExecutionHelper::addBugToReporter(e, node)` | Adds a detected bug to the bug reporter and prints the report.                |
+| `AbstractExecutionHelper::printReport()`  | Prints the buffer overflow report.                                             |
+| `AbstractExecutionHelper::addToGepObjOffsetFromBase(obj, offset)` | Adds the offset to the GEP object from the base.                               |
+| `AbstractExecutionHelper::hasGepObjOffsetFromBase(obj)` | Checks if the GEP object has an offset from the base.                          |
+| `AbstractExecutionHelper::getGepObjOffsetFromBase(obj)` | Retrieves the offset of the GEP object from the base.                          |
