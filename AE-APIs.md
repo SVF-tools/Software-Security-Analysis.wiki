@@ -42,7 +42,6 @@
 | `_bufOverflowHelper.hasGepObjOffsetFromBase(objVar)` | Checks if the GEP object has an offset from the base.                           |
 | `_bufOverflowHelper.getGepObjOffsetFromBase(objVar)` | Retrieves the offset of the GEP object from the base.                           |
 | `_svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
-| `_bufOverflowHelper.addBugToReporter(bug, node)` | Adds the detected bug to the reporter.                                          |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
@@ -76,7 +75,6 @@
 | `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
 | `AbstractExecution::ensureAllAssertsValidated()` | Ensures all assertions are validated.                                          |
 | `AbstractExecution::initWTO()`            | Marks recursive functions in the call graph.                                    |
-| `AbstractExecutionHelper::addBugToReporter(e, node)` | Adds a detected bug to the bug reporter and prints the report.                |
 | `AbstractExecutionHelper::printReport()`  | Prints the buffer overflow report.                                             |
 | `AbstractExecutionHelper::addToGepObjOffsetFromBase(obj, offset)` | Adds the offset to the GEP object from the base.                               |
 | `AbstractExecutionHelper::hasGepObjOffsetFromBase(obj)` | Checks if the GEP object has an offset from the base.                          |
