@@ -51,24 +51,19 @@
     For example,
 
     ```cpp
-    #include "AEMgr.h"
+    void exampleLoadValue() {
+        AEState as;
+        NodeID a = getNodeID("a");
+        NodeID p = getNodeID("p");
 
-    namespace SVF {
+        as[p] = AddressValue(getMemObjAddress("malloc"));
+        as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
 
-        void exampleLoadValue() {
-            AEState as;
-            NodeID a = getNodeID("a");
-            NodeID p = getNodeID("p");
+        AbstractValue loadedValue = as.loadValue(p);
 
-            as[p] = AddressValue(getMemObjAddress("malloc"));
-            as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
-
-            AbstractValue loadedValue = as.loadValue(p);
-
-            std::cout << loadedValue.toString() << std::endl;
-        }
-
+        std::cout << loadedValue.toString() << std::endl;
     }
+
     ```
 
     **Input:** `varId` (a NodeID), `val` (an AbstractValue)
