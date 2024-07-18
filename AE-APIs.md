@@ -22,6 +22,7 @@
 | `getGepObjAddress("variable", offset)`    | Retrieves the GEP (GetElementPtr) object address of the specified variable with the given offset.     |
 | `AEState::loadValue(varId)`               | Loads the abstract value from the variable ID's address.                                              |
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the variable ID's address.                                               |
+| `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
 
 
 ## Assignment-3
