@@ -19,7 +19,7 @@
 | `getGepObjAddress("variable", offset)`    | Retrieves the GEP (GetElementPtr) object address of the specified variable with the given offset.     |
 | `AEState::loadValue(varId)`               | Loads the abstract value from the variable ID's address.                                              |
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the variable ID's address.                                               |
-| `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
+| `AEState::printAbstractState()` | Prints the abstract trace for debugging purposes.                               |
 
 -----
 
@@ -72,7 +72,7 @@
 
 -----
 
-#### `AEState::printAbstractTrace()`
+#### `AEState::printAbstractState()`
 - Print the abstract trace for debugging purposes.
 
     For example,
@@ -87,7 +87,7 @@
         as[a] = IntervalValue(1, 5); // a in [1, 5]
         as[b] = IntervalValue(3, 7); // b in [3, 7]
 
-        as.printAbstractTrace(); // Print the abstract trace for debugging
+        as.printAbstractState(); // Print the abstract trace for debugging
     }
 
     ```
@@ -144,7 +144,7 @@ Var1                 Value: {0x7f000005}
 | `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
 | `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
 | `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
-| `AEState::printAbstractTrace()` | Prints the abstract trace for debugging purposes.                               |
+| `AEState::printAbstractState()` | Prints the abstract trace for debugging purposes.                               |
 | `AbstractExecution::runOnModule(icfg)`    | Runs the abstract execution on the given ICFG module.                           |
 | `AbstractExecution::handleSingletonWTO(node)` | Handles a singleton WTO node in the control flow graph.                        |
 | `AbstractExecution::handleCycleWTO(cycle)` | Handles a WTO cycle in the control flow graph.                                  |
@@ -352,7 +352,7 @@ Var1                 Value: {0x7f000005}
     **Output:** Interval Value representing the GEP object offset from the base
 
 -----
-#### AEState::printAbstractTrace()
+#### AEState::printAbstractState()
 - Print the abstract trace of the execution.
 
     For example,
@@ -360,7 +360,7 @@ Var1                 Value: {0x7f000005}
     ```cpp
     // Assuming `AEState` is an Abstract Trace
     AEState& as = getAbsStateFromTrace(icfgNode);
-    as.printAbstractTrace();
+    as.printAbstractState();
     ```
 
     **Input:** None
