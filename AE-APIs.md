@@ -79,7 +79,7 @@
 
     ```cpp
 
-    void examplePrintAbstractTrace() {
+    void examplePrintAbstractState() {
         AEState as;
         NodeID a = getNodeID("a");
         NodeID b = getNodeID("b");
