@@ -55,7 +55,7 @@
         AEState as;
         NodeID a = getNodeID("a");
         NodeID p = getNodeID("p");
-
+        NodeID malloc = getNodeID("malloc");
         as[p] = AddressValue(getMemObjAddress("malloc"));
         as.storeValue(p, IntervalValue(42, 42)); // Store 42 at address p
 
