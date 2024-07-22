@@ -95,7 +95,7 @@ int arr[5];
 int* ptr = arr + 3;
 ptr[4] = 1;
 ```
-Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effective length still supports the current offset. If a bug is detected, an `Assign3Exception` should be thrown.
+Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effective length still supports the current offset. If a bug is detected, call `reportBufOverflow` to report a bug.
 
 
 ## 3. Configuration && debugging 
