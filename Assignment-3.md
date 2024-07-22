@@ -45,18 +45,44 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 #### *You will be working on `Assignment-3.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
 SVF AE APIs to help with your implementation [SVF AE API](AE-APIs).
 
-### 2.1 Write updateStateOnGep and updateStateOnStore
-In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnCopy`. These functions translate SVF Statements, including `AddrStmt`, `BinaryOpStmt`, `CmpStmt`, `LoadStmt`, etc.
+### 2.1 Write updateStateOnCopy, updateStateOnBinary, updateStateOnStore, updateStateOnLoad, updateStateOnGep, and updateStateOnPhi
+In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnSelect`. These functions translate SVF Statements, including `AddrStmt`, `CmpStmt`, `LoadStmt`, etc.
 
-Your task is to implement `StoreStmt` and `GepStmt`. The `updateStateOnStore `function should store the RHS value at the memory address corresponding to the LHS value in `AbstractState` which is from calling `getAbsState`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
+Your task is to implement `CopyStmt`, `BinaryOpStmt`, `StoreStmt`, `LoadStmt`, `GepStmt`, and `PhiStmt`. The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
 
-The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated state in LHS value in `AbstractState` which is from calling `getAbsState`.
+The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated state in LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
 
-### 2.2 Implement handleCycle
+The `updateStateOnCopy` function should copy the RHS value to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+
+The `updateStateOnBinary` function should perform the binary operation specified by the `BinaryStmt` and store the result in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+
+The `updateStateOnLoad` function should load the value from the memory address corresponding to the RHS value and store it in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+
+The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+
+### 2.2 Implement handleCycleWTO
 The handleCycle function needs enhancements to include widening and narrowing logic. This will enable the function to handle large loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of i.
 
 ### 2.3 Implement Buffer Overflow Detection
-This task involves implementing the function `bufOverflowDetection`. This function takes an `SVFStmt` as input. If the statement is an `AddrStmt`, it indicates a pointer, array, or variable memory allocation point. You need to record the effective byte size of the `VarID` in `obj2size`. If it is a `GepStmt`, it means that there is an attempt to access an offset of a pointer or array. At this point, you must update the record in `obj2size` to adjust the effective byte size of the `VarID`.
+This task involves implementing the function `bufOverflowDetection`. This function takes an `SVFStmt` as input. If the statement is a `GepStmt`, it indicates an attempt to access an offset of a pointer or array.
+
+The provided framework already includes the following steps:
+
+1. Identifying if the statement is a `GepStmt`.
+2. Using the `updateGepObjOffsetFromBase` function to update the offsets for the GEP objects.
+
+You need to complete the following tasks:
+
+1. **Check Object Sizes and Access Offsets**: After updating the offsets using `updateGepObjOffsetFromBase`, you need to check if the access offset exceeds the effective byte size of the object.
+2. **Report Buffer Overflow**: If an access offset is found to exceed the object's size, you should report a buffer overflow.
+
+Specifically, in the `bufOverflowDetection` function, you need to:
+
+- Retrieve the base address and size of the object.
+- Get the access offset.
+- Compare the access offset with the object's size. If the offset exceeds the size, report a buffer overflow.
+
+Ensure you use the provided tools and functions correctly to perform these checks and report any buffer overflows.
 
 It is important to note that a buffer overflow bug may occur during a `GepStmt`. For example:
 ```
