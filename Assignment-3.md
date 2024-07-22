@@ -61,7 +61,7 @@ The `updateStateOnLoad` function should load the value from the memory address c
 The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
 
 ### 2.2 Implement handleCycleWTO
-The handleCycle function needs enhancements to include widening and narrowing logic. This will enable the function to handle large loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of i.
+The handleCycleWTO function needs enhancements to include widening and narrowing logic. This will enable the function to handle large loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of i.
 
 ### 2.3 Implement Buffer Overflow Detection
 This task involves implementing the function `bufOverflowDetection`. This function takes an `SVFStmt` as input. If the statement is a `GepStmt`, it indicates an attempt to access an offset of a pointer or array.
