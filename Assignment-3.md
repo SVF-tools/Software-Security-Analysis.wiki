@@ -37,7 +37,7 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
 ## 2. Assignment 3 task
-1. Implement `bufOverflowDetection`, `handleCycle`, `updateStateOnCopy`, `updateStateOnStore`, `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnBinary`, `updateStateOnPhi`  methods of class `AbstractExecution` in [`Assignment-3.cpp`](../blob/main/Assignment-3/Assignment-3.cpp)
+1. Implement `updateStateOnCopy`, `updateStateOnStore`, `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnBinary`, `updateStateOnPhi`, `bufOverflowDetection`, `handleCycleWTO`, methods of class `AbstractExecution` in [`Assignment-3.cpp`](../blob/main/Assignment-3/Assignment-3.cpp)
 2. Run `ctest -R ass3 -VV` Pass the test without any assertion by [`test-ae.cpp`](../blob/main/Assignment-3/Tests/test-ae.cpp). 
 3. Upload `Assignment-3.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-3/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
