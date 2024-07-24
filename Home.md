@@ -9,7 +9,7 @@
 |6| Study Break | |||
 |7| Lecture: [Code Verification using Symbolic Execution](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/6.sse-inter.pdf) <br>Lab: [Automated Code Assertion Verification using Z3](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/6.lab-sse.pdf)||||
 |8| Lecture: [Abstract Interpretation Foundations](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/7.abs.pdf) <br>Lab: [Basic Concepts and Examples](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/7.lab-abs.pdf) |  |[Lab-Exercise-3](Lab-Exercise-3)| [Assignment-3](Assignment-3)|
-|9| Lecture: [Abstract Interpretation for Code Analysis](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/8.abs-code.pdf) <br>Lab: [Manual Abstract Interpretation](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/8.lab.abs-code.pdf) | [SVF AE APIs](AE-APIs) | | |
+|9| Lecture: [Abstract Interpretation for Code Analysis and Verification](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/8.abs-code.pdf) <br>Lab: [Manual Abstract Interpretation](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/8.lab.abs-code.pdf) | [SVF AE APIs](AE-APIs) | | |
 |10| Lecture: [Buffer Overflow Detection using Abstract Interpretation]() <br>Lab: [Implementation and testing]() |  | ||
 
 
