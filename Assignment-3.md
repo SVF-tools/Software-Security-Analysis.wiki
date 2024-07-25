@@ -40,27 +40,26 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 
 |Method|Description|Marks|
 |-|-|-|
-|`updateStateOnCopy`|Copy RHS value to LHS value in AEState from getAbsStateFromTrace.|10%|
-|`updateStateOnStore`|Store RHS value at the memory address corresponding to LHS value in AEState from getAbsStateFromTrace.|10%|
-|`updateStateOnLoad`|Load value from memory address corresponding to RHS value and store in LHS value in AEState from getAbsStateFromTrace.|10%|
-|`updateStateOnGep`|Compute virtual address by adding offset to base pointer and store in LHS value in AEState from getAbsStateFromTrace.|10%|
-|`updateStateOnBinary`|Perform binary operation specified by BinaryStmt and store result in LHS value in AEState from getAbsStateFromTrace.|10%|
-|`updateStateOnPhi`|Merge values from predecessor blocks and store in LHS value in AEState from getAbsStateFromTrace.|10%|
-|`bufOverflowDetection`|Check if access offset exceeds object size and report buffer overflow if it does.|20%|
-|`handleCycleWTO`|Enhance to include widening and narrowing logic for handling large loop bounds efficiently.|20%|
+|`updateStateOnCopy`|Handle COPYStmt|10%|
+|`updateStateOnStore`|Handle StoreStmt|10%|
+|`updateStateOnLoad`|Handle LoadStmt|10%|
+|`updateStateOnGep`|Handle GepStmt|10%|
+|`updateStateOnBinary`|Handle BinaryStmt.|10%|
+|`updateStateOnPhi`|Handle PhiStmt.|10%|
+|`bufOverflowDetection`|Check bufferoverflow at GepStmt.|20%|
+|`handleCycleWTO`|Widening and narrowing for loops.|20%|
 
 1. Implement `updateStateOnCopy`, `updateStateOnStore`, `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnBinary`, `updateStateOnPhi`, `bufOverflowDetection`, `handleCycleWTO`, methods of class `AbstractExecution` in [`Assignment-3.cpp`](../blob/main/Assignment-3/Assignment-3.cpp)
 2. Run `ctest -R ass3 -VV` Pass the test without any assertion by [`test-ae.cpp`](../blob/main/Assignment-3/Tests/test-ae.cpp). 
-3. Upload `Assignment-3.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-3/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+3. Upload `Assignment-3.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Here, we only provided several simple test cases under `Assignment-3/Tests/ae` for assertion validation and `Assignment-3/Tests/buf` for buffer overflow detection. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
 #### *You will be working on `Assignment-3.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
-SVF AE APIs to help with your implementation [SVF AE API](AE-APIs).
+[SVF AE API](AE-APIs) to help with your implementation.
 
-### 2.1 Write updateStateOnCopy, updateStateOnBinary, updateStateOnStore, updateStateOnLoad, updateStateOnGep, and updateStateOnPhi
-In Assignment-3.cpp, we provide implementations for functions such as `updateStateOnAddr` and `updateStateOnSelect`. These functions translate SVF Statements, including `AddrStmt`, `CmpStmt`, `LoadStmt`, etc.
+### 2.1 In Assignment-3.cpp, we have provided the implementations for some functions, and you will need to implement the functions as in the above table.
 
-Your task is to implement `CopyStmt`, `BinaryOpStmt`, `StoreStmt`, `LoadStmt`, `GepStmt`, and `PhiStmt`. The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
+The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
 
 The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated state in LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
 
