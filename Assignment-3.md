@@ -57,7 +57,7 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 #### *You will be working on `Assignment-3.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
 [SVF AE API](AE-APIs) to help with your implementation.
 
-### 2.1 In Assignment-3.cpp, we have provided the implementations for some functions, and you will need to implement the functions as in the above table.
+### 2.1 Some hints for Assignment-3.cpp
 
 The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
 
