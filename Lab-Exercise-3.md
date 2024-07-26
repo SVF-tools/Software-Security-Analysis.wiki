@@ -90,18 +90,17 @@ while (a < 10){
 				cur_head_as.joinWith(body_as);
 			}
 			// Handle loop body
-			// Get exit_as from head_state,
-			// because predecessor of 'exit' is 'head'
+			// Propagate head_as to loop body
 			body_as = cur_head_as;
-			// process if-end branch (a <10)
+			// process loop body (a <10)
 			body_as[a].meet_with(IntervalValue(IntervalValue::minus_infinity(),9));
 			body_as[a] = body_as[a].getInterval() + IntervalValue(1, 1);
 
 		}
 		// Handle loop exit
-		// Get exit_as from head_state, since predecessor of 'exit' is 'head'
+		// Propagate head_as to loop exit
 		exit_as = cur_head_as;
-		// process if-end branch (a>=10)
+		// process the loop exit condition (a>=10)
 		exit_as[a].meet_with(IntervalValue(10,IntervalValue::plus_infinity()));
 
 		exit_as.printAbstractState();
