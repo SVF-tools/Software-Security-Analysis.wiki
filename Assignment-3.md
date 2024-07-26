@@ -57,7 +57,7 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 #### *You will be working on `Assignment-3.cpp` only and there is **NO** need to modify other files under the Assignment-3 folder
 [SVF AE API](AE-APIs) to help with your implementation.
 
-### 2.1 Implement `updateState`
+### 2.1 Implementing `updateState`
 
 The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
 
@@ -71,10 +71,10 @@ The `updateStateOnLoad` function should load the value from the memory address c
 
 The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
 
-### 2.2 Implement `handleCycleWTO`
+### 2.2 Implementing `handleCycleWTO`
 The handleCycleWTO function needs to include widening and narrowing logic. This will enable the function to handle loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of i.
 
-### 2.3 Implement `bufOverflowDetection`
+### 2.3 Implementing `bufOverflowDetection`
 This function takes an `SVFStmt` as input. If the statement is a `GepStmt`, it indicates an attempt to access an offset of a pointer or array. An overflow checking is needed to make sure the access offset is smaller than the size of the underlying object.
 
 The provided framework already includes the following steps:
@@ -100,7 +100,7 @@ It is important to note that a buffer overflow bug may occur during a `GepStmt`.
 int arr[5];
 arr[10] = 1;
 ```
-A buffer overflow might also emerge after multiple `GepStmt`s, such as:
+A buffer overflow might also occur after multiple `GepStmt`s, such as:
 ```
 int arr[5];
 int* ptr = arr + 3;
