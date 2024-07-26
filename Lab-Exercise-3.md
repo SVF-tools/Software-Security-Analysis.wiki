@@ -101,7 +101,7 @@ while (a < 10){
 		// Handle loop exit
 		// Get exit_as from head_state, since predecessor of 'exit' is 'head'
 		exit_as = cur_head_as;
-		// process if-end branch (a>=0)
+		// process if-end branch (a>=10)
 		exit_as[a].meet_with(IntervalValue(10,IntervalValue::plus_infinity()));
 
 		exit_as.printAbstractState();
