@@ -36,3 +36,75 @@ int main() {
 }
 ```
 
+## 4. Widening and Narrowing implementation for the below loop example in lecture slides
+
+```
+int a = 0;
+while (a < 10){
+   a++;
+}
+```
+
+```
+		AEState entry_as;
+		AEState cur_head_as;
+		AEState body_as;
+		AEState exit_as;
+		u32_t widen_delay = 3;
+
+		// Compose 'entry_as' (a = 0)
+		NodeID a = getNodeID("a");
+		entry_as[a] = IntervalValue(0, 0);
+		bool increasing = true;
+
+		for (int cur_iter = 0;; ++cur_iter) {
+
+			if (cur_iter >= widen_delay) {
+				// Handle widening and narrowing after widen_delay
+				AEState prev_head_as = cur_head_as;
+
+				// Update head's state by joining with 'entry_as' and 'body_as'
+				cur_head_as = entry_as;
+				cur_head_as.joinWith(body_as);
+				if (increasing) { // Widening phase
+					AEState as_after_widening = prev_head_as.widening(cur_head_as);
+					cur_head_as = as_after_widening;
+
+				    if (cur_head_as == prev_head_as) {
+					    increasing = false;
+					    continue;
+				    }
+
+				} else { // Narrow phase after widening
+					AEState as_after_narrowing = prev_head_as.narrowing(cur_head_as);
+					cur_head_as = as_after_narrowing;
+					if (cur_head_as == prev_head_as) { //fix-point reached
+						break;
+					}
+				}
+			}
+			else { // Handle widen delay
+				// Handle widen_delay,update cycle head's state
+				// via joining entry_as and body_as
+				cur_head_as = entry_as;
+				cur_head_as.joinWith(body_as);
+			}
+			// Handle loop body
+			// Get exit_as from head_state,
+			// because predecessor of 'exit' is 'head'
+			body_as = cur_head_as;
+			// process if-end branch (a <10)
+			body_as[a].meet_with(IntervalValue(IntervalValue::minus_infinity(),9));
+			body_as[a] = body_as[a].getInterval() + IntervalValue(1, 1);
+
+		}
+		// Handle loop exit
+		// Get exit_as from head_state, since predecessor of 'exit' is 'head'
+		exit_as = cur_head_as;
+		// process if-end branch (a>=0)
+		exit_as[a].meet_with(IntervalValue(10,IntervalValue::plus_infinity()));
+
+		exit_as.printAbstractState();
+		return exit_as;
+```
+
