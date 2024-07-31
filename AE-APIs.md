@@ -135,7 +135,7 @@ Var1(a)             :  Value: [1, 5]
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the given variable ID.                             |
 | `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.                |
 | `LoadStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the load statement.                 |
-| `IntervalValue::getIntNumeral()`          | Retrieves the integer representation of the interval value.                     |
+| `IntervalValue::getIntNumeral()`          | Returns the integer representation of the interval value (lower and upper bounds are the same)        |
 | `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
 | `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
 | `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
