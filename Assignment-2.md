@@ -30,17 +30,19 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 ## 2. Assignment 2 task
 #### - Implement the following methods of class `SSE` in [`Assignment-2.cpp`](../blob/main/Assignment-2/Assignment-2.cpp)
 
-|Method|Description|Marks|
-|-|-|-|
-|`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program. The method differs from Assignment-1 only in the first argument which is `ICFGEdge*` rather than `ICFGNode*`|10%|
-|`SSE::collectAndTranslatePath`|Collect each program path from the entry to each assertion of the program. In this function, you will need to (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |20%|
-|`SSE::handleCall`|Translate callPE and return true if the path is feasible, otherwise infeasible (returning false) |10%|
-|`SSE::handleRet`|Translate retPE and return true if the path is feasible, otherwise infeasible (returning false) |10%|
-|`SSE::handleBranch`|Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, otherwise infeasible|20%|
-|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt` into constraints |30% (5% each)|
+|Method|Description|
+|-|-|
+|`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program. The method differs from Assignment-1 only in the first argument which is `ICFGEdge*` rather than `ICFGNode*`|
+|`SSE::collectAndTranslatePath`|Collect each program path from the entry to each assertion of the program. In this function, you will need to (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |
+|`SSE::handleCall`|Translate callPE and return true if the path is feasible, otherwise infeasible (returning false) |
+|`SSE::handleRet`|Translate retPE and return true if the path is feasible, otherwise infeasible (returning false) |
+|`SSE::handleBranch`|Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, otherwise infeasible|
+|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt` into constraints |
 
 #### - Run `ctest -R ass2 -VV` Pass the test without any assertion by [`test-sse.cpp`](../blob/main/Assignment-2/Tests/test-sse.cpp). 
-#### - Upload `Assignment-2.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment.  Your implementation will be evaluated against our internal tests. You will get full marks if your code can pass them all. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
+#### - Upload `Assignment-2.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment. 
+
+**Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
    `. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
