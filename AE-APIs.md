@@ -105,7 +105,6 @@ Var1(a)             :  Value: [1, 5]
 
 -----
 
-
 ## Assignment-3
 
 | API                                       | Introduction                                                                    |
@@ -117,14 +116,12 @@ Var1(a)             :  Value: [1, 5]
 | `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
 | `AEState::getInternalID(addr)`            | Retrieves the internal ID of the given address.                                 |
-| `SVFUtil::cast<GepObjVar>(node)`          | Statically casts the given node to a `GepObjVar` type.                          |
-| `svfir->getGNode(id)`                    | Retrieves the SVFVar with the given ID.                                         |
 | `svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
 | `handleSingletonWTO(wto)`                 | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
-| `handleWTOComponents(components)`         | Handles WTO components (a series of singleton WTO nodes or cycles)              |
+| `handleWTOComponents(components)`         | Handles WTO components (a series of singleton WTO nodes or cycles).             |
 | `mergeStatesFromPredecessors(node, state)`| Merges states from predecessor ICFGNodes.                                       |
 | `CopyStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the copy statement.                 |
 | `CopyStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the copy statement.                |
@@ -135,29 +132,23 @@ Var1(a)             :  Value: [1, 5]
 | `AEState::storeValue(varId, val)`         | Stores the abstract value at the given variable ID.                             |
 | `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.                |
 | `LoadStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the load statement.                 |
-| `IntervalValue::getIntNumeral()`          | Returns the integer representation of the interval value (lower and upper bounds are the same)        |
+| `IntervalValue::getIntNumeral()`          | Returns the integer representation of the interval value.                       |
 | `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
 | `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
 | `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
-| `AEState::printAbstractState()` | Prints the abstract trace for debugging purposes.                               |
-| `AbstractExecution::runOnModule(icfg)`    | Runs the abstract execution on the given ICFG module.                           |
-| `AbstractExecution::handleSingletonWTO(node)` | Handles a singleton WTO node in the control flow graph.                        |
-| `AbstractExecution::handleCycleWTO(cycle)` | Handles a WTO cycle in the control flow graph.                                  |
-| `AbstractExecution::handleGlobalNode()`   | Handles global variables and initializations.                                   |
-| `AbstractExecution::analyse()`            | The driver function to conduct the overall analysis of the program.             |
-| `AbstractExecution::updateAbsState(stmt)` | Updates the abstract state for each type of SVF statement.                      |
-| `AbstractExecution::reportBufOverflow(node)` | Reports a buffer overflow for a given ICFG node.                               |                                           
-| `AbstractExecution::handleStubFunctions(call)` | Handles stub functions for verifying abstract interpretation results.          |
-| `AbstractExecution::handleCallSite(callnode)` | Handles a call site in the control flow graph.                                 |
+| `AbstractExecution::reportBufOverflow(node)` | Reports a buffer overflow for a given ICFG node.                               |
 | `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
-| `AbstractExecution::ensureAllAssertsValidated()` | Ensures all assertions are validated.                                          |
-| `AbstractExecution::initWTO()`            | Marks recursive functions in the call graph.                                    |
-| `AbstractExecutionHelper::printReport()`  | Prints the buffer overflow report.                                             |
-| `AbstractExecutionHelper::addToGepObjOffsetFromBase(obj, offset)` | Adds the offset to the GEP object from the base.                               |
-| `AbstractExecutionHelper::hasGepObjOffsetFromBase(obj)` | Checks if the GEP object has an offset from the base.                          |
-| `AbstractExecutionHelper::getGepObjOffsetFromBase(obj)` | Retrieves the offset of the GEP object from the base.                          |
-
+| `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows.                         |
+| `AEState::getInternalID(addr)`                           | Retrieves the internal ID associated with a given address.                    |
+| `bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds an offset to the GEP object offset from the base object.            |
+| `bufOverflowHelper.hasGepObjOffsetFromBase(objVar)`      | Checks if there is a GEP object offset from the base object.                  |
+| `bufOverflowHelper.getGepObjOffsetFromBase(objVar)`      | Retrieves the GEP object offset from the base object.                         |
+| `AEState::getByteOffset(gep)`                            | Retrieves the byte offset for a given GEP instruction.                        |
+| `AEState::getGepObjAddrs(varID, offset)`                 | Gets the addresses of GEP objects given a variable ID and an offset.          |
+| `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base object.               |
+| `AbstractExecution::getAccessOffset(objId, gep)`         | Retrieves the access offset for a given object ID and GEP instruction.        |
+| `AEState::printAbstractState()`                          | Prints the abstract trace of the execution.                                   |
 
 ----
 #### AEState::getInternalID(addr)
