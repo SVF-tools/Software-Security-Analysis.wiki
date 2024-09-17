@@ -116,11 +116,11 @@ The `updateStateOnExtCall` function is responsible for handling external functio
 #### Key Responsibilities
 
 - **Memory Insertion (`mem_insert`)**: This function checks whether the buffer has sufficient space to accommodate the data being inserted at a specified position.
-  - **Check**: Ensure `sizeof(buffer) >= position + data_size`.
+  - **Check**: Ensure `sizeof(buffer) > position + data_size`.
   - **Action**: If the check fails, invoke `reportBufOverflow` to report a potential buffer overflow.
 
 - **String Insertion (`str_insert`)**: Similar to `mem_insert`, but involves inserting a string into a buffer.
-  - **Check**: Ensure `sizeof(buffer) >= position + strlen(data)`.
+  - **Check**: Ensure `sizeof(buffer) > position + strlen(data)`.
   - **Action**: If the check fails, invoke `reportBufOverflow`.
 
 #### Implementation Details
