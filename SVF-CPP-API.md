@@ -15,8 +15,6 @@
 |------|------------------------------------------|
 |[ICFGNode::toString](https://github.com/SVF-tools/SVF/blob/671a1c62e0cfb1a835825a69ed7c9c88ea74e21c/include/Graphs/ICFGNode.h#L127)|return the content of this ICFGNode in the form of a string consisting of the nodeID, llvm instructions ...|
 |[SVF::ICFGNode::getSVFStmts]()|return a list of program statements residing in this ICFGNode|
-|[SVF::CallICFGNode::getCallSite]() | return the LLVM callsite | 
-|[SVF::RetICFGNode::getCallSite]()| return the LLVM callsite |
 |[SVF::CallICFGNode::getRetICFGNode]()| Given a CallICFGNode, return its corresponding RetICFGNode |
 |[SVF::RetICFGNode::getActualRet]()| Get the return variable (SVFVar) of this RetICFGNode |
 |[SVF::CallICFGNode::getActualParms]()| Get all the actual parameters of this CallICFGNode |
@@ -28,8 +26,8 @@
 |SVF::ICFGEdge::isIntraCFGEdge| return true if it is an intra-procedural edge|
 |SVF::ICFGEdge::isCallCFGEdge| return true if it is a call edge|
 |SVF::ICFGEdge::isRetCFGEdge | return true if it is a return edge|
-|SVF::CallCFGEdge::getCallSite| return its corresponding llvm call instruction|
-|SVF::RetCFGEdge::getCallSite| return its corresponding llvm call instruction|
+|SVF::CallCFGEdge::getCallSite| return its corresponding CallICFGNode|
+|SVF::RetCFGEdge::getCallSite| return its corresponding CallICFGNode|
 
 
 ## [Worklist operations]()
