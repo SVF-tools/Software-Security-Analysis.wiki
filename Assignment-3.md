@@ -48,6 +48,7 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 |`updateStateOnPhi`|Handle PhiStmt.|
 |`bufOverflowDetection`|Check buffer overflow at GepStmt.|
 |`handleCycleWTO`|Widening and narrowing for loops.|
+|`updateStateOnExtCall`|handle External APIs.|
 
 1. Implement the above methods of class `AbstractExecution` in [`Assignment-3.cpp`](../blob/main/Assignment-3/Assignment-3.cpp)
 2. Run `ctest -R ass3 -VV` Pass the test without any assertion by [`test-ae.cpp`](../blob/main/Assignment-3/Tests/test-ae.cpp). 
@@ -107,6 +108,32 @@ int* ptr = arr + 3;
 ptr[4] = 1;
 ```
 Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effective length still supports the current offset. If a bug is detected, invoke `reportBufOverflow` to report a bug.
+
+### 2.4 Implementing `updateStateOnExtCall`
+
+The `updateStateOnExtCall` function is responsible for handling external function calls within the abstract execution framework. This function ensures that operations involving external calls, such as buffer manipulations, are safely executed without causing buffer overflows.
+
+#### Key Responsibilities
+
+- **Memory Insertion (`mem_insert`)**: This function checks whether the buffer has sufficient space to accommodate the data being inserted at a specified position.
+  - **Check**: Ensure `sizeof(buffer) >= position + data_size`.
+  - **Action**: If the check fails, invoke `reportBufOverflow` to report a potential buffer overflow.
+
+- **String Insertion (`str_insert`)**: Similar to `mem_insert`, but involves inserting a string into a buffer.
+  - **Check**: Ensure `sizeof(buffer) >= position + strlen(data)`.
+  - **Action**: If the check fails, invoke `reportBufOverflow`.
+
+#### Implementation Details
+
+For each external call, the function retrieves the relevant arguments and performs the necessary checks:
+
+- **Buffer Size Retrieval**: For each buffer address, determine the object's byte size using `svfir->getBaseObj(objId)->getByteSizeOfObj()`.
+- **Offset Calculation**: Calculate the access offset by adding the position and data size or string length.
+- **Overflow Detection**: Compare the calculated access offset with the buffer size. If the offset exceeds the size, report a buffer overflow using `reportBufOverflow`.
+
+This function ensures robust handling of external calls, preventing unsafe memory operations that could lead to vulnerabilities.
+
+
 
 
 ## 3. Configuration && debugging 
