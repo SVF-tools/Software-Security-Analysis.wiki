@@ -34,7 +34,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Assignment 2 task
-#### - Implement the following methods of class `SSE` in [`Assignment-2.py`](https://github.com/MingxiuWang/Software-Security-Analysis/blob/SSA-without-answer/Assignment-2/Python/Assignment2.py)
+#### - Implement the following methods of class `SSE` in [`Assignment-2.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/SSA-without-answer/Assignment-2/Python/Assignment2.py)
 
 |Method| Description                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 |-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -45,7 +45,7 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 |`handle_branch`| Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, otherwise infeasible                                                                                                                                                                                                                                                                                                            |
 |`handle_intra`| Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt`,`BinaryOPStmt`,`PhiStmt` into constraints                                                                                                                                                                                                                                                                                                                                      |
 
-#### - Run `Test` Pass the test without any assertion by [`Test.py`](https://github.com/MingxiuWang/Software-Security-Analysis/blob/SSA-without-answer/Assignment-2/Python/Test.py). 
+#### - Run `Test` Pass the test without any assertion by [`Test.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/SSA-without-answer/Assignment-2/Python/Test.py). 
 #### - Upload `Assignment2.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment. 
 
 **Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
@@ -59,6 +59,6 @@ SVF APIs to help with your implementation [SVF Z3 API](Z3-API).
 
 To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
-[[https://github.com/MingxiuWang/Software-Security-Analysis/blob/slides/images/Python-launch2.png|width=800px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-launch2.png|width=800px]]
 
  
