@@ -11,7 +11,7 @@
 
 ## 3. Configuration && debugging 
 
-### 3.1 [launch.json](../blob/main/.vscode/launch.json)
+### 3.1 Configuration
 To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch3.png|width=800px]]

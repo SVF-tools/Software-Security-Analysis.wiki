@@ -10,7 +10,7 @@
 
 
 #### *You will be working on `Assignment-2.py` only and there is **NO** need to modify other files under the Assignment-2 folder
-SVF APIs to help with your implementation [SVF Z3 API](Z3-API).
+SVF APIs to help with your implementation [SVF Z3 API](Python-Z3-API).
 
 ## 3. Configuration, Debug and visualize ICFG
 

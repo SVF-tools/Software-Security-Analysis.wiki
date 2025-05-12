@@ -3,11 +3,11 @@
 ####  Running Tests
 
 You can run `Test.py` under `Python` folder to check your implementation. The test cases are located in the `testcases` under `Tests` folder. You can add your own test cases in the `testcases` folder and run the test script to validate your implementation.
-If you have any wrong code, the output will be like this(change URL):
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/img.png|width=800px]]
+If you have any wrong code, the output will be like this:
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Test-failed.png|width=800px]]
 
-If your code is correct, the output will be like this(change URL):
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/img_6.png|width=800px]]
+If your code is correct, the output will be like this:
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Test-passed.png|width=800px]]
 
 
 
@@ -88,10 +88,7 @@ google-chrome test1.svg
 
 #### 🔍 Debugging Tips for ICFG
 
-When debugging your `reachability` implementation, add the `-dump-icfg` option alongside `-icfg` when running your `ass1` executable.  
-This will output the ICFG as a `.dot` file, which you can then convert to an `.svg` for visualization.  
-You can open the `.svg` file in a browser like Google Chrome to inspect the control-flow graph.
-
+Use the command `wpa -ander -dump-icfg test1.ll` to generate the ICFG graph for your `.ll` file. You can then view it as described above.
 
 ---
 
