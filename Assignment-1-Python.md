@@ -13,81 +13,6 @@ Use `Alt + F12` to open a terminal in VSCode and then type the below command lin
 
 
 
-#### 🔧 Workflow: Convert C++(C) to SVG for ICFG Visualization
-
-This guide walks you through converting a C++(C) source file to an interactive SVG representation of its Interprocedural Control Flow Graph (ICFG) using SVF tools.  
-Press `Alt + F12` to open a terminal first.
-
-
-
-##### 🧾 Step 1. Convert `.cpp` to `.ll` (LLVM IR)
-
-```bash
-clang++ -S -emit-llvm source.cpp(c) -o output.ll
-```
-
-- `-S`: Generate assembly (LLVM IR).
-- `-emit-llvm`: Emit LLVM IR instead of machine code.
-- `-o output.ll`: Output filename for the IR.
-
-##### 🛠️ Step 2. Generate a `.dot` file from `.ll` using SVF
-
-```bash
-wpa -ander -dump-icfg output.ll
-```
-
-- `wpa`: Whole Program Analysis tool from SVF.
-- `-ander`: Enables Andersen’s pointer analysis.
-- `-dump-icfg`: Dumps the Interprocedural Control Flow Graph (ICFG) into a DOT file.
-
-
-##### ✏️ Step 3. Rename the ICFG dot file
-
-```bash
-mv svfir_initial.dot output.dot
-```
-
-- Rename the auto-generated dot file to something meaningful.
-
-
-
-##### 🎨 Step 4. Convert the `.dot` file to `.svg` for visualization
-
-```bash
-dot -Tsvg output.dot -o output.svg
-```
-
-- `dot`: Graphviz command-line tool.
-- `-Tsvg`: Output format as SVG.
-- `-o output.svg`: Specifies the output file name.
-
-
-
-##### 🌐 Step 5. Open the `.svg` file in Chrome
-
-
-```bash
-google-chrome output.svg
-```
-However, if you're working inside a container, this command won’t work because GUI applications like Chrome can't run inside most containers.
-Instead, copy the `absolute path` to the .svg file, then `paste it into the address bar` of Chrome on your host machine to view it  
-If you're successful, you'll see something similar to the output below.
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ICFG.png|width=800px]]
-> ✅ Alternatively, you can open it directly in VSCode with the [Graphviz Preview extension](https://marketplace.visualstudio.com/items?itemName=EFanZh.graphviz-preview).
-
-
-
-##### ✅ Example: Full Command Pipeline
-
-```bash
-clang++ -S -emit-llvm test1.cpp -o test1.ll
-wpa -ander -dump-icfg test1.ll
-mv svfir_initial.dot test1.dot
-dot -Tsvg test1.dot -o test1.svg
-google-chrome test1.svg
-```
-
-
 #### 🔍 Debugging Tips for ICFG
 
 Use the command `wpa -ander -dump-icfg test1.ll` to generate the ICFG graph for your `.ll` file. You can then view it as described above.
@@ -117,6 +42,82 @@ Retrieve or manipulate a variable's points-to set using the SVF APIs shown [here
 |LOAD|Red|
 |STORE|Blue|
 |GEP|Purple|
+
+
+#### 🔧 Workflow: Convert C++(C) to SVG for ICFG Visualization
+
+This guide walks you through converting a C++(C) source file to an interactive SVG representation of its Interprocedural Control Flow Graph (ICFG) using SVF tools.  
+Press `Alt + F12` to open a terminal first.
+
+
+
+##### Step 1. Convert `.cpp` to `.ll` (LLVM IR)
+
+```bash
+clang++ -S -emit-llvm source.cpp(c) -o output.ll
+```
+
+- `-S`: Generate assembly (LLVM IR).
+- `-emit-llvm`: Emit LLVM IR instead of machine code.
+- `-o output.ll`: Output filename for the IR.
+
+##### Step 2. Generate a `.dot` file from `.ll` using SVF
+
+```bash
+wpa -ander -dump-icfg output.ll
+```
+
+- `wpa`: Whole Program Analysis tool from SVF.
+- `-ander`: Enables Andersen’s pointer analysis.
+- `-dump-icfg`: Dumps the Interprocedural Control Flow Graph (ICFG) into a DOT file.
+
+
+##### Step 3. Rename the ICFG dot file
+
+```bash
+mv svfir_initial.dot output.dot
+```
+
+- Rename the auto-generated dot file to something meaningful.
+
+
+
+##### Step 4. Convert the `.dot` file to `.svg` for visualization
+
+```bash
+dot -Tsvg output.dot -o output.svg
+```
+
+- `dot`: Graphviz command-line tool.
+- `-Tsvg`: Output format as SVG.
+- `-o output.svg`: Specifies the output file name.
+
+
+
+##### Step 5. Open the `.svg` file in Chrome
+
+
+```bash
+google-chrome output.svg
+```
+However, if you're working inside a container, this command won’t work because GUI applications like Chrome can't run inside most containers.
+Instead, copy the `absolute path` to the .svg file, then `paste it into the address bar` of Chrome on your host machine to view it  
+If you're successful, you'll see something similar to the output below.
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ICFG.png|width=800px]]
+> ✅ Alternatively, you can open it directly in VSCode with the [Graphviz Preview extension](https://marketplace.visualstudio.com/items?itemName=EFanZh.graphviz-preview).
+
+
+
+##### ✅ Example: Full Command Pipeline
+
+```bash
+clang++ -S -emit-llvm test1.cpp -o test1.ll
+wpa -ander -dump-icfg test1.ll
+mv svfir_initial.dot test1.dot
+dot -Tsvg test1.dot -o test1.svg
+google-chrome test1.svg
+```
+
 
 #### Submitting Your Work
 - Upload `Assignment1.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission.
