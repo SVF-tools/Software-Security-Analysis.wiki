@@ -6,8 +6,8 @@ To enable debugging and running, switch your executable by setting the `program`
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch_lab3.png|width=800px]]
 ## 2. Lab Exercise 3 task
-1. Implement methods from `AbstractExecutionMgr::test1()` to `AbstractExecutionMgr::test8()` in class `AbstractExecutionMgr` in [`AEMgr.cpp`](../blob/main/Lab-Exercise-3/AEMgr.cpp)
-2. Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-3/test.cpp). 
+1. Implement methods from `AbstractExecutionMgr::test1()` to `AbstractExecutionMgr::test8()` in class `AbstractExecutionMgr` in [`AEMgr.cpp`](../blob/main/Lab-Exercise-3/CPP/AEMgr.cpp)
+2. Pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-3/CPP/test.cpp). 
 3. Upload `AEMgr.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98131) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. We have provided `AEExampleMgr::test0()` in `AEMgr.cpp` as an example to help get started. 
 
 #### *You will be working on `AEMgr.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-3 folder

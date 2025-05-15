@@ -3,7 +3,7 @@
 To open and run the `GraphTraversal.ipynb` notebook, follow these steps:
 
 1. **Launch Jupyter Notebook**  
-   Open a terminal and navigate to the `Lab-Exercise-1` directory. Then run:
+   Open a terminal and navigate to the `Lab-Exercise-1/Python` directory. Then run:
    ```bash
    jupyter notebook
    ```

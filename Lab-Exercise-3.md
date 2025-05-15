@@ -1,11 +1,13 @@
 ## Lab-Exercise-3 folder layout
 ```
-$tree Lab-Exercise-3
-|-- AEMgr.cpp
-|-- AEMgr.h
-|-- CMakeLists.txt
-|-- Lab3.ipynb
-`-- test.cpp
+$tree
+├── CMakeLists.txt
+├── CPP
+│   ├── AEMgr.cpp
+│   ├── AEMgr.h
+│   └── test.cpp
+└── Python
+    └── Lab3.ipynb
 
 ```
 ## 1. Get the latest Lab-Exercise-3 code template
