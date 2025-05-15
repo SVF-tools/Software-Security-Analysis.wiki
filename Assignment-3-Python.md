@@ -26,3 +26,10 @@ print(a.to_string())
 ```
 -------
 
+#### More information about Python
+
+- https://www.learnpython.org
+- https://www.w3schools.com/python/
+- https://www.programiz.com/python-programming
+- https://realpython.com/
+- https://www.tutorialspoint.com/python/

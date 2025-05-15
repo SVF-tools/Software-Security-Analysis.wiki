@@ -1,10 +1,11 @@
 ## Lab-Exercise-1 folder layout
 ```
 $tree Lab-Exercise-1
-├── GraphAlgorithm.cpp
-├── GraphAlgorithm.h
-├── test.cpp
-├── CMakeLists.txt
+|-- CMakeLists.txt
+|-- GraphAlgorithm.cpp
+|-- GraphAlgorithm.h
+|-- GraphTraversal.ipynb
+`-- test.cpp
 ```
 
 ## 1. Get the latest Lab-Exercise-1 code template
@@ -17,7 +18,9 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 2. Lab-Exercise-1 coding task
 
-- Implement the following methods of class `GraphAlgorithm` in [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp).
+- Implement the following methods of class `GraphAlgorithm` in either:
+  - [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/GraphAlgorithm.cpp)
+  - [`GraphTraversal.ipynb`](../blob/main/Lab-Exercise-1/GraphTraversal.ipynb)
 
 |Function|Description|Marks|
 |-|-|-|
@@ -35,45 +38,20 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 
 
-- To test your implementation, run `ctest -R lab1 -VV` and pass the test without any assertion by [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
-- Upload `GraphAlgorithm.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. It does **NOT** mean that your solution is correct, even if you pass these two tests. You are encouraged to add **more test cases by yourself** to validate the correctness of your implementation.
+- To test your implementation:
+  - For C++: Run `ctest -R lab1 -VV` and ensure all tests pass without assertions in [`test.cpp`](../blob/main/Lab-Exercise-1/test.cpp)
+  - For Python: Execute each module individually in [`GraphTraversal.ipynb`](../blob/main/Lab-Exercise-1/GraphTraversal.ipynb)
+- Upload `GraphAlgorithm.cpp`(or `GraphTraversal.ipynb` if you use python) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. It does **NOT** mean that your solution is correct, even if you pass these two tests. You are encouraged to add **more test cases by yourself** to validate the correctness of your implementation.
 
-#### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder
+#### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder(For Python, please refer to the more detailed instructions in `GraphTraversal.ipynb`)
 
 ## 3. Configuration && debugging 
-### 3.1 [launch.json](../blob/main/.vscode/launch.json)
-To enable debugging and running, switch your executable by setting the `program` and `args` fields as described [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) or follow the below screenshot.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/launch_lab1.png|width=800px]]
-
-
-### 3.2 Debug your code
-
-#### *If there is an assertion or unexpected output, you will need to debug and find bugs.
-
-#### Step 1: Set the breakpoint where you want to stop your program and press the 'debug' button
-
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug1.png|width=800px]]
-
-#### Step 2: 'Step over' /'Step in' / 'Step out' 
-- 'Step over' to the next step of your program
-- 'Step in' to the current line of your program
-- 'Step out' to mainstream of your program where you stepped in before
-
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/ass-1debug2.png|width=800px]]
-
-#### Step 3: During your debugging, you can also watch the value of a variable you are interested in. 
+For C++, please refer to [`this section`](Lab-Exercise-1-CPP#configuration--debugging)(recommended)  
+For Python, Please refer to [`this section`](Lab-Exercise-1-Python#configuration--debugging)
 
 
+## 4.More information
 
-
--------
-
-#### More information about C++
-
-- https://www.learn-cpp.org
-- https://www.w3schools.com/cpp/ 
-- https://www.learncpp.com
-- https://www.programiz.com/cpp-programming 
-- https://www.tutorialspoint.com/cplusplus/
-
+For C++, please refer to [`this section`](Lab-Exercise-1-CPP#more-information-about-c)(recommended)  
+For Python, Please refer to [`this section`](Lab-Exercise-1-Python#more-information-about-python)

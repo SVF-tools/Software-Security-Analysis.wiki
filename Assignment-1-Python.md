@@ -2,12 +2,14 @@
 
 ####  Running Tests
 
-You can run `Test.py` under `Python` folder to check your implementation. The test cases are located in the `testcases` under `Tests` folder. You can add your own test cases in the `testcases` folder and run the test script to validate your implementation.
-If you have any wrong code, the output will be like this:
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Test-failed.png|width=800px]]
+Use `Alt + F12` to open a terminal in VSCode and then type the below command line. 
 
-If your code is correct, the output will be like this:
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Test-passed.png|width=800px]]
+|Your implementation|ctest command line|
+|-|-|
+|Your reachability analysis| `python3 Test.py -icfg`|
+|Your points-to analysis | `Python3 Test.py -pta` |
+|Your taint analysis | `python3 Test.py -taint` |
+|The entire Assignment-1 | `python3 Test.py` |
 
 
 
@@ -133,3 +135,11 @@ After you set parameters, then set a breakpoint in your code, and finally right-
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Debug2.png|width=800px]]
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-ass1-Debug3.png|width=800px]]
+
+#### More information about Python
+
+- https://www.learnpython.org
+- https://www.w3schools.com/python/
+- https://www.programiz.com/python-programming
+- https://realpython.com/
+- https://www.tutorialspoint.com/python/
