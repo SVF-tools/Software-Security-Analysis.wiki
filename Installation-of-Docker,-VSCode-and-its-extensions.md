@@ -27,15 +27,12 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 ### 1.2 Pull and load the pre-built image from Docker hub (or [build from scratch](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch))
 #### Step1: Enter the command in cmd or terminal (shortcut to open a terminal: Ctrl+`):  
 
-- Mac X86_64, Windows X86_64, Ubuntu Linux x86_64: `docker pull svftools/software-security-analysis:latest` 
+- `docker pull svftools/software-security-analysis:latest` 
 
-- Mac ARM (M1-M3 chips): `docker pull svftools/software-security-analysis:latest-aarch64` 
 
 #### Step2: Create and run a container of the image: 
 
-- Mac X86_64, Windows X86_64, Ubuntu Linux x86_64: `docker run -itd svftools/software-security-analysis:latest /bin/bash`
-
-- Mac ARM (M1-M3 chips): `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
+- `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
