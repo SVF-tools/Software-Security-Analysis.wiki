@@ -1,10 +1,10 @@
 # AE API
 
-## CPP Users 
+## CPP Implementation (Recommended)
 
 Please refer to [AE CPP API](AE-CPP-APIs)
 
-## Python Users
+## Python Implementation
 
 Please refer to [PySVF AE API](Pysvf-API)
 
