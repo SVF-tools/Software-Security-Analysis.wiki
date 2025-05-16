@@ -1,4 +1,4 @@
-## Prerequisite: 
+# 1. Prerequisite: 
 - [Install Docker](https://docs.docker.com/get-docker/)  
      - To know more about Docker - 12 mins video to understand Docker:[YouTube](https://www.youtube.com/watch?v=YFl2mCHdv24) [Bilibili](https://www.bilibili.com/video/BV12x411Y7D8?from=search&seid=9671876010358693359&spm_id_from=333.337.0.0)
      - If you have installation problems on Windows. Please refer to [windows-docker-problem-solutions](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Windows-docker-installation)
@@ -16,14 +16,14 @@
 
 
 
-## Run with VSCode
+# 2. Run with VSCode
 
 If you encounter some problem, please check this document [Trouble-Shooting-for-IDE](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Trouble-Shooting-for-IDE).
 
 
-# 1. Working with VSCode in Docker containers
+## 2.1 Working with VSCode in Docker containers
 
-### 1.1 Install extensions in VSCode
+### Install extensions in VSCode
 ##### *To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 
 - Extension(1): Docker extension
@@ -39,7 +39,7 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 ----
 
 
-#### Step3: Load Docker container in VSCode 
+### Load Docker container in VSCode 
 
 Right click the container item and select 'Attach Visual Studio Code'
 
@@ -49,26 +49,21 @@ Right click the container item and select 'Attach Visual Studio Code'
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
 
 -----
-### 1.4 Install/Enable Python Debugger extension in container
+### Install/Enable Python Debugger extension in container
+
 #### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 #### - Search for `Python Debugger ` and select Docker extension authored by Microsoft.
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-extension.png|width=400px]]
 
 ----
-# 2. Run and debug your program
+## 2.2 Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
-- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [hello.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/HelloWorld/hello.cpp) in `HelloWorld` folder.
-- More information [VSCode-debugging](https://code.visualstudio.com/docs/editor/debugging)
-- If you just want to compile without using the VSCode tools you can run this command in the terminal which will compile everything and put the executables inside the `bin` folder
-```bash
-cmake -DCMAKE_BUILD_TYPE=Debug . && make
-```
+- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [Main.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Main.py) in `${workspaceFolder}/python/Assignment-1/Python` folder.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new2.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-VSCode-Debug.png|width=400px]]
 
-## 2.1 Switching programs
+### Switching programs
 
 When working on different labs/assignments, change the `"program"` and `"args"` fields in [`launch.json`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/.vscode/launch.json#L30-L31) 
 
@@ -80,20 +75,20 @@ When working on different labs/assignments, change the `"program"` and `"args"` 
 
 
 
-## Run with PyCharm
+# 3. Run with PyCharm
 
 [PyCharm](https://www.jetbrains.com/pycharm/) is a powerful Python IDE. This section explains how to set up your project and work with `pysvf` using PyCharm on **Linux/macOS** and **Windows (via Docker)**.
 
 ---
 
-### Install PyCharm
+### 3.1 Install PyCharm
 
 - Download and install the Community or Professional edition from the official website:  
   👉 [https://www.jetbrains.com/pycharm/download](https://www.jetbrains.com/pycharm/download)
 
 ---
 
-### Install Required Python Packages
+### 3.2 Install Required Python Packages
 
 If you're using **Linux or macOS**, you can install `pysvf` directly in PyCharm terminal:
 
