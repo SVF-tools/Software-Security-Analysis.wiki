@@ -21,7 +21,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 ## 2. Lab-Exercise-1 coding task
 
 - Implement the following methods of class `GraphAlgorithm` in either:
-  - [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/CPP/GraphAlgorithm.cpp)
+  - [`GraphAlgorithm.cpp`](../blob/main/Lab-Exercise-1/CPP/GraphAlgorithm.cpp) (Recommended)
   - [`GraphTraversal.ipynb`](../blob/main/Lab-Exercise-1/Python/GraphTraversal.ipynb)
 
 |Function|Description|Marks|
