@@ -32,7 +32,7 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 
 #### Step2: Create and run a container of the image: 
 
-- `docker run -itd svftools/software-security-analysis:latest-aarch64 /bin/bash`
+- `docker run -itd svftools/software-security-analysis:latest /bin/bash`
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
 
