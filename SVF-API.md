@@ -1,10 +1,10 @@
 # SVF API
 
-## CPP Users 
+## CPP Implementation (Recommended)
 
 Please refer to [SVF CPP API](SVF-CPP-API)
 
-## Python Users
+## Python Implementation
 
 Please refer to [SVF Python API](Pysvf-API)
 
