@@ -1,6 +1,6 @@
 ## Course set up for labs and assignments 
 
-We provide two ways to set up your programming environment for labs and assignments. This involves downloading and compiling [Software-Security-Analysis (SSA)](https://github.com/SVF-tools/Software-Security-Analysis) and [SVF](https://github.com/SVF-tools/SVF) / [SVF-Python](https://github.com/SVF-tools/SVF-Python) repositories. 
+We provide two ways to set up your programming environment for labs and assignments. This involves downloading and compiling [SVF](https://github.com/SVF-tools/SVF) / [SVF-Python](https://github.com/SVF-tools/SVF-Python) and [Software-Security-Analysis (SSA)](https://github.com/SVF-tools/Software-Security-Analysis) repositories. 
 
 ## CPP Implementation (Recommended)
 
