@@ -6,10 +6,10 @@ Use `Alt + F12` to open a terminal in VSCode and then type the below command lin
 
 |Your implementation|ctest command line|
 |-|-|
-|Your reachability analysis| `python3 Test.py -icfg`|
-|Your points-to analysis | `Python3 Test.py -pta` |
-|Your taint analysis | `python3 Test.py -taint` |
-|The entire Assignment-1 | `python3 Test.py` |
+|Your reachability analysis| `ctest -R "ass1-icfg-py/"`|
+|Your points-to analysis | `ctest -R "ass1-pta-py/"` |
+|Your taint analysis | `ctest -R "ass1-taint-py/"` |
+|The entire Assignment-1 | `ctest -R "ass1-.*-py/"` |
 
 
 
