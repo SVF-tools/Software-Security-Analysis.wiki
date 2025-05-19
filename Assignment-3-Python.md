@@ -1,7 +1,7 @@
 
 
 ### Run Tests
-Run `Test` Pass the test without any assertion by [`Test.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Test.py). 
+Run `Test` Pass the test without any assertion by [`test-ae.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/test-ae.py). 
 ### Upload
 Upload `Assignment3.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment. **Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Here, we only provided several simple test cases under `Assignment-3/Tests/ae` for assertion validation and `Assignment-3/Tests/buf` for buffer overflow detection. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
