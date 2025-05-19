@@ -58,7 +58,13 @@ Right click the container item and select 'Attach Visual Studio Code'
 ----
 ## 2.2 Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
-- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [Main.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Main.py) in `${workspaceFolder}/python/Assignment-1/Python` folder.
+
+- Check that python interpreter should be `/usr/bin/python3`. Click `Search` - `Show and Run Commands` - `Python: Select Interperter`, and choose `/usr/bin/python3`, which should be Python 3.10.
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter1.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter2.png|width=400px]]
+
+- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [test.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/test.py) in `${workspaceFolder}/python/Assignment-1/Python` folder.
 
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-VSCode-Debug.png|width=400px]]
