@@ -28,7 +28,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `toString()` | Get the string representation of the ICFG node. |
 | `getId()` | Get the ID of the ICFG node. |
 | `getFun()` | Get the function that the ICFG node belongs to. |
-| `getBb()` | Get the basic block that the ICFG node belongs to. |
+| `getBB()` | Get the basic block that the ICFG node belongs to. |
 | `getSvfStmts()` | Get the SVF statements associated with the ICFG node. |
 | `asFunEntry()` | Downcast to `FunEntryICFGNode`. |
 | `asFunExit()` | Downcast to `FunExitICFGNode`. |
@@ -50,8 +50,8 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `isCallCfgEdge()` | Check if the edge is a call CFG edge. |
 | `isRetCfgEdge()` | Check if the edge is a return CFG edge. |
 | `isIntraCfgEdge()` | Check if the edge is an intra CFG edge. |
-| `getSrc()` | Get the source node of the edge. |
-| `getDst()` | Get the destination node of the edge. |
+| `getSrcNode()` | Get the source node of the edge. |
+| `getDstNode()` | Get the destination node of the edge. |
 | `asIntraCfgEdge()` | Downcast to `IntraCFGEdge`. |
 | `asCallCfgEdge()` | Downcast to `CallCFGEdge`. |
 | `asRetCfgEdge()` | Downcast to `RetCFGEdge`. |
@@ -67,13 +67,13 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 | Method | Description |
 |--------|-------------|
-| `getCallPes()` | Get the call parameter expressions. |
+| `getCallPEs()` | Get the call parameter expressions. |
 
 ### `RetCFGEdge`
 
 | Method | Description |
 |--------|-------------|
-| `getRetPe()` | Get the return parameter expression. |
+| `getRetPE()` | Get the return parameter expression. |
 
 ### `SVFVar`
 
@@ -98,13 +98,13 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `getEdgeId()` | Get the ID of the SVF statement. |
 | `getIcfgNode()` | Get the ICFG node that the SVF statement belongs to. |
 | `getValue()` | Get the value of the SVF statement. |
-| `getBb()` | Get the basic block that the SVF statement belongs to. |
+| `getBB()` | Get the basic block that the SVF statement belongs to. |
 | `isAddrStmt()` | Check if the SVF statement is an address statement. |
 | `isCopyStmt()` | Check if the SVF statement is a copy statement. |
 | `isStoreStmt()` | Check if the SVF statement is a store statement. |
 | `isLoadStmt()` | Check if the SVF statement is a load statement. |
-| `isCallPe()` | Check if the SVF statement is a call PE. |
-| `isRetPe()` | Check if the SVF statement is a return PE. |
+| `isCallPE()` | Check if the SVF statement is a call PE. |
+| `isRetPE()` | Check if the SVF statement is a return PE. |
 | `isGepStmt()` | Check if the SVF statement is a GEP statement. |
 | `isPhiStmt()` | Check if the SVF statement is a phi statement. |
 | `isSelectStmt()` | Check if the SVF statement is a select statement. |
@@ -116,8 +116,8 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `asCopyStmt()` | Downcast the SVF statement to a copy statement. |
 | `asStoreStmt()` | Downcast the SVF statement to a store statement. |
 | `asLoadStmt()` | Downcast the SVF statement to a load statement. |
-| `asCallPe()` | Downcast the SVF statement to a call PE. |
-| `asRetPe()` | Downcast the SVF statement to a return PE. |
+| `asCallPE()` | Downcast the SVF statement to a call PE. |
+| `asRetPE()` | Downcast the SVF statement to a return PE. |
 | `asGepStmt()` | Downcast the SVF statement to a GEP statement. |
 | `asPhiStmt()` | Downcast the SVF statement to a phi statement. |
 | `asSelectStmt()` | Downcast the SVF statement to a select statement. |
@@ -146,8 +146,8 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 | Method | Description |
 |--------|-------------|
-| `getSrc()` | Get the source node of the call graph edge. |
-| `getDst()` | Get the destination node of the call graph edge. |
+| `getSrcNode()` | Get the source node of the call graph edge. |
+| `getDstNode()` | Get the destination node of the call graph edge. |
 | `getCallSite()` | Get the call site of the call graph edge. |
 | `getCallSiteId()` | Get the call site ID. |
 | `getSrcId()` | Get source node ID. |
