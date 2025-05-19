@@ -14,3 +14,16 @@
 | `storeValue(lhs, rhs)` | Stores a value into a location. |
 | `getGepOffset(stmt, ctx)` | Retrieves the offset for a GEP statement. |
 | `getGepObjAddress(rhs, offset)` | Retrieves the address for a GEP object with a given offset. |
+| `updateZ3Expr(idx: int, target)` | Updates the Z3 expression for a given index. |
+| `getEvalExpr(e)` | Evaluates a Z3 expression and returns the result. |
+
+### `SSE`
+
+| Method | Description |
+|--------|-------------|
+| `createExprForObjVar(obj_var)` | Creates a Z3 expression for an object variable. |
+| `getGepOffset(gep, callingCtx)` | Retrieves the offset for a GEP statement within a calling context. |
+| `printExprValues(callingCtx)` | Prints the values of all Z3 expressions within a calling context. |
+| `callingCtxToStr(callingCtx)` | Converts a calling context to a string representation. |
+| `getZ3Expr(idx, callingCtx)` | Retrieves the Z3 expression for a given index and calling context. |
+| `getEvalExpr(e)` | Evaluates a Z3 expression and returns the result. |
