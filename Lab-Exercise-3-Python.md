@@ -7,7 +7,7 @@ You can open `Lab3.ipynb` as shown in the image below. For more details, see [Co
 
 
 ## 2. Lab Exercise 3 task
-1. Implement methods from `test1()` to `test8()`  in [`Lab3.ipynb`](../blob/main/Lab-Exercise-3/Python/Lab3.ipynb)
+1. Implement methods from `test1()` to `test8()`  in [`AEMgr.ipynb`](../blob/main/Lab-Exercise-3/Python/AEMgr.ipynb)
 2. Before running the test methods, execute the code cell above them to define the `AEState` and `AbstractExecutionMgr` classes
 3. Upload `Lab3.ipynb` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98131) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. We have provided `test0()`  as an example to help get started. 
 

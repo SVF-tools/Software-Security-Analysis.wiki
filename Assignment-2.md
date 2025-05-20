@@ -35,7 +35,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Assignment 2 task
-#### - Implement the following methods of class `SSE` in [`Assignment-2.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment-2.cpp) or [`Assignment2.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/Python/Assignment2.py)
+#### - Implement the following methods of class `SSE` in [`Assignment_2.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.cpp) or [`Assignment_2.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/Python/Assignment_2.py)
 
 |Method|Description|
 |-|-|
