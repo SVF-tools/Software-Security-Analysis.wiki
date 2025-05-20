@@ -1,6 +1,12 @@
 
 ### Run Tests
-- Run `ctest -R ass3 -VV` Pass the test without any assertion by [`test-ae.cpp`](../blob/main/Assignment-3/Tests/test-ae.cpp). 
+Use `control + ~` to open a terminal in VSCode and then type the below command line  
+
+| Your implementation        | ctest command line          |
+|----------------------------|-----------------------------|
+| Your AE tests              | `ctest -R ass3-ae-cpp -VV`  |
+| Your buffer overflow tests | `ctest -R ass3-buf-cpp -VV` |
+| The entire Assignment-3    | `ctest -R ass3.*cpp -VV`    |
 ### Upload
  Upload `Assignment-3.cpp` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment. **Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Here, we only provided several simple test cases under `Assignment-3/Tests/ae` for assertion validation and `Assignment-3/Tests/buf` for buffer overflow detection. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 

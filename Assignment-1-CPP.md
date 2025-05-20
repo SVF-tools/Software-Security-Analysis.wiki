@@ -5,12 +5,12 @@
 
 Use `control + ~` to open a terminal in VSCode and then type the below command line
 
-|Your implementation|ctest command line|
-|-|-|
-|Your reachability analysis| `ctest -R ass1-icfg -VV`|
-|Your points-to analysis | `ctest -R ass1-pta -VV` |
-|Your taint analysis | `ctest -R ass1-taint -VV` |
-|The entire Assignment-1 | `ctest -R ass1 -VV` |
+|Your implementation| ctest command line            |
+|-|-------------------------------|
+|Your reachability analysis| `ctest -R ass1-icfg-cpp -VV`  |
+|Your points-to analysis | `ctest -R ass1-pta-cpp -VV`   |
+|Your taint analysis | `ctest -R ass1-taint-cpp -VV` |
+|The entire Assignment-1 | `ctest -R ass1.*cpp -VV`      |
 
 #### - Debugging tips for ICFG. 
 Add `-dump-icfg` as an extra option of `-icfg` for your `ass1` executable when debugging your `reachability` implementation. This will dump ICFG into a [dot file to view in VSCode](https://github.com/SVF-tools/Software-Security-Analysis/wiki/SVFIR#41-vscode-graphviz-interactive-preview-extensions). 
