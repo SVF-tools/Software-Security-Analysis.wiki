@@ -41,6 +41,27 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `getOutEdges()` | Get the out edges of the ICFG node. |
 | `getInEdges()` | Get the in edges of the ICFG node. |
 
+### `CallICFGNode`
+
+| Method | Description |
+|--------|-------------|
+| `getCaller()` | Get the caller function. |
+| `getCalledFunction()` | Get the called function. |
+| `getActualParms()` | Get the actual parameters of the call. |
+| `getArgument(idx)` | Get the argument of the call at the given index. |
+| `addActualParms(parm)` | Add an actual parameter to the call. |
+| `isVarArg()` | Check if the call is a vararg call. |
+| `isVirtualCall()` | Check if the call is a virtual call. |
+| `getRetICFGNode()` | Get the return node associated with this call. |
+
+### `RetICFGNode`
+
+| Method | Description |
+|--------|-------------|
+| `getActualRet()` | Get the actual return value. |
+| `addActualRet(ret)` | Add an actual return value. |
+| `getCallICFGNode()` | Get the call node associated with this return. |
+
 ### `ICFGEdge`
 
 | Method | Description |
