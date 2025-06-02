@@ -4,10 +4,10 @@ We provide two ways to set up your programming environment for labs and assignme
 
 ## <u>CPP Implementation (Recommended)</u>
 
-1. [Build SVF and SSA from scratch on your local machine (CPP)](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch) 
-2. [Download the repositories from our pre-built docker image](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions)
+1. [Build SVF and SSA from scratch on your local machine (CPP)](Building-Software-Security-Analysis-Repo-from-scratch) 
+2. [Download the repositories from our pre-built docker image](Installation-of-Docker-and-Coding-Inside-Docker-Image)
 
 
 ## Python Implementation
-1. [Build SVF and SSA from scratch on your local machine (Python)](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch-Python) 
-2. [Download the repositories from our pre-built docker image](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker,-VSCode-and-its-extensions)
+1. [Build SVF and SSA from scratch on your local machine (Python)](Building-Software-Security-Analysis-Repo-from-scratch-Python) 
+2. [Download the repositories from our pre-built docker image](Installation-of-Docker-and-Coding-Inside-Docker-Image)
