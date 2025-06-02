@@ -29,12 +29,12 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 - Extension(1): Docker extension
   - Search for `docker` to filter results and select Docker extension authored by Microsoft.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=600px]]
 
 - Extension(2): Remote Containers extension
   - Search for `dev container` to filter results and select extension authored by Microsoft.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=600px]]
 
 ----
 
@@ -43,17 +43,17 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 
 Right click the container item and select 'Attach Visual Studio Code'
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=600px]]
 
 #### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Software-Security-Analysis`
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=600px]]
 
 -----
 ### Install/Enable Python Debugger extension in container
 
 #### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 #### - Search for `Python Debugger ` and select Docker extension authored by Microsoft.
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-extension.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-extension.png|width=600px]]
 
 ----
 ## 2.2 Run and debug your program
@@ -61,13 +61,13 @@ Right click the container item and select 'Attach Visual Studio Code'
 
 - Check that python interpreter should be `/usr/bin/python3`. Click `Search` - `Show and Run Commands` - `Python: Select Interperter`, and choose `/usr/bin/python3`, which should be Python 3.10.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter1.png|width=400px]]
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter2.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter1.png|width=600px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter2.png|width=600px]]
 
 - Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [test.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/test.py) in `${workspaceFolder}/python/Assignment-1/Python` folder.
 
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-VSCode-Debug.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-VSCode-Debug.png|width=600px]]
 
 ### Switching programs
 
