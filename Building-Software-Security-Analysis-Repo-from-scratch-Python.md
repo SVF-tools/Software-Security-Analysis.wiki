@@ -85,6 +85,6 @@ To start Jupyter notebook, you can refer to any Lab Exercise document like [Lab-
 
 Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `test.py` under these folders.
 
-We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-VSCode-For-Python-Environment) or [PyCharm IDE](Configure-PyCharm-For-Python-Environment)
+We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-Python-IDE-Environment#2-run-with-vscode) or [PyCharm IDE](Configure-Python-IDE-Environment#3-run-with-pycharm)
 
 
