@@ -16,12 +16,12 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 - Extension(1): Docker extension
   - Search for `docker` to filter results and select Docker extension authored by Microsoft.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installdockerext.png|width=600px]]
 
 - Extension(2): Remote Containers extension
   - Search for `dev container` to filter results and select extension authored by Microsoft.
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/devcontainer.png|width=600px]]
 
 ----
 ### 1.2 Pull and load the pre-built image from Docker hub (or [build from scratch](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch))
@@ -34,25 +34,25 @@ If you encounter some problem, please check this document [Trouble-Shooting-for-
 
 - `docker run -itd svftools/software-security-analysis:latest /bin/bash`
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/pullDockerImage.png|width=600px]]
 
 
 #### Step3: Load Docker container in VSCode 
 
 Right click the container item and select 'Attach Visual Studio Code'
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/openContainer.png|width=600px]]
 
 #### If you can't see the working directory, please select `file -> open (folder)... ` then enter the `/home/SVF-tools/Software-Security-Analysis`
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=600px]]
 
 -----
 ### 1.4 Install/Enable C/C++ extension in container
 #### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
 #### - Search for `C/C++ ` and select Docker extension authored by Microsoft.
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installC:C++Ext.png|width=600px]]
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/installcodelldb.png|width=600px]]
 
 ----
 # 2. Run and debug your program
@@ -64,9 +64,9 @@ Right click the container item and select 'Attach Visual Studio Code'
 cmake -DCMAKE_BUILD_TYPE=Debug . && make
 ```
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new.png|width=600px]]
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new2.png|width=400px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/debug-new2.png|width=600px]]
 
 ## 2.1 Switching programs
 
