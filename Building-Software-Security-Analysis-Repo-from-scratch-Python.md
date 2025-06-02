@@ -71,7 +71,7 @@ Congratulations! All built.
 
 ### Assignments
 
-Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `Main.py` under these folders.
+Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `test.py` under these folders.
 
 We highly recommend you to use VSCode or PyCharm, please refer to [Python-Configure-IDE](Python-Configure-IDE).
 
