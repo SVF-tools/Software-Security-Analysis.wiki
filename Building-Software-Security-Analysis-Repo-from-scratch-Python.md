@@ -67,13 +67,7 @@ cd Software-Security-Analysis
 
 Congratulations! All built.
 
-## 4 - Running and debugging your Assignments, Lab-Exercises
-
-### Assignments
-
-Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `test.py` under these folders.
-
-We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-VSCode-For-Python-Environment) or [PyCharm IDE](Configure-PyCharm-For-Python-Environment)
+## 4 - Running and debugging your Lab-Exercises, Assignments
 
 ### Lab Exercise
 
@@ -86,3 +80,11 @@ python3.10 -m pip install jupyter notebook
 And then go to `Lab-Exercise-$i/Python` folder, `$i` can be 1, 2 or 3. Then you can see `*.ipynb` file. 
 
 To start Jupyter notebook, you can refer to any Lab Exercise document like [Lab-Exercise-1-Python](Lab-Exercise-1-Python).
+
+### Assignments
+
+Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `test.py` under these folders.
+
+We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-VSCode-For-Python-Environment) or [PyCharm IDE](Configure-PyCharm-For-Python-Environment)
+
+
