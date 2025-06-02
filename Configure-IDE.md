@@ -10,5 +10,4 @@ We provide two ways to set up your programming environment for labs and assignme
 
 ## Python Implementation
 1. [Build SVF and SSA from scratch on your local machine (Python)](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch-Python) 
-2. Download the repositories from our pre-built docker image (Python): 
-   [VSCode IDE for Python](Configure-VSCode-For-Python-Environment) or [PyCharm IDE](Configure-PyCharm-For-Python-Environment)
+2. [VSCode IDE for Python](Configure-VSCode-For-Python-Environment) or [PyCharm IDE](Configure-PyCharm-For-Python-Environment)
