@@ -45,15 +45,15 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
   - For Python: Execute each module individually in [`GraphAlgorithm.ipynb`](../blob/main/Lab-Exercise-1/Python/GraphAlgorithm.ipynb)
 - Upload `GraphAlgorithm.cpp`(or `GraphTraversal.ipynb` if you use python) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98129) for your submission when you are finished with this lab. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all. Unfortunately, internal tests are private. Here, we only provided two test cases in `test.cpp`. It does **NOT** mean that your solution is correct, even if you pass these two tests. You are encouraged to add **more test cases by yourself** to validate the correctness of your implementation.
 
-#### *You will be working on `GraphAlgorithm.cpp` only and there is **NO** need to modify other files under the Lab-Exercise-1 folder(For Python, please refer to the more detailed instructions in `GraphTraversal.ipynb`)
+#### *You will be working on `GraphAlgorithm.cpp` or  `GraphTraversal.ipynb` only, and there is **NO** need to modify other files under the Lab-Exercise-1 folder.
 
 ## 3. Configuration && debugging 
 
 For C++, please refer to [`this section`](Lab-Exercise-1-CPP#configuration--debugging)(recommended)  
-For Python, Please refer to [`this section`](Lab-Exercise-1-Python#configuration--debugging)
+For Python, please refer to [`this section`](Lab-Exercise-1-Python#configuration--debugging)
 
 
 ## 4.More information
 
 For C++, please refer to [`this section`](Lab-Exercise-1-CPP#more-information-about-c)(recommended)  
-For Python, Please refer to [`this section`](Lab-Exercise-1-Python#more-information-about-python)
+For Python, please refer to [`this section`](Lab-Exercise-1-Python#more-information-about-python)
