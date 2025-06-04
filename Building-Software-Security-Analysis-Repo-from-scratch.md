@@ -38,7 +38,7 @@ cd SVF
 
 Build. This should take a few minutes (LLVM build may take over 10 mins).
 ```
-bash build.sh
+bash build.sh debug
 ```
 
 Finally, **move up one level**.
