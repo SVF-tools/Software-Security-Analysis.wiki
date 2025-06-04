@@ -24,7 +24,7 @@ This may be due to VSCode's slow indexing as it searches through the paths in `c
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/trouble4.png|width=800px]]
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/trouble5.png|width=800px]]
 
-We recommend installing the CodeLLDB plugin, so you don't need to configure `MIMode`, `miDebuggerPath`, etc. For details, see [Install VSCode Plugins C/C++ and CodeLLDB](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch#install-vscode-plugins-cc-and-codelldb).
+We recommend installing the CodeLLDB plugin, so you don't need to configure `MIMode`, `miDebuggerPath`, etc. For details, see [Install VSCode Plugins C/C++ and CodeLLDB](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Building-Software-Security-Analysis-Repo-from-scratch#install-vscode-plugins-cc-and-codelldb). If you are using the docker image or working on Windows machines, you could configure using `gdb` instead.
 
 ### Q5: @__cxa_throw Issue with LLDB Debugging
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/lldb-cxa-throw.png|width=800px]]
