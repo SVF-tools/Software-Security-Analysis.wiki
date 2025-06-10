@@ -1,6 +1,6 @@
 # SVF API
 
-## CPP Implementation (Recommended)
+## CPP Implementation 
 
 Please refer to [SVF CPP API](SVF-CPP-API)
 
