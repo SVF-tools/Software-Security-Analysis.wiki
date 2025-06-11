@@ -49,7 +49,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 ## 3. Configuration && debugging 
 
-For C++, please refer to [`this section`](Lab-Exercise-1-CPP#configuration--debugging)(recommended)  
+For C++, please refer to [`this section`](Lab-Exercise-1-CPP#configuration--debugging)
 For Python, please refer to [`this section`](Lab-Exercise-1-Python#configuration--debugging)
 
 
