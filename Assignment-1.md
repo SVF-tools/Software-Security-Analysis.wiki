@@ -39,7 +39,7 @@ Assignment-1
 ### Before You Start
 
 Each assignment (Assignment 1, 2, and 3) is provided in two versions: one in C++ and one in Python.  
-You only need to complete **one** version — feel free to choose the language you’re more comfortable with(though we recommend using C++).
+You only need to complete **one** version — feel free to choose the language you’re more comfortable with (though C++ is recommended).
 
 For C++ examples, **Visual Studio Code (VSCode)** is used as the example IDE. For configuration details, please refer to [`this section`](Configure-IDE).  
 For Python examples, we use **PyCharm** as the example IDE. For configuration details, please refer to [`this section`](Python-Configure-IDE).
