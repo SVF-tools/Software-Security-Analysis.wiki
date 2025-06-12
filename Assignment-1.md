@@ -39,7 +39,7 @@ Assignment-1
 ### Before You Start
 
 Each assignment (Assignment 1, 2, and 3) is provided in two versions: one in C++ and one in Python.  
-You only need to complete **one** version — feel free to choose the language you’re more comfortable with (though C++ is recommended).
+You only need to complete **one** version — feel free to choose the language you’re more comfortable with (though C++ is recommended for you to understand/debug into SVF).
 
 For C++ examples, **Visual Studio Code (VSCode)** is used as the example IDE. For configuration details, please refer to [`this section`](Configure-IDE).  
 For Python examples, we use **PyCharm** as the example IDE. For configuration details, please refer to [`this section`](Python-Configure-IDE).
@@ -48,7 +48,7 @@ For Python examples, we use **PyCharm** as the example IDE. For configuration de
 ## 1. Get the latest Assignment-1 code template
 #### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
 
-If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
+If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporary branch and type `git pull ` again. If you want to retrieve your code, type `git stash pop`.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
