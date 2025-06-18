@@ -275,6 +275,7 @@ A points-to set, denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` t
 | `addPts(id: int, ptd: int) ` | Add `ptd` into the points-to set of `id`; returns `True` if the points-to set of `id` is changed. |
 | `unionPts(id: int, ptd: int) ` | Union the points-to set of `ptd` into that of `id`; returns `True` if the points-to set of `id` is changed after the union. |
 | `getPts(id: int) ` | Return the points-to set of `id`. |
+| `dumpPts(self, id: int, pts: 'PointsTo')` | print out the points-to set of ptr | 
 
 ### `Alias Relations`
 Two pointers (SVFVars) are aliases if their points-to sets share common object(s) determined by points-to analysis (e.g., [AndersenPTA](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Assignment_1_Helper.py#L59))
