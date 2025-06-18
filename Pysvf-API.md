@@ -183,7 +183,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 | Method | Description |
 |--------|-------------|
-| `getGnode(id: int)` | Get the call graph node by ID. |
+| `getGNode(id: int)` | Get the call graph node by ID. |
 | `dump()` | Dump the call graph to console. |
 | `view()` | View the call graph (opens visualization). |
 | `getCallGraphNode(fun: "SVFFunction")` | Get the call graph node for the given function. |
