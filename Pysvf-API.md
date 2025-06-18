@@ -209,22 +209,6 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `getFunRet(fun: FunObjVar)` | Get the function return value. |
 
 
-
-### `Points-to Set Operations`
-
-The following operations can be used for every pointer analysis implementation (e.g., AndersenBase).
-
-A points-to set, denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` to a set containing objects that `ptr` points to. Note that both the `ptr` and the objects are referred to as identifiers (`NodeID` type).
-
-| Method | Description |
-|--------|-------------|
-| `addPts(id: int, ptd: int) ` | Add `ptd` into the points-to set of `id`; returns `True` if the points-to set of `id` is changed. |
-| `unionPts(id: int, ptd: int) ` | Union the points-to set of `ptd` into that of `id`; returns `True` if the points-to set of `id` is changed after the union. |
-| `getPts(id: int) ` | Return the points-to set of `id`. |
-| `dumpPts(id: int, pts: List[int]) ` | Print out the points-to set of `id`. |
-
-
-
 ### `ICFGWTOCycle`
 
 | Method | Description |
@@ -268,6 +252,70 @@ A points-to set, denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` t
 | `reportBufOverflow(node: pysvf.ICFGNode, msg: str)` | Reports a buffer overflow. |
 | `getStrlen(abstract_state: AbstractState, arg)` | Gets the string length for a given argument. |
 
+
+
+### `Worklist operations`
+
+In class `AndersenPTA` in [Assignment_1_Helper.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Assignment_1_Helper.py#L3)
+|Members|Meanings|
+|------|------------------------------------------|
+|isWorklistEmpty()| return true if the worklist is empty|
+|popFromWorklist()| return a node identifier from the worklist and remove it from the worklist|
+|pushIntoWorklist(NodeID id) | push/add a node into worklist|
+
+
+### `Points-to Set Operations`
+
+The following operations can be used for every pointer analysis implementation (e.g., [AndersenPTA](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Assignment_1_Helper.py#L28)).
+
+A points-to set, denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` to a set containing objects that `ptr` points to. Note that both the `ptr` and the objects are referred to as identifiers (`NodeID` type).
+
+| Method | Description |
+|--------|-------------|
+| `addPts(id: int, ptd: int) ` | Add `ptd` into the points-to set of `id`; returns `True` if the points-to set of `id` is changed. |
+| `unionPts(id: int, ptd: int) ` | Union the points-to set of `ptd` into that of `id`; returns `True` if the points-to set of `id` is changed after the union. |
+| `getPts(id: int) ` | Return the points-to set of `id`. |
+
+## `ConstraintGraph`, `ConstraintNode`, `ConstraintEdge`
+
+
+| Method | Description |
+|------------|-------------|
+| `consCG.getConstraintNode(node_id)` | Returns the ConstraintNode based on its identifier |
+| `consCG.hasEdge(src_node, dst_node, edge_kind)` | Returns true if the edge exists on the constraint graph, e.g., `hasEdge(src, dst, ConstraintEdge.Copy)` |
+| `node.getAddrInEdges()` | Returns all incoming address constraint edges (AddrCGEdge) of this node |
+| `node.getAddrOutEdges()` | Returns all outgoing address constraint edges (AddrCGEdge) of this node |
+| `node.getStoreInEdges()` | Returns all incoming store constraint edges (StoreCGEdge) of this node |
+| `node.getStoreOutEdges()` | Returns all outgoing store constraint edges (StoreCGEdge) of this node |
+| `node.getLoadInEdges()` | Returns all incoming load constraint edges (LoadCGEdge) of this node |
+| `node.getLoadOutEdges()` | Returns all outgoing load constraint edges (LoadCGEdge) of this node |
+| `node.getCopyInEdges()` | Returns all incoming copy constraint edges of this node |
+| `node.getCopyOutEdges()` | Returns all outgoing copy constraint edges of this node |
+| `node.getGepInEdges()` | Returns all incoming gep (field access) constraint edges of this node |
+| `node.getGepOutEdges()` | Returns all outgoing gep (field access) constraint edges of this node |
+| `edge.getSrcID()` | Returns the source node id of this edge |
+| `edge.getDstID()` | Returns the target node id of this edge |
+| `edge.getSrcNode()` | Returns the source node of this edge |
+| `edge.getDstNode()` | Returns the target node of this edge |
+| `ander_base.addCopyEdge(src_id, dst_id)` | Adds a copy constraint edge (CopyCGEdge) from a source to a target node; returns true if added successfully |
+| `consCG.addCopyCGEdge(src_id, dst_id)` | Adds a copy constraint edge (CopyCGEdge) from a source to a target node; returns true if added successfully |
+| `pysvf.NormalGepCGEdge` | A subclass of ConstraintEdge which represents the field access of a struct object (Note: VariantGEPEdge as a subclass of GepCGEdge is used to model pointer arithmetic for field access in C. You don't need to handle VariantGEP in this assignment) |
+| `edge.getConstantFieldIdx()` | Returns the field idx when accessing a struct field |
+| `consCG.getGepObjVar(obj_id, field_idx)` | Returns the field object given a field index |
+
+
+----
+
+### Iterating Constraint Nodes
+To iterate through every constraint node on the graph:
+
+```python
+# Iterate through all nodes in the constraint graph
+for node in consCG.getNodes():
+    # node is a ConstraintNode object
+    # Process the node as needed
+    pass
+```
 
 ----
 ### ConstraintGraph.getGepObjVar
