@@ -50,3 +50,11 @@ This may be because llvm 16 is not installed correctly or the path to llvm 16 is
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/trouble8.png|width=800px]]
 
 This may be because llvm 16 is not installed correctly, or the folder containing llvm 16 does not have permissions. You can check by running `echo $LLVM_DIR`. If there is no output, you need to run `source env.sh`. If `LLVM_DIR` is set and the corresponding path exists, check the permissions of that path. If permissions are insufficient, run `chmod +x $LLVM_DIR`, then rebuild.
+
+### Q7: IDE Opening Directory
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/q8.png|width=800px]]
+
+This issue may occur if the IDE is not set to open using the course root directory `Software-Security-Analysis`:
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/q8-2.png|width=800px]]
