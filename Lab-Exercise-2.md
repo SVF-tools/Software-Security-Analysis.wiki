@@ -38,8 +38,6 @@ For reference, we have provided implementations of `test1()` through `test3()` a
 
 2. Note that the validation code in `test1()` to `test2()` is not meant to be complete. Given a program prog and an assert `Q`, you are expected to (1) translate the negation of `Q` and check unsat of `prog ∧ ¬Q` to prove the non-existence of counterexamples, and (2) also evaluate individual variables’ values (e.g., `a`) if you know `a`’s value is 3. For example, z3Mgr->getEvalExpr(`a`) == 3. When we do the marking, we will also evaluate the values of some Z3 expressions given their string names, so it is better to name them consistently with the names of the C variables. We will not evaluate expressions that do not correspond to the original C variables.
 
-3. For closed-world programs (value initializations are fixed and there are no inputs from externals), checking sat of `prog ∧ Q` is the same as checking unsat `prog ∧ ¬Q`
-
 |Method|Description|Marks|
 |-|-|-|
 |`test1`|Code statements with simple integers|10%|
