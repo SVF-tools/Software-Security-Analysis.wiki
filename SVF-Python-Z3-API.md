@@ -16,6 +16,7 @@
 | `getGepObjAddress(rhs, offset)` | Retrieves the address for a GEP object with a given offset. |
 | `updateZ3Expr(idx: int, target)` | Updates the Z3 expression for a given index. |
 | `getEvalExpr(e)` | Evaluates a Z3 expression and returns the result. |
+|checkNegateAssert | For assert (Q), add ¬Q to the solver to prove the absence of counterexamples; otherwise return a counterexample|
 
 ### `SSE`
 
