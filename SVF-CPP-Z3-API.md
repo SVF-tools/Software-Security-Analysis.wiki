@@ -14,6 +14,8 @@
 |SVF:: Z3Mgr::resetZ3ExprMap | reset added expressions and clean all declared values|
 |solver.push() | creates a new scope by saving the current stack |
 |solver.pop() | pop removes any expressions performed between it and the matching push|
+|checkNegateAssert | For assert (Q), add ¬Q to the solver to prove the absence of counterexamples; otherwise return a counterexample|
+
 
 ## [Z3ExampleMgr (Lab-Exercise-2)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Assignment-2/Assignment-2.h)
 |Members|Meanings|
