@@ -34,7 +34,7 @@ You can complete the implementation either:
 
 The goal is to translate C code into Z3 logic expressions and solve them to prove assertions. Use the [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API) (or [Python-Z3-API](SVF-Python-Z3-API)) to help with your implementation.
 
-For reference, we have provided implementations of `test1()` through `test3()` along with validation code in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/test.cpp#L49). Use these as examples to help write validation for the remaining methods `test4()` through `test10()`.
+For reference, we have provided implementations of `test0()` along with validation code in [test.cpp](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/test.cpp#L49). Use these as examples to help write validation for the remaining methods `test4()` through `test10()`.
 
 2. Note that the validation code in `test1()` to `test2()` is not meant to be complete. Given a program prog and an assert `Q`, you are expected to (1) translate the negation of `Q` and check unsat of `prog ∧ ¬Q` to prove the non-existence of counterexamples by using `checkNegateAssert` method in `test.cpp`/`Z3Examples.ipynb`, and (2) also evaluate individual variables’ values (e.g., `a`) if you know `a`’s value is 3. For example, z3Mgr->getEvalExpr(`a`) == 3. When we do the marking, we will also evaluate the values of some Z3 expressions given their string names, so it is better to name them consistently with the names of the C variables. We will not evaluate expressions that do not correspond to the original C variables.
 
@@ -55,7 +55,7 @@ For reference, we have provided implementations of `test1()` through `test3()` a
 If using Jupyter notebook, execute each code cell sequentially to validate your implementation.  
 5. Upload `Z3Example.cpp`(or `Lab2.ipynb`) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
 
-#### *You will be working on `Z3Mgr.cpp` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
+#### *You will be working on `Z3MgrExamples` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
 
 ## 3. Debugging
 For C++, please refer to [`this section`](Lab-Exercise-2-CPP#debugging)(recommended)  
