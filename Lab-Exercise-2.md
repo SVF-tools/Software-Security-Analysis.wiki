@@ -21,7 +21,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 
 ### 1.1 [launch.json](../blob/main/.vscode/launch.json)
-For C++, please refer to [`this section`](Lab-Exercise-2-CPP#11-launchjson)(recommended)   
+For C++, please refer to [`this section`](Lab-Exercise-2-CPP#11-launchjson) 
 For Python, please refer to [`this section`](Lab-Exercise-2-Python#11-launchjson)
 
 
@@ -58,5 +58,5 @@ If using Jupyter notebook, execute each code cell sequentially to validate your 
 #### *You will be working on `Z3MgrExamples` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
 
 ## 3. Debugging
-For C++, please refer to [`this section`](Lab-Exercise-2-CPP#debugging)(recommended)  
+For C++, please refer to [`this section`](Lab-Exercise-2-CPP#debugging)
 For Python, please refer to [`this section`](Lab-Exercise-2-Python#debugging)
