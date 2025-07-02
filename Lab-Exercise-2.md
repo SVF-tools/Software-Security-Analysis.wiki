@@ -26,7 +26,7 @@ For Python, please refer to [`this section`](Lab-Exercise-2-Python#11-launchjson
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods `Z3ExampleMgr::test1()` through `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3Examplescpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Examples.cpp).
+1. Implement methods `Z3ExampleMgr::test1()` through `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3Examples.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Examples.cpp).
 
 You can complete the implementation either:
 - In C++ by implementing the methods directly in `Z3ExampleMgr.cpp`, or
