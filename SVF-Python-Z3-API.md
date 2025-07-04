@@ -32,6 +32,8 @@
 
 ### Z3 Python API Reference
 
+If you cannot find the following API, please install `python3 -m pip install z3-solver`
+
 #### 1️⃣ Creating Z3 Expressions
 
 | API | Description |
