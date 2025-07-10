@@ -4,7 +4,7 @@
 | Method | Description |
 |--------|-------------|
 | `getZ3Expr(var_id: int, ctx)` | Retrieves the Z3 expression for a given variable ID within a context. |
-| `getZ3Val(value)` | Return the z3 expression for int literal (e.g., 0 and 1). **DO NOT** use getZ3Expr(0) or getZ3Expr(1) for int constants in Assignment-2. |
+| `getZ3Val(int literal)` | Return the z3 expression for int literal (e.g., 0 and 1). **DO NOT** use getZ3Expr(0) or getZ3Expr(1) for int constants in Assignment-2. |
 | `addToSolver(expr)` | Adds an expression to the Z3 solver. |
 | `solver.push()` | Pushes a context onto the solver stack. |
 | `solver.pop()` | Pops a context from the solver stack. |
