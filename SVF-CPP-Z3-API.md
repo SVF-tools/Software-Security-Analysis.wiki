@@ -30,7 +30,7 @@
 
 
 
-## [Z3SSEMgr (Assignment-2)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Z3Manager/Z3Mgr.h)
+## [Z3SSEMgr (Assignment-2)](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3SSEMgr:: createExprForObjVar(const ObjVar* obj)| initialize the expr value for an object (address-taken variables and constants)|
@@ -41,6 +41,8 @@
 |SVF::Z3SSEMgr::callingCtxToStr| return the calling context in the form of string.|
 |SVF::Z3SSEMgr::getZ3Expr(u32_t idx, const CallStack& callingCtx)| return the z3 expression given an SVFVarID and a calling context|
 |SVF::SSE::getZ3Expr(u32_t idx)| return the z3 expression given an SVFVarID and the current calling context `callingCtx`|
+|SVF::SSE::pushCallingCtx(ICFGNode*)| Add a callsite to the top of the current `callingCtx` stack, and all subsequent retrievals of Z3 expressions via `getZ3Expr` will be affected|
+|SVF::SSE::popCallingCtx()| Pop top callsite from `callingCtx` stack|
 |SVF::SSE::getCtx().int_val(u32_t int_literal) |return the z3 expression for int literal (e.g., 0 and 1). **DO NOT** use getZ3Expr(0) or getZ3Expr(1) for int constants in Assignment-2. | 
 |SVF::SSE::getEvalExpr(z3::expr e)|  checks if the constraints added to the Z3 solver are satisfiable. If so, evaluates e within this model, returning the evaluated result like bool, int, real and string |
 |SVF::Z3Mgr::printZ3Exprs()|print all z3 expressions in the solver without solving or evaluation|
