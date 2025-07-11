@@ -28,7 +28,8 @@
 | `callingCtxToStr(callingCtx)` | Converts a calling context to a string representation. |
 | `getZ3Expr(idx, callingCtx)` | Retrieves the Z3 expression for a given index and calling context. |
 | `getEvalExpr(e)` | Evaluates a Z3 expression and returns the result. |
-
+|`pushCallingCtx(ICFGNode*)`| Adding a callsite to the top of the current `callingCtx` stack, so all subsequent retrievals of Z3 expressions via `getZ3Expr` will be affected|
+|`popCallingCtx()`| Pop top callsite from `callingCtx` stack|
 
 ### Z3 Python API Reference
 
