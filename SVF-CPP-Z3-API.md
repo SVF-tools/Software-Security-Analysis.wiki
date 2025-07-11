@@ -30,7 +30,7 @@
 
 
 
-## [Z3SSEMgr (Assignment-2)](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h)
+## [Z3SSEMgr](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE] in Assignment-2(https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3SSEMgr:: createExprForObjVar(const ObjVar* obj)| initialize the expr value for an object (address-taken variables and constants)|
