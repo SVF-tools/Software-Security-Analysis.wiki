@@ -46,7 +46,7 @@
 |SVF::SSE::getCtx().int_val(u32_t int_literal) |return the z3 expression for int literal (e.g., 0 and 1). **DO NOT** use getZ3Expr(0) or getZ3Expr(1) for int constants in Assignment-2. | 
 |SVF::SSE::getEvalExpr(z3::expr e)|  checks if the constraints added to the Z3 solver are satisfiable. If so, evaluates e within this model, returning the evaluated result like bool, int, real and string |
 |SVF::Z3Mgr::printZ3Exprs()|print all z3 expressions in the solver without solving or evaluation|
-|SVFIR::getValueNode(SVF::Value*)| get the VarID given an SVF Value*| 
+|SVF::SVFValue::getID()| get the VarID given an SVF Value*| 
 
 
 ### Z3 C++ API Reference
