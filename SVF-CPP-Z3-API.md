@@ -30,7 +30,7 @@
 
 
 
-## [Z3SSEMgr](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE] in Assignment-2(https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h)
+## [Z3SSEMgr](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h) in Assignment-2
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3SSEMgr:: createExprForObjVar(const ObjVar* obj)| initialize the expr value for an object (address-taken variables and constants)|
@@ -47,6 +47,7 @@
 |SVF::SSE::getEvalExpr(z3::expr e)|  checks if the constraints added to the Z3 solver are satisfiable. If so, evaluates e within this model, returning the evaluated result like bool, int, real and string |
 |SVF::Z3Mgr::printZ3Exprs()|print all z3 expressions in the solver without solving or evaluation|
 |SVF::SVFValue::getID()| get the VarID given an SVF Value*| 
+|SVF::SSE::addToSolver(z3::expr e)| add a Z3 expression into the solver |
 
 
 ### Z3 C++ API Reference
