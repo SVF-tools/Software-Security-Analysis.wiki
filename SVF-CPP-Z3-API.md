@@ -48,8 +48,8 @@
 |SVF::Z3Mgr::printZ3Exprs()|print all z3 expressions in the solver without solving or evaluation|
 |SVF::SVFValue::getID()| get the VarID given an SVF Value*| 
 |SVF::SSE::addToSolver(z3::expr e)| add a Z3 expression into the solver |
-|SVF::CallCFGEdge::getCallPEs()| return all CallPEs at this call site (actual-to-formal arguments assignments)|
-|SVF::RetCFGEdge::getRetPE()| return RetPE at this call site (return-to-receiving argument assignment). Note that it can return null if the callee function returns void|
+|SVF::CallCFGEdge::getCallPEs()| return all CallPEs at the call site (actual-to-formal arguments assignments)|
+|SVF::RetCFGEdge::getRetPE()| return the RetPE at the call site (return-to-receiving argument assignment). Note that it can be nullptr if the callee function returns void|
 
 ### Z3 C++ API Reference
 
