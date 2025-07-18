@@ -30,6 +30,9 @@
 | `getEvalExpr(e)` | Evaluates a Z3 expression and returns the result. |
 |`pushCallingCtx(ICFGNode*)`| Adding a callsite to the top of the current `callingCtx` stack, so all subsequent retrievals of Z3 expressions via `getZ3Expr` will be affected|
 |`popCallingCtx()`| Pop top callsite from `callingCtx` stack|
+|SVF::CallCFGEdge::getCallPEs()| return all CallPEs at this call site (actual-to-formal arguments assignments)|
+|SVF::RetCFGEdge::getRetPE()| return RetPE at this call site (return-to-receiving argument assignment). Note that it can return null if the callee function returns void|
+
 
 ### Z3 Python API Reference
 
