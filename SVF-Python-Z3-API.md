@@ -32,8 +32,8 @@
 |`popCallingCtx()`| Pop top callsite from `callingCtx` stack|
 |`getCallPEs()`| return all CallPEs at this call site (actual-to-formal arguments assignments)|
 |`getRetPE()`| return RetPE at this call site (return-to-receiving argument assignment). Note that it can return null if the callee function returns void|
-|`callingCtx`| calling context used for path translation only|
-|`callstack`| calling context used for reachability analysis only|
+|`callingCtx`| calling context (vector of call ICFGNode*) used for path translation only|
+|`callstack`| calling context (vector of call ICFGNode*) used for reachability analysis only|
 
 
 ### Z3 Python API Reference
