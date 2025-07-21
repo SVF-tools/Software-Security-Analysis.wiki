@@ -20,7 +20,7 @@
 
 ### `SSE`
 
-| Method | Description |
+| Method/Field | Description |
 |--------|-------------|
 | `createExprForObjVar(obj_var)` | Creates a Z3 expression for an object variable. |
 | `getGepOffset(gep, callingCtx)` | Retrieves the offset for a GEP statement within a calling context. |
@@ -32,6 +32,8 @@
 |`popCallingCtx()`| Pop top callsite from `callingCtx` stack|
 |`getCallPEs()`| return all CallPEs at this call site (actual-to-formal arguments assignments)|
 |`getRetPE()`| return RetPE at this call site (return-to-receiving argument assignment). Note that it can return null if the callee function returns void|
+|`callingCtx`| calling context used for path translation only|
+|`callstack`| calling context used for reachability analysis only|
 
 
 ### Z3 Python API Reference
