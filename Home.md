@@ -1,4 +1,4 @@
-## Course Outline
+## Static Analysis Course Outline
 |#|Slides|Reading Material|Lab Exercise|Assignment|
 |-|------|---------------------|---------------------|--------|
 |1| Lecture: [Course Overview and Introduction](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.intro.pdf) <br>Lab: [Programming Practices, Graph Algorithms, Vulnerability](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.lab-cpp.pdf) | [Configure IDE](Configure-IDE)| [Lab-Exercise-1](Lab-Exercise-1) | | |
