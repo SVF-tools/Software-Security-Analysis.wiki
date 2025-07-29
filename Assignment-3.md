@@ -54,7 +54,7 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 |`updateStateOnBinary`|Handle BinaryStmt.|
 |`updateStateOnPhi`|Handle PhiStmt.|
 |`bufOverflowDetection`|Check buffer overflow at GepStmt.|
-|`handleCycleWTO`|Widening and narrowing for loops.|
+|`handleICFGCycle`|Widening and narrowing for loops.|
 |`updateStateOnExtCall`|handle External APIs.|
 
 1. Implement the above methods of class `AbstractExecution` in [`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp) or [`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py)
