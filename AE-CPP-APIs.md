@@ -120,8 +120,9 @@ Var1(a)             :  Value: [1, 5]
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
-| `handleSingletonWTO(wto)`                 | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
-| `handleWTOComponents(components)`         | Handles WTO components (a series of singleton WTO nodes or cycles).             |
+| `handleICFGNode(ICFGNode*)`               | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
+| `handleICFGCycle(ICFGCycleWTO*)`          | Handles WTO cycles, which includes a set of ICFGNode.             |
+| `ICFGCycleWTO::head()::getICFGNode()`     | Get the cycle head ICFGNode             |
 | `mergeStatesFromPredecessors(node, state)`| Merges states from predecessor ICFGNodes.                                       |
 | `CopyStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the copy statement.                 |
 | `CopyStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the copy statement.                |
