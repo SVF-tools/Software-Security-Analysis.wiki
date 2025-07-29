@@ -32,8 +32,9 @@
 | `AEState.getInternalID(addr: AddressValue) -> int` | Retrieves the internal ID of the given address.                                 |
 | `svfir.getBaseObj(id: int).getByteSizeOfObj() -> int` | Retrieves the byte size of the base object.                                     |
 | `Options.WidenDelay() -> int`             | Retrieves the value of the widen delay option.                                  |
-| `handleSingletonWTO(wto: ICFGWTONode)`    | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
-| `handleWTOComponents(components: List[ICFGWTOComp])` | Handles WTO components (a series of singleton WTO nodes or cycles).             |
+| `handleICFGNode(ICFGNode*)`               | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
+| `handleICFGCycle(ICFGCycleWTO*)`          | Handles WTO cycles, which includes a set of ICFGNode.             |
+| `ICFGCycleWTO::head()::getICFGNode()`     | Get the cycle head ICFGNode             |
 | `mergeStatesFromPredecessors(node: ICFGNode, state: AEState) -> AEState` | Merges states from predecessor ICFGNodes.                                       |
 | `CopyStmt.getLHSVarID() -> int`           | Retrieves the left-hand side variable ID of the copy statement.                 |
 | `CopyStmt.getRHSVarID() -> int`           | Retrieves the right-hand side variable ID of the copy statement.                |
