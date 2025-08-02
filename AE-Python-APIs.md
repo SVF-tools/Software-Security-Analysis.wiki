@@ -29,7 +29,7 @@
 | `GepStmt.getLHSVarID() -> int`            | Retrieves the left-hand side variable ID of the `GepStmt`.                      |
 | `GepStmt.getRHSVarID() -> int`            | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState.getAddrs() -> List[AddressValue]` | Retrieves the address values in the abstract state.                             |
-| `AEState.getInternalID(addr: AddressValue) -> int` | Retrieves the internal ID of the given address.                                 |
+| `AEState.getIDFromAddr(addr: AddressValue) -> int` | Retrieves the internal ID of the given address.                                 |
 | `svfir.getBaseObject(id: int).getByteSizeOfObj() -> int` | Retrieves the byte size of the base object.                                     |
 | `Options.WidenDelay() -> int`             | Retrieves the value of the widen delay option.                                  |
 | `handleICFGNode(ICFGNode*)`               | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
@@ -53,7 +53,7 @@
 | `AbstractExecution.updateGepObjOffsetFromBase(gepAddrs: List[AddressValue], objAddrs: List[AddressValue], offset: IntervalValue)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Returns the accessing offset of an object at a GepStmt.                        |
 | `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows.                         |
-| `AEState.getInternalID(addr: AddressValue) -> int` | Retrieves the internal ID associated with a given address.                    |
+| `AEState.getIDFromAddr(addr: AddressValue) -> int` | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar: GepObjVar, offset: IntervalValue)` | Adds an offset to the GEP object offset from the base object.            |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(objVar: GepObjVar) -> bool` | Checks if there is a GEP object offset from the base object.                  |
 | `bufOverflowHelper.getGepObjOffsetFromBase(objVar: GepObjVar) -> IntervalValue` | Retrieves the GEP object offset from the base object.                         |
