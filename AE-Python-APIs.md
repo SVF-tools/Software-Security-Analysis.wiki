@@ -30,7 +30,7 @@
 | `GepStmt.getRHSVarID() -> int`            | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState.getAddrs() -> List[AddressValue]` | Retrieves the address values in the abstract state.                             |
 | `AEState.getInternalID(addr: AddressValue) -> int` | Retrieves the internal ID of the given address.                                 |
-| `svfir.getBaseObj(id: int).getByteSizeOfObj() -> int` | Retrieves the byte size of the base object.                                     |
+| `svfir.getBaseObject(id: int).getByteSizeOfObj() -> int` | Retrieves the byte size of the base object.                                     |
 | `Options.WidenDelay() -> int`             | Retrieves the value of the widen delay option.                                  |
 | `handleICFGNode(ICFGNode*)`               | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
 | `handleICFGCycle(ICFGCycleWTO*)`          | Handles WTO cycles, which includes a set of ICFGNode.             |
