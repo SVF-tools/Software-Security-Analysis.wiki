@@ -116,7 +116,7 @@ Var1(a)             :  Value: [1, 5]
 | `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
 | `AEState::getInternalID(addr)`            | Retrieves the internal ID of the given address.                                 |
-| `svfir->getBaseObj(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
+| `svfir->getBaseObject(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
 | `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
@@ -218,18 +218,18 @@ Var1(a)             :  Value: [1, 5]
 
 -----
 
-#### svfir->getBaseObj(id)->getByteSizeOfObj()
+#### svfir->getBaseObject(id)->getByteSizeOfObj()
 - Get the byte size of a base object given its ID.
 
     For example,
 
     ```cpp
     // Assuming 'id' is a valid object ID
-    u32_t byteSize = svfir->getBaseObj(id)->getByteSizeOfObj();
+    u32_t byteSize = svfir->getBaseObject(id)->getByteSizeOfObj();
     std::cout << "Byte size of base object: " << byteSize << std::endl;
     ```
 
-    **Input:** `id` (an object ID)
+    **Input:** `id` (an object ID, either GepObj or BaseObj)
     
     **Output:** Unsigned integer representing the byte size of the base object
 
