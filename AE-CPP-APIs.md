@@ -115,7 +115,7 @@ Var1(a)             :  Value: [1, 5]
 | `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the `GepStmt`.                      |
 | `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
-| `AEState::getInternalID(addr)`            | Retrieves the internal ID of the given address.                                 |
+| `AEState::getIDFromAddr(addr)`            | Retrieves the internal ID of the given address.                                 |
 | `svfir->getBaseObject(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
 | `AEState::widening(state)`                | Performs widening on the given state.                                           |
@@ -141,7 +141,7 @@ Var1(a)             :  Value: [1, 5]
 | `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
 | `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows.                         |
-| `AEState::getInternalID(addr)`                           | Retrieves the internal ID associated with a given address.                    |
+| `AEState::getIDFromAddr(addr)`                           | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds an offset to the GEP object offset from the base object.            |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(objVar)`      | Checks if there is a GEP object offset from the base object.                  |
 | `bufOverflowHelper.getGepObjOffsetFromBase(objVar)`      | Retrieves the GEP object offset from the base object.                         |
@@ -152,14 +152,14 @@ Var1(a)             :  Value: [1, 5]
 | `AEState::printAbstractState()`                          | Prints the abstract trace of the execution.                                   |
 
 ----
-#### AEState::getInternalID(addr)
+#### AEState::getIDFromAddr(addr)
 - Retrieve the internal ID associated with a given address.
 
     For example,
 
     ```cpp
     // Assuming 'addr' is a valid address object
-    int internalID = AEState::getInternalID(addr);
+    int internalID = AEState::getIDFromAddr(addr);
     std::cout << "Internal ID: " << internalID << std::endl;
     ```
 
