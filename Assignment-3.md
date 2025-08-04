@@ -135,7 +135,7 @@ For each external call, the function retrieves the relevant arguments and perfor
 - **Buffer Size Retrieval**: For each buffer address, determine the object's byte size using `svfir->getBaseObj(objId)->getByteSizeOfObj()`.
 - **Offset Calculation**: Calculate the access offset by adding the position and data size or string length.
 - **Overflow Detection**: Compare the calculated access offset with the buffer size. If the offset exceeds the size, report a buffer overflow using `reportBufOverflow`.
-- **Handle memory copy**: call the [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpyas-dst-src-len-start_idx) function in `updateStateOnExtCall` to simulate copying from src to dst, with configurable memcpy length and dst starting position"
+- **Handle memory copy**: call the [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpyas-dst-src-len-start_idx) function in `updateStateOnExtCall` to simulate copying from src to dst, with configurable memcpy length and dst starting position
 
 
 This function ensures robust handling of external calls, preventing unsafe memory operations that could lead to vulnerabilities.
