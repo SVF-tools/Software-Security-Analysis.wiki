@@ -141,6 +141,7 @@ Var1(a)             :  Value: [1, 5]
 | `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
 | `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows, and updates abstract states via AbsExtAPI::handleMemcpy                    |
+| `AbsExtAPI::handleMemcpy(as, dst, src, len, start_idx)` | Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. |
 | `AEState::getIDFromAddr(addr)`                           | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds an offset to the GEP object offset from the base object.            |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(objVar)`      | Checks if there is a GEP object offset from the base object.                  |
@@ -150,6 +151,10 @@ Var1(a)             :  Value: [1, 5]
 | `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base object.               |
 | `AbstractExecution::getAccessOffset(objId, gep)`         | Retrieves the access offset for a given object ID and GEP instruction.        |
 | `AEState::printAbstractState()`                          | Prints the abstract trace of the execution.                                   |
+
+<!-- utils->handleMemcpy(as, extCallNode->getArgument(0), extCallNode->getArgument(1), len,  as[position_id].getInterval().getIntNumeral());
+
+void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SVF::SVFVar *src, IntervalValue len,  u32_t start_idx) -->
 
 ----
 #### AEState::getIDFromAddr(addr)
@@ -303,6 +308,30 @@ Var1(a)             :  Value: [1, 5]
     **Input:** `objId` (an object ID), `gep` (a GEP instruction)
     
     **Output:** IntervalValue representing the access offset
+
+----
+
+#### AbsExtAPI::handleMemcpy(as, dst, src, len, start_idx)
+
+- Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied.
+
+    For example
+
+    ```cpp
+    // as is AbstractState
+    // dst is a SVFVar*, whose type can be Array or Pointer.
+    // src is a SVFVar*, whose type can be Array or Pointer.
+    // len is a IntervalValue, we copy the lower bound bytes
+    // start_idx is the starting position
+    // e.g. in source code,  char dst[10] = {'a','a','a','a','a','a','a','a','a','a'};
+    //                       chat src[5] = {'1', '2', '3', '4', '\0'};
+    // we call handleMemcpy(as, dst, src, [5, 5], 2);
+    // AbstractState should be updated as `dst = {'a', 'a', '1', '2', '3', '4','\0', 'a','a','a'}`
+    // in which dst[2] = '1', dst[3] = '2',dst[4] = '3', dst[5] = '4', dst[6] = '\0', and no change occurs in other indices.
+
+    utils->handleMemcpy(as, dst, src, len, start_idx);
+
+    ```
 
 -----
 

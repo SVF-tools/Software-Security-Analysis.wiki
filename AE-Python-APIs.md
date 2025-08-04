@@ -53,6 +53,7 @@
 | `AbstractExecution.updateGepObjOffsetFromBase(gepAddrs: List[AddressValue], objAddrs: List[AddressValue], offset: IntervalValue)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Returns the accessing offset of an object at a GepStmt.                        |
 | `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows, and updates abstract states via AbsExtAPI::handleMemcpy                         |
+| `AbstractExecutionHelper.handleMemcpy(as: AbstractState, dst: SVFVar, src: SVFVar, len: IntervalValue, start_idx: int)` | Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. |
 | `AEState.getIDFromAddr(addr: AddressValue) -> int` | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar: GepObjVar, offset: IntervalValue)` | Adds an offset to the GEP object offset from the base object.            |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(objVar: GepObjVar) -> bool` | Checks if there is a GEP object offset from the base object.                  |
@@ -62,3 +63,29 @@
 | `AbstractExecution.updateGepObjOffsetFromBase(gepAddrs: List[AddressValue], objAddrs: List[AddressValue], offset: IntervalValue)` | Updates the GEP object offset from the base object.               |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Retrieves the access offset for a given object ID and GEP instruction.        |
 | `AEState.printAbstractState()`                          | Prints the abstract trace of the execution.                                   |
+
+
+----
+
+#### AbstractExecutionHelper.handleMemcpy(as: AbstractState, dst: SVFVar, src: SVFVar, len: IntervalValue, start_idx: int)
+
+- Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied.
+
+    For example
+
+    ```cpp
+    // as is AbstractState
+    // dst is a SVFVar*, whose type can be Array or Pointer.
+    // src is a SVFVar*, whose type can be Array or Pointer.
+    // len is a IntervalValue, we copy the lower bound bytes
+    // start_idx is the starting position
+    // e.g. in source code,  char dst[10] = {'a','a','a','a','a','a','a','a','a','a'};
+    //                       chat src[5] = {'1', '2', '3', '4', '\0'};
+    // we call handleMemcpy(as, dst, src, [5, 5], 2);
+    // AbstractState should be updated as `dst = {'a', 'a', '1', '2', '3', '4','\0', 'a','a','a'}`
+    // in which dst[2] = '1', dst[3] = '2',dst[4] = '3', dst[5] = '4', dst[6] = '\0', and no change occurs in other indices.
+
+    self.buf_overflow_helper.handleMemcpy(as, dst, src, len, start_idx);
+    ```
+
+-----
