@@ -52,7 +52,7 @@
 | `AbstractExecution.reportBufOverflow(node: ICFGNode)` | Reports a buffer overflow for a given ICFG node.                               |
 | `AbstractExecution.updateGepObjOffsetFromBase(gepAddrs: List[AddressValue], objAddrs: List[AddressValue], offset: IntervalValue)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Returns the accessing offset of an object at a GepStmt.                        |
-| `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows.                         |
+| `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows, and updates abstract states via AbsExtAPI::handleMemcpy                         |
 | `AEState.getIDFromAddr(addr: AddressValue) -> int` | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar: GepObjVar, offset: IntervalValue)` | Adds an offset to the GEP object offset from the base object.            |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(objVar: GepObjVar) -> bool` | Checks if there is a GEP object offset from the base object.                  |
