@@ -52,7 +52,7 @@
 | `AbstractExecution.reportBufOverflow(node: ICFGNode)` | Reports a buffer overflow for a given ICFG node.                               |
 | `AbstractExecution.updateGepObjOffsetFromBase(gepAddrs: List[AddressValue], objAddrs: List[AddressValue], offset: IntervalValue)` | Updates the GEP object offset from the base.    |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Returns the accessing offset of an object at a GepStmt.                        |
-| `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows, and updates abstract states via AbsExtAPI::handleMemcpy                         |
+| `AbstractExecution.updateStateOnExtCall(extCallNode: CallICFGNode)` | Handles external calls, checking for buffer overflows, and updates abstract states using memcopy-like APIs via AbsExtAPI::handleMemcpy                         |
 | `AbstractExecutionHelper.handleMemcpy(as: AbstractState, dst: SVFVar, src: SVFVar, len: IntervalValue, start_idx: int)` | Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. |
 | `AEState.getIDFromAddr(addr: AddressValue) -> int` | Retrieves the internal ID associated with a given address.                    |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(objVar: GepObjVar, offset: IntervalValue)` | Adds an offset to the GEP object offset from the base object.            |
