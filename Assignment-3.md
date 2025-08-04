@@ -116,7 +116,7 @@ Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effe
 
 ### 2.4 Implementing `updateStateOnExtCall`
 
-The `updateStateOnExtCall` function is responsible for handling external function calls within the abstract execution framework. This function ensures that operations involving external calls, such as buffer manipulations, are safely executed without causing buffer overflows.
+The `updateStateOnExtCall` function is responsible for handling external function calls within the abstract execution framework. This function ensures that operations involving external calls, such as buffer manipulations, are safely executed without causing buffer overflows. You will need to check and report buffer overflows, and update the abstract state if no buffer overflows are reported.
 
 #### Key Responsibilities
 
