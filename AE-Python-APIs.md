@@ -25,7 +25,7 @@
 |-------------------------------------------|---------------------------------------------------------------------------------|
 | `SVFUtil.isa(stmt: SVFStmt) -> bool`      | Checks if the given statement is a call ICFG node.                              |
 | `SVFUtil.dyn_cast(stmt: SVFStmt) -> GepStmt` | Dynamically casts the given statement to a `GepStmt` type.                      |
-| `AbstractExecution.getAbsState(node: ICFGNode) -> AbstractState` | Retrieves the abstract state of the given ICFG node.                            |
+| `AbstractExecution.getAbstractState(node: ICFGNode) -> AbstractState` | Retrieves the abstract state of the given ICFG node.                            |
 | `GepStmt.getLHSVarID() -> int`            | Retrieves the left-hand side variable ID of the `GepStmt`.                      |
 | `GepStmt.getRHSVarID() -> int`            | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState.getAddrs() -> List[AddressValue]` | Retrieves the address values in the abstract state.                             |
