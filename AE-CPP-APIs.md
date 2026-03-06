@@ -111,7 +111,7 @@ Var1(a)             :  Value: [1, 5]
 |-------------------------------------------|---------------------------------------------------------------------------------|
 | `SVFUtil::isa<CallICFGNode>(stmt)`        | Checks if the given statement is a call ICFG node.                              |
 | `SVFUtil::dyn_cast<GepStmt>(stmt)`        | Dynamically casts the given statement to a `GepStmt` type.                      |
-| `AbstractExecution::getAbsState(node)`    | Retrieves the abstract state of the given ICFG node.                            |
+| `AbstractExecution::getAbstractState(node)`    | Retrieves the abstract state of the given ICFG node.                            |
 | `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the `GepStmt`.                      |
 | `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
 | `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
