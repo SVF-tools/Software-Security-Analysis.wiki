@@ -29,7 +29,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `getId()` | Get the ID of the ICFG node. |
 | `getFun()` | Get the function that the ICFG node belongs to. |
 | `getBB()` | Get the basic block that the ICFG node belongs to. |
-| `getSvfStmts()` | Get the SVF statements associated with the ICFG node. |
+| `getSVFStmts()` | Get the SVF statements associated with the ICFG node. |
 | `asFunEntry()` | Downcast to `FunEntryICFGNode`. |
 | `asFunExit()` | Downcast to `FunExitICFGNode`. |
 | `asCall()` | Downcast to `CallICFGNode`. |
@@ -67,15 +67,15 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | Method | Description |
 |--------|-------------|
 | `toString()` | Get the string representation of the ICFG edge. |
-| `isCfgEdge()` | Check if the edge is a CFG edge. |
-| `isCallCfgEdge()` | Check if the edge is a call CFG edge. |
-| `isRetCfgEdge()` | Check if the edge is a return CFG edge. |
-| `isIntraCfgEdge()` | Check if the edge is an intra CFG edge. |
+| `isCFGEdge()` | Check if the edge is a CFG edge. |
+| `isCallCFGEdge()` | Check if the edge is a call CFG edge. |
+| `isRetCFGEdge()` | Check if the edge is a return CFG edge. |
+| `isIntraCFGEdge()` | Check if the edge is an intra CFG edge. |
 | `getSrcNode()` | Get the source node of the edge. |
 | `getDstNode()` | Get the destination node of the edge. |
-| `asIntraCfgEdge()` | Downcast to `IntraCFGEdge`. |
-| `asCallCfgEdge()` | Downcast to `CallCFGEdge`. |
-| `asRetCfgEdge()` | Downcast to `RetCFGEdge`. |
+| `asIntraCFGEdge()` | Downcast to `IntraCFGEdge`. |
+| `asCallCFGEdge()` | Downcast to `CallCFGEdge`. |
+| `asRetCFGEdge()` | Downcast to `RetCFGEdge`. |
 
 ### `IntraCFGEdge`
 
@@ -117,7 +117,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 |--------|-------------|
 | `toString()` | Get the string representation of the SVF statement. |
 | `getEdgeId()` | Get the ID of the SVF statement. |
-| `getIcfgNode()` | Get the ICFG node that the SVF statement belongs to. |
+| `getICFGNode()` | Get the ICFG node that the SVF statement belongs to. |
 | `getValue()` | Get the value of the SVF statement. |
 | `getBB()` | Get the basic block that the SVF statement belongs to. |
 | `isAddrStmt()` | Check if the SVF statement is an address statement. |
@@ -169,10 +169,9 @@ def run_tool(tool_name: str, args: List[str]) -> None
 |--------|-------------|
 | `getSrcNode()` | Get the source node of the call graph edge. |
 | `getDstNode()` | Get the destination node of the call graph edge. |
-| `getCallSite()` | Get the call site of the call graph edge. |
-| `getCallSiteId()` | Get the call site ID. |
-| `getSrcId()` | Get source node ID. |
-| `getDstId()` | Get destination node ID. |
+| `getCallSiteID()` | Get the call site ID. |
+| `getSrcID()` | Get source node ID. |
+| `getDstID()` | Get destination node ID. |
 | `getDirectCalls()` | Get direct call ICFG nodes. |
 | `getIndirectCalls()` | Get indirect call ICFG nodes. |
 | `isDirectCallEdge()` | Check if this is a direct call edge. |
@@ -186,7 +185,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `getGNode(id: int)` | Get the call graph node by ID. |
 | `dump()` | Dump the call graph to console. |
 | `view()` | View the call graph (opens visualization). |
-| `getCallGraphNode(fun: "SVFFunction")` | Get the call graph node for the given function. |
+| `getCallGraphNodeByFunObj(fun: "FunObjVar")` | Get the call graph node for the given function. |
 | `getCallGraphNodeById(id: int)` | Get the call graph node by ID. |
 | `getCallGraphNodeByName(name: str)` | Get the call graph node by function name. |
 | `getNodes()` | Get all nodes in this call graph. |
@@ -196,12 +195,12 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 | Method | Description |
 |--------|-------------|
-| `getIcfg()` | Get the ICFG of the SVFIR. |
+| `getICFG()` | Get the ICFG of the SVFIR. |
 | `getCallSites()` | Get the call sites of the SVFIR. |
-| `getPagNodeNum()` | Get the number of PAG nodes. |
+| `getSVFVarNum()` | Get the number of SVFVars (PAG nodes). |
 | `getCallGraph()` | Get the call graph of the SVFIR. |
 | `getBaseObject(id: int)` | Get the base object with the given ID. |
-| `getGnode(id: int)` | Get the SVFVar with the given ID. |
+| `getGNode(id: int)` | Get the SVFVar with the given ID. |
 | `getGepObjVar(id: int, offset: int)` | Get the GEP object variable ID. |
 | `getNumOfFlattenElements(T: SVFType)` | Get the number of flattened elements. |
 | `getFlattenedElemIdx(T: SVFType, origId: int)` | Get the flattened element index. |
@@ -232,10 +231,10 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 | Method                            | Description |
 |-----------------------------------|-------------|
-| `joinWith(other: AbstractValue)` | Joins the current value with another abstract value. |
-| `meetWith(other: AbstractValue)` | meets the current value with another abstract value. |
-|`narrowWith(other: AbstractValue)` | Narrows the current value with another abstract value. |
-| `widenWith(other: AbstractValue)` | Widens the current value with another abstract value. |
+| `join_with(other: AbstractValue)` | Joins the current value with another abstract value. |
+| `meet_with(other: AbstractValue)` | Meets the current value with another abstract value. |
+| `narrow_with(other: AbstractValue)` | Narrows the current value with another abstract value. |
+| `widen_with(other: AbstractValue)` | Widens the current value with another abstract value. |
 
 ### `IntervalValue`
 
@@ -359,6 +358,6 @@ In scenarios where you need to **downcast** an object to a specific subclass, it
 ## Example in Python:
 
 ```python
-if edge.isCallCfgEdge():
-    callEdge = edge.asCallCfgEdge()
+if edge.isCallCFGEdge():
+    callEdge = edge.asCallCFGEdge()
 ```
