@@ -1,4 +1,4 @@
-## [SVFUtil](https://github.com/SVF-tools/SVF/tree/master/include/Util)
+## [SVFUtil](https://github.com/SVF-tools/SVF/tree/master/svf/include/Util)
 |Members|Meanings|
 |------|------------------------------------------|
 |[SVF::SVFUtil::outs]()|output stream similar to std::outs|
@@ -9,18 +9,18 @@
 |[SVF::SVFUtil::isCallSite]() |return true if an LLVM instruction is a call instruction |
 |[SVF::SVFUtil::isIRFile]() |return true if the file is a LLVM IR file|
 
-## [ICFGNode](https://github.com/SVF-tools/SVF/blob/master/include/Graphs/ICFGNode.h)
+## [ICFGNode](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ICFGNode.h)
 
 |Members|Meanings|
 |------|------------------------------------------|
-|[ICFGNode::toString](https://github.com/SVF-tools/SVF/blob/671a1c62e0cfb1a835825a69ed7c9c88ea74e21c/include/Graphs/ICFGNode.h#L127)|return the content of this ICFGNode in the form of a string consisting of the nodeID, llvm instructions ...|
+|[ICFGNode::toString](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ICFGNode.h)|return the content of this ICFGNode in the form of a string consisting of the nodeID, llvm instructions ...|
 |[SVF::ICFGNode::getSVFStmts]()|return a list of program statements residing in this ICFGNode|
 |[SVF::CallICFGNode::getRetICFGNode]()| Given a CallICFGNode, return its corresponding RetICFGNode |
 |[SVF::RetICFGNode::getActualRet]()| Get the return variable (SVFVar) of this RetICFGNode |
 |[SVF::CallICFGNode::getActualParms]()| Get all the actual parameters of this CallICFGNode |
 
 
-## [ICFGEdge](https://github.com/SVF-tools/SVF/blob/master/include/Graphs/ICFGEdge.h)
+## [ICFGEdge](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ICFGEdge.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF::ICFGEdge::isIntraCFGEdge| return true if it is an intra-procedural edge|
@@ -41,7 +41,7 @@
 ## [Points-to set operations]() 
 The following operations can be used for every pointer analysis implementation (e.g., AndersenPTA)
 
-A [points-to set](https://github.com/SVF-tools/SVF/blob/master/include/Util/SVFBasicTypes.h#L88), denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` to a set containing objects that `ptr` points to. Note that both the `ptr` and the objects are referred to as identifiers (`NodeID` type)
+A [points-to set](https://github.com/SVF-tools/SVF/blob/master/svf/include/MemoryModel/PointsTo.h), denoted as `pts(ptr)`, in SVF is a mapping from pointer `ptr` to a set containing objects that `ptr` points to. Note that both the `ptr` and the objects are referred to as identifiers (`NodeID` type)
 
 |Members|Meanings|
 |------|------------------------------------------|
@@ -76,7 +76,7 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 |SVF::ConstraintEdge::getDstID()| return the target node id of this edge|
 |SVF::ConstraintEdge::getSrcNode()| return the source node of this edge|
 |SVF::ConstraintEdge::getDstNode()| return the target node of this edge|
-|SVF::AndersenPTA::addCopyEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
+|SVF::AndersenBase::addCopyEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully. (Assignment-1's `AndersenPTA` subclasses `AndersenBase` and overrides this.)|
 |SVF::ConstraintGraph::addCopyCGEdge(NodeID src, NodeID dst)| add a copy constraint edge (CopyCGEdge) from a source to a target node; return true if added successfully|
 |SVF::NormalGepCGEdge| a subclass of ConstraintEdge which represents the field access of a struct object (Note that SVF::VariantGEPEdge as a subclass of GepCGEdge is used to model pointer arithmetic for field access in C. You don't need to handle VariantGEP in this assignment/course.)|
 |SVF::NormalGepCGEdge::getConstantFieldIdx()| return the field idx when accessing a struct field|

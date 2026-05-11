@@ -217,39 +217,92 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 ### `AbstractState`
 
+`AbstractState` is the per-`ICFGNode` value object: a map from variable IDs to `AbstractValue`s plus an address-to-value map for memory.  Sparse-aware GEP / load / store helpers that used to live here (and on the now-removed `AbstractStateManager`) have moved to `AbstractInterpretation`; see the next section.
+
 | Method | Description |
 |--------|-------------|
-| `isAddr(var_id: int)` | Checks if a variable is an address. |
-| `getElementIndex(gep: pysvf.GepStmt)` | Gets the element index for a GEP statement. |
-| `getGepObjAddrs(rhs: int, offset: IntervalValue)` | Gets the GEP object addresses. |
-| `storeValue(lhs: int, val: AbstractValue)` | Stores a value in the abstract state. |
-| `loadValue(rhs: int)` | Loads a value from the abstract state. |
-| `widening(current_as: AbstractState)` | Performs widening on the abstract state. |
-| `narrowing(current_as: AbstractState)` | Performs narrowing on the abstract state. |
+| `as[var_id]` / `getVar(var_id)` | Get the `AbstractValue` associated with variable `var_id`. |
+| `as[var_id] = val` / `setVar(var_id, val)` | Store `val` (an `AbstractValue`, `IntervalValue`, `AddressValue` or `int`) at variable `var_id`. |
+| `store(addr, val)` | Store `val` at virtual address `addr`. |
+| `load(addr)` | Load the `AbstractValue` at virtual address `addr`. |
+| `inVarToValTable(var_id)` | Returns True if `var_id` has an interval value entry. |
+| `inVarToAddrsTable(var_id)` | Returns True if `var_id` has an address value entry. |
+| `inAddrToAddrsTable(id)` | Returns True if address `id` has an entry in the addr→addrs map. |
+| `getIDFromAddr(addr)` | Strip the virtual-memory mask off `addr` and return the underlying object ID. |
+| `joinWith(other)` / `meetWith(other)` | Join / meet this state with `other` (in-place). |
+| `widening(other)` / `narrowing(other)` | Return a new `AbstractState` that is the widening / narrowing of this state with `other`. |
+| `initObjVar(objVar)` | Initialize an object variable in the abstract state. |
+| `addToFreedAddrs(addr)` / `isFreedMem(addr)` | Track / query freed memory addresses. |
+| `printAbstractState()` | Print the abstract state to stdout. |
+| `clear()` / `bottom()` / `top()` | Reset / get bottom / get top. |
+| `equals(other)` | Structural equality. |
+| `clone()` | Return an independent copy. |
+| **static** `isVirtualMemAddress(val)` / `getVirtualMemAddress(idx)` | Address-mask helpers (same as on `AddressValue`). |
+| **static** `isNullMem(addr)` / `isBlackHoleObjAddr(addr)` | Test for special address values. |
+| **static** `isCmpBranchFeasible(svfir, cmpStmt, succ, as)` / `isSwitchBranchFeasible(svfir, var, succ, as)` | Branch-feasibility helpers used by the AE driver. |
+
+### `AbstractInterpretation`
+
+Wraps the per-`ICFGNode` trace and exposes the sparsity-aware GEP / load / store / def-use helpers that used to live on the (now-removed) `AbstractStateManager`.  In Assignment-3 the student-defined `AbstractExecution` keeps a pointer to this instance under the field name `svfStateMgr`.
+
+| Method | Description |
+|--------|-------------|
+| `getAbsState(node)` | Return the `AbstractState` for `node` from the trace (creates if missing). |
+| `updateAbsState(node, state)` | Overwrite the trace entry for `node` with `state`. |
+| `getGepElementIndex(gep)` | Return the element index for a `GepStmt`. |
+| `getGepByteOffset(gep)` | Return the byte offset (`IntervalValue`) of a `GepStmt`. |
+| `getGepObjAddrs(pointer, offset)` | Return the GEP object addresses (`AddressValue`) for `pointer` (a `ValVar`) at `offset`. |
+| `loadValue(pointer, node)` | Load the `AbstractValue` pointed to by `pointer` at `node`. |
+| `storeValue(pointer, val, node)` | Store `val` through `pointer` at `node`. |
+| `getPointeeElement(var, node)` | Return the pointee element type for `var` (an `ObjVar`). |
+| `getAllocaInstByteSize(addr)` | Return the byte size of an alloca for an `AddrStmt`. |
+| `getTrace()` | Return the underlying `dict`-like trace (`ICFGNode → AbstractState`). |
+| `ai[node]` / `ai[node] = state` | Operator-style access into the trace (delegates to `getAbsState` / `updateAbsState`). |
+| `node in ai` | Convenience for "trace contains `node`". |
+| `analyse()` / `analyzeFromAllProgEntries()` / `runOnModule()` | Top-level driver entry points. |
 
 ### `AbstractValue`
 
 | Method                            | Description |
 |-----------------------------------|-------------|
-| `join_with(other: AbstractValue)` | Joins the current value with another abstract value. |
-| `meet_with(other: AbstractValue)` | Meets the current value with another abstract value. |
-| `narrow_with(other: AbstractValue)` | Narrows the current value with another abstract value. |
-| `widen_with(other: AbstractValue)` | Widens the current value with another abstract value. |
+| `isInterval()` / `isAddr()` | Discriminator queries. |
+| `getInterval()` | Return the underlying `IntervalValue`. |
+| `getAddrs()` | Return the underlying `AddressValue`. |
+| `equals(other)` | Structural equality. |
+| `join_with(other)` | Joins the current value with another abstract value (`AbstractValue`, `IntervalValue`, or `AddressValue`). |
+| `meet_with(other)` | Meets the current value with another abstract value. |
+| `narrow_with(other)` | Narrows the current value with another abstract value. |
+| `widen_with(other)` | Widens the current value with another abstract value. |
+| `clone()` | Independent copy. |
 
 ### `IntervalValue`
 
 | Method | Description |
 |--------|-------------|
-| `top()` | Returns the top interval value. |
-| `ub()` | Returns the upper bound of the interval. |
+| `top()` / `bottom()` (static) | Return the top / bottom interval value. |
+| `isTop()` / `isBottom()` | Discriminators. |
+| `is_numeral()` / `is_zero()` / `is_int()` / `is_real()` | Numeric discriminators. |
+| `lb()` / `ub()` | Lower / upper bound (returns `BoundedInt`). |
+| `getIntNumeral()` / `getRealNumeral()` / `getNumeral()` | Extract a concrete numeric value if the interval is a numeral. |
+| `containedWithin(other)` / `contain(other)` / `leq(other)` / `geq(other)` | Order queries. |
+| `join_with(other)` / `meet_with(other)` / `widen_with(other)` / `narrow_with(other)` | Lattice operations. |
+| `toString()` | Pretty-print. |
+| Arithmetic / comparison operators (`+`, `-`, `*`, `/`, `%`, `<`, `<=`, `==`, …) | Pointwise interval arithmetic. |
 
-### `BufOverflowHelper`
+### `AddressValue`
+
+A set of virtual addresses.  Use this to represent the points-to set of a pointer in the abstract state.
 
 | Method | Description |
 |--------|-------------|
-| `updateGepObjOffsetFromBase(lhs_addrs, rhs_addrs, byte_offset)` | Updates the GEP object offset from the base. |
-| `reportBufOverflow(node: pysvf.ICFGNode, msg: str)` | Reports a buffer overflow. |
-| `getStrlen(abstract_state: AbstractState, arg)` | Gets the string length for a given argument. |
+| `__iter__` / `__len__` / `__contains__(val)` | Iterate / count / membership. |
+| `insert(addr)` | Add an address; returns True if newly added. |
+| `contains(addr)` / `empty()` / `size()` / `isBottom()` | Inspection. |
+| `join_with(other)` / `meet_with(other)` / `hasIntersect(other)` | Set operations. |
+| `getVals()` / `setVals(vals)` | Direct access to the underlying set. |
+| **static** `getVirtualMemAddress(idx)` / `isVirtualMemAddress(val)` | Address-mask helpers. |
+
+> **Buffer-overflow helpers.**  Methods like `addToGepObjOffsetFromBase`, `hasGepObjOffsetFromBase`, `getGepObjOffsetFromBase`, `updateGepObjOffsetFromBase`, `reportBufOverflow`, `handleMemcpy`, `getStrlen` are **not** part of the pybind surface.  They live on the `AbstractExecutionHelper` class in [`Assignment-3/Python/Assignment_3_Helper.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3_Helper.py) — see [AE Python API](AE-Python-APIs) for their signatures.
 
 
 

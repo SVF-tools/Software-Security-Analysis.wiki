@@ -107,64 +107,63 @@ Var1(a)             :  Value: [1, 5]
 
 ## Assignment-3
 
+> **Note on naming:** SVF master no longer has a separate `AbstractStateManager` / `AEState` class. The dense per-`ICFGNode` trace and the GEP / load / store / pointer helpers now live on `SVF::AbstractInterpretation`. Assignment-3's `AbstractExecution` holds a pointer to that instance under the field name `svfStateMgr` (see `Assignment_3.h`), so the wiki uses `svfStateMgr->...` below where the old wiki said `AEState::...`. The per-node `SVF::AbstractState` value object is still returned by `getAbsStateFromTrace(node)` and is what you call `widening` / `narrowing` / `joinWith` on.
+
 | API                                       | Introduction                                                                    |
 |-------------------------------------------|---------------------------------------------------------------------------------|
-| `SVFUtil::isa<CallICFGNode>(stmt)`        | Checks if the given statement is a call ICFG node.                              |
+| `SVFUtil::isa<CallICFGNode>(stmt->getICFGNode())` | Checks if the statement's containing ICFG node is a call node.            |
 | `SVFUtil::dyn_cast<GepStmt>(stmt)`        | Dynamically casts the given statement to a `GepStmt` type.                      |
-| `AbstractExecution::getAbstractState(node)`    | Retrieves the abstract state of the given ICFG node.                            |
-| `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the `GepStmt`.                      |
-| `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt`.                     |
-| `AEState::getAddrs()`                     | Retrieves the address values in the abstract state.                             |
-| `AEState::getIDFromAddr(addr)`            | Retrieves the internal ID of the given address.                                 |
-| `svfir->getBaseObject(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                     |
+| `AbstractExecution::getAbsStateFromTrace(node)` | Retrieves the abstract state of the given ICFG node from the trace (returns an `AbstractState&`). |
+| `GepStmt::getLHSVarID()`                  | Retrieves the left-hand side variable ID of the `GepStmt` (inherited from `AssignStmt`). |
+| `GepStmt::getRHSVarID()`                  | Retrieves the right-hand side variable ID of the `GepStmt` (inherited from `AssignStmt`). |
+| `as[id].getAddrs()`                       | Retrieves the `AddressValue` of variable `id` from an `AbstractState as` (`as[id]` returns an `AbstractValue`, on which `getAddrs()` lives). |
+| `as.getIDFromAddr(addr)`                  | Retrieves the internal ID of the given virtual address (method on `AbstractState`). |
+| `svfir->getBaseObject(id)->getByteSizeOfObj()` | Retrieves the byte size of the base object.                                 |
 | `Options::WidenDelay()`                   | Retrieves the value of the widen delay option.                                  |
-| `AEState::widening(state)`                | Performs widening on the given state.                                           |
-| `AEState::narrowing(state)`               | Performs narrowing on the given state.                                          |
-| `handleICFGNode(ICFGNode*)`               | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode.    |
-| `handleICFGCycle(ICFGCycleWTO*)`          | Handles WTO cycles, which includes a set of ICFGNode.             |
-| `ICFGCycleWTO::head()::getICFGNode()`     | Get the cycle head ICFGNode             |
-| `mergeStatesFromPredecessors(node, state)`| Merges states from predecessor ICFGNodes.                                       |
+| `as.widening(other)`                      | Performs widening on the current `AbstractState` with another `AbstractState`. |
+| `as.narrowing(other)`                     | Performs narrowing on the current `AbstractState` with another `AbstractState`. |
+| `as.joinWith(other)` / `as.meetWith(other)` | Join / meet the current `AbstractState` with another (in-place).             |
+| `AbstractExecution::handleICFGNode(ICFGNode*)` | Handles a singleton WTO (Weak Topological Order) which includes an ICFGNode (defined in Assignment-3's `AbstractExecution`). |
+| `AbstractExecution::handleICFGCycle(ICFGCycleWTO*)` | Handles WTO cycles, which includes a set of ICFGNodes.                  |
+| `ICFGCycleWTO::head()->getICFGNode()`     | Get the cycle head ICFGNode.                                                    |
+| `AbstractExecution::mergeStatesFromPredecessors(node, as)` | Merges states from predecessor ICFGNodes into `as` (defined on Assignment-3's `AbstractExecution`). |
 | `CopyStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the copy statement.                 |
 | `CopyStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the copy statement.                |
 | `BinaryOPStmt::getOpVarID(index)`         | Retrieves the operand variable ID of the binary operation statement.            |
 | `BinaryOPStmt::getResID()`                | Retrieves the result variable ID of the binary operation statement.             |
 | `BinaryOPStmt::getOpcode()`               | Retrieves the opcode of the binary operation statement.                         |
-| `AEState::loadValue(varId)`               | Loads the abstract value of the given variable ID.                              |
-| `AEState::storeValue(varId, val)`         | Stores the abstract value at the given variable ID.                             |
+| `svfStateMgr->loadValue(pointer, node)`   | Loads the abstract value pointed to by `pointer` (a `ValVar*`) at `node`. Returns an `AbstractValue`. Replaces the old `AEState::loadValue(varId)`. |
+| `svfStateMgr->storeValue(pointer, val, node)` | Stores `val` (an `AbstractValue`) through the pointer at `node`. Replaces the old `AEState::storeValue(varId, val)`. |
 | `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.                |
 | `LoadStmt::getLHSVarID()`                 | Retrieves the left-hand side variable ID of the load statement.                 |
 | `IntervalValue::getIntNumeral()`          | Returns the integer representation of the interval value.                       |
-| `AEState::getByteOffset(gep)`             | Retrieves the byte offset of the GEP statement.                                 |
-| `AEState::getElementIndex(gep)`           | Retrieves the element index of the GEP statement.                               |
-| `AEState::getGepObjAddrs(varID, offset)`  | Retrieves the address of the GEP object.                                        |
-| `AbstractExecution::reportBufOverflow(node)` | Reports a buffer overflow for a given ICFG node.                               |
-| `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base.    |
-| `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a GepStmt.                        |
-| `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows, and updates abstract states using memcopy-like APIs via AbsExtAPI::handleMemcpy                    |
-| `AbsExtAPI::handleMemcpy(as, dst, src, len, start_idx)` | Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. |
-| `AEState::getIDFromAddr(addr)`                           | Retrieves the internal ID associated with a given address.                    |
-| `bufOverflowHelper.addToGepObjOffsetFromBase(objVar, offset)` | Adds an offset to the GEP object offset from the base object.            |
-| `bufOverflowHelper.hasGepObjOffsetFromBase(objVar)`      | Checks if there is a GEP object offset from the base object.                  |
-| `bufOverflowHelper.getGepObjOffsetFromBase(objVar)`      | Retrieves the GEP object offset from the base object.                         |
-| `AEState::getByteOffset(gep)`                            | Retrieves the byte offset for a given GEP instruction.                        |
-| `AEState::getGepObjAddrs(varID, offset)`                 | Gets the addresses of GEP objects given a variable ID and an offset.          |
-| `AbstractExecution::updateGepObjOffsetFromBase(gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base object.               |
-| `AbstractExecution::getAccessOffset(objId, gep)`         | Retrieves the access offset for a given object ID and GEP instruction.        |
-| `AEState::printAbstractState()`                          | Prints the abstract trace of the execution.                                   |
+| `svfStateMgr->getGepByteOffset(gep)`      | Retrieves the byte offset of the GEP statement. Returns an `IntervalValue`. Replaces the old `AEState::getByteOffset(gep)`. |
+| `svfStateMgr->getGepElementIndex(gep)`    | Retrieves the element index of the GEP statement. Replaces the old `AEState::getElementIndex(gep)`. |
+| `svfStateMgr->getGepObjAddrs(pointer, offset)` | Retrieves the addresses of GEP objects (`pointer` is a `ValVar*`, `offset` is an `IntervalValue`). Replaces the old `AEState::getGepObjAddrs(varID, offset)`. |
+| `AbstractExecution::reportBufOverflow(node)` | Reports a buffer overflow for a given ICFG node (Assignment-3 only).         |
+| `AbstractExecution::updateGepObjOffsetFromBase(as, gepAddrs, objAddrs, offset)` | Updates the GEP object offset from the base on `AbstractState as`. |
+| `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a `GepStmt`.                  |
+| `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows, and updates abstract states using memcpy-like APIs via `AbsExtAPI::handleMemcpy`. |
+| `utils->handleMemcpy(dst, src, len, start_idx, extCallNode)` | Simulates a memcpy operation: copies `len` bytes from the source variable `src` (a `ValVar*`) to the destination variable `dst` (a `ValVar*`), starting at offset `start_idx`, at the `CallICFGNode` `extCallNode`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. (`utils` is the `AbsExtAPI*` member of `AbstractExecution`.) |
+| `bufOverflowHelper.addToGepObjOffsetFromBase(gepObjVar, offset)` | Adds an offset to the GEP object offset from the base object (on Assignment-3's `AbstractExecutionHelper`). |
+| `bufOverflowHelper.hasGepObjOffsetFromBase(gepObjVar)`   | Checks if there is a GEP object offset from the base object.                  |
+| `bufOverflowHelper.getGepObjOffsetFromBase(gepObjVar)`   | Retrieves the GEP object offset from the base object.                         |
+| `as.printAbstractState()`                                | Prints the abstract state of the execution (method on `AbstractState`).        |
 
 <!-- utils->handleMemcpy(as, extCallNode->getArgument(0), extCallNode->getArgument(1), len,  as[position_id].getInterval().getIntNumeral());
 
 void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SVF::SVFVar *src, IntervalValue len,  u32_t start_idx) -->
 
 ----
-#### AEState::getIDFromAddr(addr)
-- Retrieve the internal ID associated with a given address.
+#### AbstractState::getIDFromAddr(addr)
+- Retrieve the internal ID associated with a given virtual address.
 
     For example,
 
     ```cpp
-    // Assuming 'addr' is a valid address object
-    int internalID = AEState::getIDFromAddr(addr);
+    // Assuming 'addr' is a valid virtual address (0x7f******)
+    AbstractState& as = getAbsStateFromTrace(node);
+    int internalID = as.getIDFromAddr(addr);
     std::cout << "Internal ID: " << internalID << std::endl;
     ```
 
@@ -240,31 +239,31 @@ void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SV
 
 -----
 
-#### AEState::getByteOffset(gep)
-- Retrieve the byte offset (has lower and upper bound) for a given GEP instruction.
+#### AbstractInterpretation::getGepByteOffset(gep)
+- Retrieve the byte offset (has lower and upper bound) for a given GEP statement.  Note: this method now lives on `AbstractInterpretation` (accessed via `svfStateMgr->...` in Assignment-3), not on `AbstractState` — the old `AEState::getByteOffset` / `AbstractStateManager` API was removed when the dense `AbstractInterpretation` was folded in.
 
     For example,
 
     ```cpp
-    // Assuming 'gep' is a valid GEP instruction
-    IntervalValue byteOffset = as.getByteOffset(gep);
+    // Assuming 'gep' is a valid GepStmt*
+    IntervalValue byteOffset = svfStateMgr->getGepByteOffset(gep);
     std::cout << "Byte offset: " << byteOffset.toString() << std::endl;
     ```
 
-    **Input:** `gep` (a GEP instruction)
-    
-    **Output:** IntervalValue representing the byte offset
+    **Input:** `gep` (a `GepStmt*`)
+
+    **Output:** `IntervalValue` representing the byte offset
 
 -----
 
-#### AEState::getGepObjAddrs(varID, offset)
-- Get the addresses of GEP objects given a variable ID and an offset.
+#### AbstractInterpretation::getGepObjAddrs(pointer, offset)
+- Get the addresses of GEP objects given a `ValVar*` pointer and an offset.
 
     For example,
 
     ```cpp
-    // Assuming 'varID' is a valid variable ID and 'offset' is an integer
-    auto gepObjAddrs = as.getGepObjAddrs(varID, offset);
+    // Assuming 'pointer' is a ValVar* and 'offset' is an IntervalValue
+    AddressValue gepObjAddrs = svfStateMgr->getGepObjAddrs(pointer, offset);
     std::cout << "GEP object addresses: ";
     for (const auto& addr : gepObjAddrs) {
         std::cout << "0x" << std::hex << addr << ", ";
@@ -272,9 +271,9 @@ void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SV
     std::cout << std::endl;
     ```
 
-    **Input:** `varID` (a variable ID), `offset` (an Interval Value)
-    
-    **Output:** List of addresses of GEP objects
+    **Input:** `pointer` (a `ValVar*`), `offset` (an `IntervalValue`)
+
+    **Output:** `AddressValue` containing the addresses of GEP objects
 
 -----
 
@@ -311,44 +310,45 @@ void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SV
 
 ----
 
-#### AbsExtAPI::handleMemcpy(as, dst, src, len, start_idx)
+#### AbsExtAPI::handleMemcpy(dst, src, len, start_idx, extCallNode)
 
-- Simulates a memcpy operation in the abstract state as: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied.
+- Simulates a memcpy operation against the abstract state held by the owning `AbstractInterpretation`: copies `len` bytes from the source variable `src` to the destination variable `dst`, starting at offset `start_idx`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied.  The current `AbstractState` is no longer passed in explicitly — `handleMemcpy` reads/writes it via the owning `AbstractInterpretation` using `extCallNode`.
 
     For example
 
     ```cpp
-    // as is AbstractState
-    // dst is a SVFVar*, whose type can be Array or Pointer.
-    // src is a SVFVar*, whose type can be Array or Pointer.
-    // len is a IntervalValue, we copy the lower bound bytes
-    // start_idx is the starting position
+    // dst is a ValVar*, whose underlying type can be Array or Pointer.
+    // src is a ValVar*, whose underlying type can be Array or Pointer.
+    // len is an IntervalValue; we copy the lower bound bytes.
+    // start_idx is the starting position.
+    // extCallNode is the CallICFGNode at which the external memcpy-like call occurs.
     // e.g. in source code,  char dst[10] = {'a','a','a','a','a','a','a','a','a','a'};
-    //                       chat src[5] = {'1', '2', '3', '4', '\0'};
-    // we call handleMemcpy(as, dst, src, [5, 5], 2);
+    //                       char src[5] = {'1', '2', '3', '4', '\0'};
+    // we call handleMemcpy(dst, src, [5, 5], 2, extCallNode);
     // AbstractState should be updated as `dst = {'a', 'a', '1', '2', '3', '4','\0', 'a','a','a'}`
-    // in which dst[2] = '1', dst[3] = '2',dst[4] = '3', dst[5] = '4', dst[6] = '\0', and no change occurs in other indices.
+    // in which dst[2] = '1', dst[3] = '2', dst[4] = '3', dst[5] = '4', dst[6] = '\0', and no change occurs in other indices.
 
-    utils->handleMemcpy(as, dst, src, len, start_idx);
+    utils->handleMemcpy(SVFUtil::cast<ValVar>(dst),
+                        SVFUtil::cast<ValVar>(src),
+                        len, start_idx, extCallNode);
 
     ```
 
 -----
 
-#### AEState::printAbstractState()
-- Print the abstract trace of the execution.
+#### AbstractState::printAbstractState()
+- Print the abstract state at an ICFG node.
 
     For example,
 
     ```cpp
-    // Assuming `AEState` is an Abstract Trace
-    AEState& as = getAbsStateFromTrace(icfgNode);
+    AbstractState& as = getAbsStateFromTrace(icfgNode);
     as.printAbstractState();
     ```
 
     **Input:** None
     
-    **Output:** Prints the abstract trace to the standard output, e.g.
+    **Output:** Prints the abstract state to the standard output, e.g.
 
 ```
 -----------Var and Value-----------

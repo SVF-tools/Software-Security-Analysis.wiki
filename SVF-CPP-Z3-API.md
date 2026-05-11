@@ -1,7 +1,7 @@
-#### We describe the API of `Z3Mgr` and its subclasses `Z3ExampleMgr` (used in Lab-Exercise-2) and `Z3SSEMgr` (used in Assignment-2).
+#### We describe the API of `Z3Mgr` and its subclasses `Z3Examples` (used in Lab-Exercise-2) and `Z3SSEMgr` (used in Assignment-2).
 
 
-## [Z3Mgr (Z3 Manager)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Z3Manager/Z3Mgr.h)
+## [Z3Mgr (Z3 Manager)](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Mgr.h)
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3Mgr::storeValue(const z3::expr loc, const z3::expr value) | store `value` to the location `loc` in `loc2ValMap` (which is a Z3 array for handling memory operations)
@@ -17,20 +17,20 @@
 |checkNegateAssert | For assert (Q), add ¬Q to the solver to prove the absence of counterexamples; It returns true if it is the absence of counterexamples, otherwise it has at least one counterexample|
 
 
-## [Z3ExampleMgr (Lab-Exercise-2)](https://github.com/SVF-tools/Teaching-Software-Verification/blob/main/Assignment-2/Assignment-2.h)
+## [Z3Examples (Lab-Exercise-2)](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Examples.h)
 |Members|Meanings|
 |------|------------------------------------------|
-|SVF::Z3ExampleMgr::getZ3Expr(u32_t val)| return the Z3 expression given a constant integer value (e.g., `getZ3Expr(5)` returns the expression `5`) |
-|SVF::Z3ExampleMgr::getZ3Expr(std::string exprName)|return the Z3 expression based on a variable's name|
-|SVF::Z3ExampleMgr::getMemObjAddress(std::string exprName) | return the virtual memory address based on an object's name |
-|SVF::Z3ExampleMgr::getGepObjAddress(z3::expr pointer, u32_t offset)| return the virtual memory address of a field given a base pointer and offset |
-|SVF::Z3ExampleMgr::addToSolver(z3::expr e)| add a Z3 expression into the solver |
-|SVF::Z3ExampleMgr::resetSolver()| reset added expressions and clean all declared values |
-|SVF::Z3ExampleMgr::printExprValues()|print the values of all Z3 expressions|
+|SVF::Z3Examples::getZ3Expr(u32_t val)| return the Z3 expression given a constant integer value (e.g., `getZ3Expr(5)` returns the expression `5`) |
+|SVF::Z3Examples::getZ3Expr(std::string exprName)|return the Z3 expression based on a variable's name|
+|SVF::Z3Examples::getMemObjAddress(std::string exprName) | return the virtual memory address based on an object's name |
+|SVF::Z3Examples::getGepObjAddress(z3::expr pointer, u32_t offset)| return the virtual memory address of a field given a base pointer and offset |
+|SVF::Z3Examples::addToSolver(z3::expr e)| add a Z3 expression into the solver |
+|SVF::Z3Examples::resetSolver()| reset added expressions and clean all declared values |
+|SVF::Z3Examples::printExprValues()|print the values of all Z3 expressions|
 
 
 
-## [Z3SSEMgr](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE](https://github.com/yuleisui/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h) in Assignment-2
+## [Z3SSEMgr](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/CPP/Z3SSEMgr.h) and [SSE](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-2/CPP/Assignment_2.h) in Assignment-2
 |Members|Meanings|
 |------|------------------------------------------|
 |SVF:: Z3SSEMgr:: createExprForObjVar(const ObjVar* obj)| initialize the expr value for an object (address-taken variables and constants)|
