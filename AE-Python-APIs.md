@@ -23,7 +23,7 @@ Lab-Exercise-3 still uses the dense `AbstractState` value object directly — `l
 
 ## Assignment-3
 
-> **Note on naming:** In Assignment-3's Python skeleton, `AbstractExecution` keeps a reference to an `AbstractInterpretation` instance under the field name `svfStateMgr`. The dense GEP / load / store helpers that used to live on `AEState` are now methods on `pysvf.AbstractInterpretation`. The per-`ICFGNode` value object is still a `pysvf.AbstractState`; you get one with `getAbsStateFromTrace(node)`.
+> **Note on naming:** In Assignment-3's Python skeleton, `AbstractExecution` keeps a reference to an `AbstractInterpretation` instance under the field name `svf_state_mgr`. The dense GEP / load / store helpers that used to live on `AEState` are now methods on `pysvf.AbstractInterpretation`. The per-`ICFGNode` value object is still a `pysvf.AbstractState`; you get one with `getAbsStateFromTrace(node)`.
 
 | API                                       | Introduction                                                                    |
 |-------------------------------------------|---------------------------------------------------------------------------------|
@@ -41,16 +41,20 @@ Lab-Exercise-3 still uses the dense `AbstractState` value object directly — `l
 | `cycle.head.getICFGNode()`                | Get the cycle head ICFGNode.                                                    |
 | `AbstractExecution.mergeStatesFromPredecessors(node: ICFGNode) -> AbstractState` | Merges states from predecessor ICFG nodes.            |
 | `CopyStmt.getLHSVarID() -> int` / `.getRHSVarID() -> int` | LHS / RHS variable IDs of a copy statement.                       |
-| `BinaryOPStmt.getOpVarID(index: int) -> int` | Retrieves the operand variable ID of the binary operation statement.         |
-| `BinaryOPStmt.getResID() -> int`          | Retrieves the result variable ID of the binary operation statement.             |
+| `BinaryOPStmt.getOpVarId(index: int) -> int` | Retrieves the operand variable ID of the binary operation statement.         |
+| `BinaryOPStmt.getResId() -> int`          | Retrieves the result variable ID of the binary operation statement.             |
 | `BinaryOPStmt.getOpcode() -> int`         | Retrieves the opcode of the binary operation statement (compare with constants from `pysvf.enums.OpCode`). |
-| `svfStateMgr.loadValue(pointer: ValVar, node: ICFGNode) -> AbstractValue` | Loads the abstract value pointed to by `pointer` at `node`. Replaces the old `AEState.loadValue(varId)`. |
-| `svfStateMgr.storeValue(pointer: ValVar, val: AbstractValue, node: ICFGNode)` | Stores `val` through `pointer` at `node`. Replaces the old `AEState.storeValue(varId, val)`. |
+| `CallPE.getResId() -> int`                | Retrieves the formal-parameter variable ID for a phi-like call parameter statement. |
+| `CallPE.getOpVarNum() -> int`             | Retrieves the number of actual-parameter operands in a phi-like `CallPE`.       |
+| `CallPE.getOpVarId(index: int) -> int`    | Retrieves the actual-parameter variable ID at `index`.                          |
+| `CallPE.getOpCallICFGNode(index: int) -> CallICFGNode` | Retrieves the call site corresponding to the actual-parameter operand at `index`. |
+| `self.svf_state_mgr.loadValue(pointer: ValVar, node: ICFGNode) -> AbstractValue` | Loads the abstract value pointed to by `pointer` at `node`. Replaces the old `AEState.loadValue(varId)`. |
+| `self.svf_state_mgr.storeValue(pointer: ValVar, val: AbstractValue, node: ICFGNode)` | Stores `val` through `pointer` at `node`. Replaces the old `AEState.storeValue(varId, val)`. |
 | `LoadStmt.getRHSVarID() -> int` / `.getLHSVarID() -> int` | LHS / RHS variable IDs of a load statement.                       |
 | `IntervalValue.getIntNumeral() -> int`    | Returns the integer representation of the interval value.                       |
-| `svfStateMgr.getGepByteOffset(gep: GepStmt) -> IntervalValue` | Retrieves the byte offset of a GEP statement. Replaces `AEState.getByteOffset(gep)`. |
-| `svfStateMgr.getGepElementIndex(gep: GepStmt) -> IntervalValue` | Retrieves the element index of a GEP statement. Replaces `AEState.getElementIndex(gep)`. |
-| `svfStateMgr.getGepObjAddrs(pointer: ValVar, offset: IntervalValue) -> AddressValue` | Retrieves the addresses of GEP objects. Replaces `AEState.getGepObjAddrs(varID, offset)`. |
+| `self.svf_state_mgr.getGepByteOffset(gep: GepStmt) -> IntervalValue` | Retrieves the byte offset of a GEP statement. Replaces `AEState.getByteOffset(gep)`. |
+| `self.svf_state_mgr.getGepElementIndex(gep: GepStmt) -> IntervalValue` | Retrieves the element index of a GEP statement. Replaces `AEState.getElementIndex(gep)`. |
+| `self.svf_state_mgr.getGepObjAddrs(pointer: ValVar, offset: IntervalValue) -> AddressValue` | Retrieves the addresses of GEP objects. Replaces `AEState.getGepObjAddrs(varID, offset)`. |
 | `AbstractExecutionHelper.reportBufOverflow(node: ICFGNode, msg: str)` | Reports a buffer overflow for a given ICFG node (Assignment-3 helper). |
 | `AbstractExecutionHelper.updateGepObjOffsetFromBase(abstractState: AbstractState, gepAddrs: AddressValue, objAddrs: AddressValue, offset: IntervalValue)` | Updates the GEP object offset from the base. |
 | `AbstractExecution.getAccessOffset(objId: int, gep: GepStmt) -> IntervalValue` | Returns the accessing offset of an object at a `GepStmt`.            |
@@ -61,6 +65,26 @@ Lab-Exercise-3 still uses the dense `AbstractState` value object directly — `l
 | `AbstractExecutionHelper.hasGepObjOffsetFromBase(obj: GepObjVar) -> bool` | Checks if there is a GEP object offset from the base object.      |
 | `AbstractExecutionHelper.getGepObjOffsetFromBase(obj: GepObjVar) -> IntervalValue` | Retrieves the GEP object offset from the base object.    |
 | `AbstractState.printAbstractState()`      | Prints the abstract state.                                                      |
+| `AbstractState.clone() -> AbstractState`  | Returns an independent copy. Use this before mutating a state kept in `self.post_abs_trace`. |
+
+`self.post_abs_trace` is an alias of `self.svf_state_mgr`, not a plain Python dictionary. Indexing it returns a reference to a C++ `AbstractState`; save previous loop states with `.clone()` before calling code that mutates the trace.
+
+#### CallPE.getResId / getOpVarId / getOpCallICFGNode
+
+`CallPE` is phi-like in current pysvf: the result is the formal parameter, and each operand is one actual parameter from a specific call site.
+
+```python
+def updateStateOnCall(self, call: pysvf.CallPE):
+    abstract_state = self.post_abs_trace[call.getICFGNode()]
+    formal = call.getResId()
+    result = AbstractValue()
+    for i in range(call.getOpVarNum()):
+        call_site = call.getOpCallICFGNode(i)
+        if call_site in self.post_abs_trace:
+            actual = call.getOpVarId(i)
+            result.join_with(self.post_abs_trace[call_site][actual])
+    abstract_state[formal] = result
+```
 
 
 ----

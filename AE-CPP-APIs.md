@@ -132,6 +132,10 @@ Var1(a)             :  Value: [1, 5]
 | `BinaryOPStmt::getOpVarID(index)`         | Retrieves the operand variable ID of the binary operation statement.            |
 | `BinaryOPStmt::getResID()`                | Retrieves the result variable ID of the binary operation statement.             |
 | `BinaryOPStmt::getOpcode()`               | Retrieves the opcode of the binary operation statement.                         |
+| `CallPE::getResID()`                      | Retrieves the formal-parameter variable ID for a phi-like call parameter statement. |
+| `CallPE::getOpVarNum()`                   | Retrieves the number of actual-parameter operands in a phi-like `CallPE`.       |
+| `CallPE::getOpVarID(index)`               | Retrieves the actual-parameter variable ID at `index`.                          |
+| `CallPE::getOpCallICFGNode(index)`        | Retrieves the call site corresponding to the actual-parameter operand at `index`. |
 | `svfStateMgr->loadValue(pointer, node)`   | Loads the abstract value pointed to by `pointer` (a `ValVar*`) at `node`. Returns an `AbstractValue`. Replaces the old `AEState::loadValue(varId)`. |
 | `svfStateMgr->storeValue(pointer, val, node)` | Stores `val` (an `AbstractValue`) through the pointer at `node`. Replaces the old `AEState::storeValue(varId, val)`. |
 | `LoadStmt::getRHSVarID()`                 | Retrieves the right-hand side variable ID of the load statement.                |
@@ -145,16 +149,34 @@ Var1(a)             :  Value: [1, 5]
 | `AbstractExecution::getAccessOffset(objId, gep)` | Returns the accessing offset of an object at a `GepStmt`.                  |
 | `AbstractExecution::updateStateOnExtCall(extCallNode)` | Handles external calls, checking for buffer overflows, and updates abstract states using memcpy-like APIs via `AbsExtAPI::handleMemcpy`. |
 | `utils->handleMemcpy(dst, src, len, start_idx, extCallNode)` | Simulates a memcpy operation: copies `len` bytes from the source variable `src` (a `ValVar*`) to the destination variable `dst` (a `ValVar*`), starting at offset `start_idx`, at the `CallICFGNode` `extCallNode`. The function automatically determines the element size (for arrays or pointers) and performs element-wise copying, updating the abstract state accordingly. Only objects present in the abstract state are copied. (`utils` is the `AbsExtAPI*` member of `AbstractExecution`.) |
+| `utils->getStrlen(strValue, extCallNode)` | Computes a null-terminated string length from the abstract state managed by `svfStateMgr`. |
 | `bufOverflowHelper.addToGepObjOffsetFromBase(gepObjVar, offset)` | Adds an offset to the GEP object offset from the base object (on Assignment-3's `AbstractExecutionHelper`). |
 | `bufOverflowHelper.hasGepObjOffsetFromBase(gepObjVar)`   | Checks if there is a GEP object offset from the base object.                  |
 | `bufOverflowHelper.getGepObjOffsetFromBase(gepObjVar)`   | Retrieves the GEP object offset from the base object.                         |
 | `as.printAbstractState()`                                | Prints the abstract state of the execution (method on `AbstractState`).        |
 
-<!-- utils->handleMemcpy(as, extCallNode->getArgument(0), extCallNode->getArgument(1), len,  as[position_id].getInterval().getIntNumeral());
-
-void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SVF::SVFVar *src, IntervalValue len,  u32_t start_idx) -->
-
 ----
+#### CallPE::getResID / getOpVarID / getOpCallICFGNode
+- `CallPE` is phi-like in current SVF: the result is the formal parameter, and each operand is one actual parameter from a specific call site.
+
+    For example,
+
+    ```cpp
+    void AbstractExecution::updateStateOnCall(const CallPE* callPE) {
+        AbstractState& as = getAbsStateFromTrace(callPE->getICFGNode());
+        NodeID formal = callPE->getResID();
+        AbstractValue joined;
+        for (u32_t i = 0; i < callPE->getOpVarNum(); ++i) {
+            const ICFGNode* callSite = callPE->getOpCallICFGNode(i);
+            NodeID actual = callPE->getOpVarID(i);
+            if (postAbsTrace().count(callSite))
+                joined.join_with(postAbsTrace()[callSite][actual]);
+        }
+        as[formal] = joined;
+    }
+    ```
+
+-----
 #### AbstractState::getIDFromAddr(addr)
 - Retrieve the internal ID associated with a given virtual address.
 
@@ -333,6 +355,24 @@ void AbsExtAPI::handleMemcpy(AbstractState& as, const SVF::SVFVar *dst, const SV
                         len, start_idx, extCallNode);
 
     ```
+
+-----
+
+#### AbsExtAPI::getStrlen(strValue, extCallNode)
+
+- Computes the length of a null-terminated string starting at `strValue` using the abstract state associated with `extCallNode`.
+
+    For example,
+
+    ```cpp
+    IntervalValue len =
+        utils->getStrlen(SVFUtil::cast<ValVar>(extCallNode->getArgument(1)),
+                         extCallNode);
+    ```
+
+    **Input:** `strValue` (a `ValVar*`), `extCallNode` (the call ICFG node)
+
+    **Output:** `IntervalValue` representing the string length
 
 -----
 

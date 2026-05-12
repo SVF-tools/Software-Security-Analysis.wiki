@@ -149,6 +149,50 @@ def run_tool(tool_name: str, args: List[str]) -> None
 | `asBinaryOpStmt()` | Downcast the SVF statement to a binary operation statement. |
 | `asPhiStmt()` | Downcast the SVF statement to a phi statement. |
 
+### `AssignStmt`
+
+`StoreStmt`, `LoadStmt`, `CopyStmt`, `AddrStmt`, `GepStmt`, and `RetPE` inherit these two-operand accessors.
+
+| Method | Description |
+|--------|-------------|
+| `getLHSVar()` / `getLHSVarID()` | Get the left-hand-side variable or its ID. |
+| `getRHSVar()` / `getRHSVarID()` | Get the right-hand-side variable or its ID. |
+
+### `MultiOpndStmt`
+
+`PhiStmt`, `SelectStmt`, `CmpStmt`, `BinaryOPStmt`, and `CallPE` inherit these result/operand accessors.  Python uses `Id` in these method names (`getResId`, `getOpVarId`), not the C++ `ID` spelling.
+
+| Method | Description |
+|--------|-------------|
+| `getRes()` / `getResId()` | Get the result variable or its ID. |
+| `getOpVar(index)` / `getOpVarId(index)` | Get operand `index` or its variable ID. |
+| `getOpndVars()` | Get all operand variables. |
+| `getOpVarNum()` | Get the number of operands. |
+| `__iter__` | Iterate over operand variables. |
+
+### `CallPE`
+
+Call parameter edges model actual-to-formal parameter passing.  The result is the callee formal parameter, and each operand is an actual argument at a call site.
+
+| Method | Description |
+|--------|-------------|
+| `getRes()` / `getResId()` | Get the formal parameter variable or its ID. |
+| `getOpVar(index)` / `getOpVarId(index)` | Get actual argument `index` or its variable ID. |
+| `getOpCallICFGNode(index)` | Get the call-site ICFG node for operand `index`. |
+| `getOpCallICFGNodes()` | Get all call-site ICFG nodes attached to this call parameter edge. |
+| `getFunEntryICFGNode()` | Get the callee function-entry ICFG node. |
+
+### `RetPE`
+
+Return parameter edges inherit `AssignStmt`: the RHS is the callee formal return value and the LHS is the caller-side actual return value.
+
+| Method | Description |
+|--------|-------------|
+| `getLHSVar()` / `getLHSVarID()` | Get the caller-side actual return variable or its ID. |
+| `getRHSVar()` / `getRHSVarID()` | Get the callee formal return variable or its ID. |
+| `getCallSite()` | Get the call-site ICFG node. |
+| `getFunExitICFGNode()` | Get the callee function-exit ICFG node. |
+
 ## Additional Classes and Methods
 
 ### `CallGraphNode`
@@ -243,7 +287,7 @@ def run_tool(tool_name: str, args: List[str]) -> None
 
 ### `AbstractInterpretation`
 
-Wraps the per-`ICFGNode` trace and exposes the sparsity-aware GEP / load / store / def-use helpers that used to live on the (now-removed) `AbstractStateManager`.  In Assignment-3 the student-defined `AbstractExecution` keeps a pointer to this instance under the field name `svfStateMgr`.
+Wraps the per-`ICFGNode` trace and exposes the sparsity-aware GEP / load / store / def-use helpers that used to live on the (now-removed) `AbstractStateManager`.  In Assignment-3 the student-defined `AbstractExecution` keeps a pointer to this instance under the field name `svf_state_mgr`.
 
 | Method | Description |
 |--------|-------------|
@@ -282,7 +326,7 @@ Wraps the per-`ICFGNode` trace and exposes the sparsity-aware GEP / load / store
 | `top()` / `bottom()` (static) | Return the top / bottom interval value. |
 | `isTop()` / `isBottom()` | Discriminators. |
 | `is_numeral()` / `is_zero()` / `is_int()` / `is_real()` | Numeric discriminators. |
-| `lb()` / `ub()` | Lower / upper bound (returns `BoundedInt`). |
+| `lb()` / `ub()` | Lower / upper bound (returns `int`). |
 | `getIntNumeral()` / `getRealNumeral()` / `getNumeral()` | Extract a concrete numeric value if the interval is a numeral. |
 | `containedWithin(other)` / `contain(other)` / `leq(other)` / `geq(other)` | Order queries. |
 | `join_with(other)` / `meet_with(other)` / `widen_with(other)` / `narrow_with(other)` | Lattice operations. |

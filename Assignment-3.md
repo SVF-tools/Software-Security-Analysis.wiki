@@ -2,18 +2,17 @@
 ```
 ../Assignment-3/
 |-- CPP
-|   |-- Assignment-3-Helper.cpp
-|   |-- Assignment-3-Helper.h
-|   |-- Assignment-3.cpp
-|   |-- Assignment-3.h
+|   |-- Assignment_3_Helper.cpp
+|   |-- Assignment_3_Helper.h
+|   |-- Assignment_3.cpp
+|   |-- Assignment_3.h
 |   |-- CMakeLists.txt
 |   `-- test-ae.cpp
 |-- Python
-|   |-- Ass3_helper.py
-|   |-- Assignment3.py
+|   |-- Assignment_3_Helper.py
+|   |-- Assignment_3.py
 |   |-- CMakeLists.txt
-|   |-- Main.py
-|   |-- Test.py
+|   `-- test-ae.py
 `-- Tests
     |-- ae
     |   |-- test1.c
@@ -39,7 +38,7 @@
 ## 1. Get the latest code template
 #### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
 
-Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
+Make sure your IDE/debug configuration runs the `ass3` target before coding. See [Configure IDE](Configure-IDE) for setup details.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
@@ -59,23 +58,37 @@ Make sure to [switch your program to `ass3`](Installation-of-Docker,-VSCode-and-
 
 1. Implement the above methods of class `AbstractExecution` in [`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp) or [`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py)
 
+### 2.0 Abstract-state API quick reference
 
+Assignment-3 uses the current SVF abstract-interpretation API:
 
+- `getAbsStateFromTrace(node)` returns the per-node `AbstractState`.
+- C++ uses `svfStateMgr->...` for sparse-aware GEP/load/store helpers.
+- Python uses `self.svf_state_mgr...` for the same helpers.
+
+| Task | C++ API | Python API |
+|-|-|-|
+|Store through a pointer|`svfStateMgr->storeValue(SVFUtil::cast<ValVar>(store->getLHSVar()), as[rhs], node)`|`self.svf_state_mgr.storeValue(store.getLHSVar(), abstract_state[rhs], node)`|
+|Load through a pointer|`svfStateMgr->loadValue(SVFUtil::cast<ValVar>(load->getRHSVar()), node)`|`self.svf_state_mgr.loadValue(load.getRHSVar(), node)`|
+|Compute GEP element index|`svfStateMgr->getGepElementIndex(gep)`|`self.svf_state_mgr.getGepElementIndex(gep)`|
+|Compute GEP byte offset|`svfStateMgr->getGepByteOffset(gep)`|`self.svf_state_mgr.getGepByteOffset(gep)`|
+|Compute GEP object addresses|`svfStateMgr->getGepObjAddrs(SVFUtil::cast<ValVar>(gep->getRHSVar()), offset)`|`self.svf_state_mgr.getGepObjAddrs(gep.getRHSVar(), offset)`|
+|Copy bytes for assignment external APIs|`utils->handleMemcpy(dst, src, len, start_idx, extCallNode)`|`self.buf_overflow_helper.handleMemcpy(abstract_state, dst, src, len, start_idx)`|
 
 
 ### 2.1 Implementing `updateState`
 
-The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`.
+The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS pointer in the `AbstractState` returned by `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`. Use `svfStateMgr` / `self.svf_state_mgr` for the actual memory update.
 
-The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated state in LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated address value in the LHS variable of the current `AbstractState`.
 
-The `updateStateOnCopy` function should copy the RHS value to the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+The `updateStateOnCopy` function should copy the RHS value to the LHS value in the current `AbstractState`.
 
-The `updateStateOnBinary` function should perform the binary operation specified by the `BinaryStmt` and store the result in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+The `updateStateOnBinary` function should perform the binary operation specified by the `BinaryStmt` and store the result in the LHS value in the current `AbstractState`.
 
-The `updateStateOnLoad` function should load the value from the memory address corresponding to the RHS value and store it in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+The `updateStateOnLoad` function should load the value from the memory address corresponding to the RHS pointer and store it in the LHS value in the current `AbstractState`. Use `svfStateMgr` / `self.svf_state_mgr` for the load.
 
-The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in `AEState` which is from calling `getAbsStateFromTrace`.
+The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in the current `AbstractState`.
 
 ### 2.2 Implementing `handleCycleWTO`
 The handleCycleWTO function needs to include widening and narrowing logic. This will enable the function to handle loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of `i`.
@@ -132,10 +145,10 @@ The `updateStateOnExtCall` function is responsible for handling external functio
 
 For each external call, the function retrieves the relevant arguments and performs the necessary checks, update abstract states for memory copy-like APIs via `handleMemcpy` if no buffer overflows are found:
 
-- **Buffer Size Retrieval**: For each buffer address, determine the object's byte size using `svfir->getBaseObj(objId)->getByteSizeOfObj()`.
+- **Buffer Size Retrieval**: For each buffer address, determine the object's byte size using `svfir->getBaseObject(objId)->getByteSizeOfObj()` in C++ or `self.svfir.getBaseObject(obj_id).getByteSizeOfObj()` in Python.
 - **Offset Calculation**: Calculate the access offset by adding the position and data size or string length.
 - **Overflow Detection**: Compare the calculated access offset with the buffer size. If the offset exceeds the size, report a buffer overflow using `reportBufOverflow`.
-- **Handle memory copy**: use [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpyas-dst-src-len-start_idx) function in `updateStateOnExtCall` to simulate copying from src to dst, with configurable memcpy length and dst starting position if no buffer overflows are reported.
+- **Handle memory copy**: use [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpydst-src-len-start_idx-extcallnode) in C++ or [`AbstractExecutionHelper.handleMemcpy`](AE-Python-APIs#abstractexecutionhelperhandlememcpyabstractstate-abstractstate-dst-svfvar-src-svfvar-len-intervalvalue-start_idx-int) in Python to simulate copying from src to dst, with configurable memcpy length and destination starting position if no buffer overflows are reported.
 
 
 This function ensures robust handling of external calls, preventing unsafe memory operations that could lead to vulnerabilities.
