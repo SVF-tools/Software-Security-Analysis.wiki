@@ -12,7 +12,7 @@ Install CMake through your package manager. Some possibilities (these commands m
 * Debian and Ubuntu based systems
 ```
 $ sudo apt-get update
-$ sudo apt-get install -y cmake git gcc g++ libtinfo-dev libzstd-dev libz-dev zip wget
+$ sudo apt-get install -y cmake git gcc g++ libtinfo-dev libzstd-dev libz-dev zip unzip wget curl xz-utils
 ```
 
 ### MacOS 
@@ -24,7 +24,7 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 
 If Homebrew is installed, run the following commands in your terminal (cmake version >=3.23 is required).
 ```
-$ brew install cmake git
+$ brew install cmake git wget xz
 ```
 
 ## 2 - Build [SVF](https://github.com/SVF-tools/SVF)
@@ -32,14 +32,24 @@ $ brew install cmake git
 This part is applicable to both Ubuntu/Debian and MacOS.
 Grab the SVF sources.
 ```
-git clone https://github.com/SVF-Tools/SVF.git
+git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 ```
 
-Build. This should take a few minutes (LLVM build may take over 10 mins).
+Build. This should take a few minutes.  The default build creates `Release-build` and downloads/builds the matching LLVM and Z3 dependencies under the SVF directory.
 ```
-bash build.sh debug
+bash build.sh
 ```
+
+The current SVF build uses LLVM `21.1.0`; after a successful build you should have these directories:
+
+```
+SVF/Release-build
+SVF/llvm-21.1.0.obj
+SVF/z3.obj
+```
+
+If you want a debug SVF build as well, run `bash build.sh debug` instead and configure Software-Security-Analysis with `-DCMAKE_BUILD_TYPE=Debug`.
 
 Finally, **move up one level**.
 ```
@@ -63,20 +73,21 @@ source env.sh
 If success, you may see the output in the terminal like this:
 ```angular2html
 SVF_DIR=/your_path_to_SVF
-LLVM_DIR=/your_path_to_SVF/llvm-16.0.0.obj
-Z3_DIR=/your_path_to_SVF/SVF/z3.obj
+LLVM_DIR=/your_path_to_SVF/llvm-21.1.0.obj
+Z3_DIR=/your_path_to_SVF/z3.obj
 ```
 The `SVF_DIR`, `LLVM_DIR`, and `Z3_DIR` are the paths to the SVF source code, LLVM, and Z3 respectively.
 
+If SVF is not in the sibling directory `../SVF`, either edit `env.sh` or pass the paths directly to CMake with `-DSVF_DIR=... -DLLVM_DIR=... -DZ3_DIR=...`.
 
-Configure. We use the `Debug` build type to make debugging your assignments easier.
+Configure.  Use an out-of-source build directory so generated files do not pollute the repository checkout.
 ```
-cmake -DCMAKE_BUILD_TYPE=Debug .
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 ```
 
 Build. (-j8 utilize multi-cores on your machine)
 ```
-make -j8
+cmake --build build -j8
 ```
 
 Congratulations! All built.
@@ -85,28 +96,28 @@ Congratulations! All built.
 
 This part is applicable to both Ubuntu/Debian and MacOS. Grab the SVF sources.
 
-If you take a peak in the `bin` directory, you can see your assignments, the hello world program, and the svfir program. To run the hello world program for example, you can
+If you take a peek in the `build/bin` directory, you can see your assignments, the hello world program, and the svfir program. To run the hello world program for example, you can
 ```
-bin/hello
+build/bin/hello
 ```
 
-With your favourite text editor, you can modify the sources in directories like `Assignment-1` or `HelloWorld`, run `make` again from the `Software-Security-Analysis` directory, and then rerun your programs.
+With your favourite text editor, you can modify the sources in directories like `Assignment-1` or `HelloWorld`, run `cmake --build build -j8` again from the `Software-Security-Analysis` directory, and then rerun your programs.
 
 To debug an executable in the command line, simply run your assignment with a debugger (like LLDB or GDB). **If you want to use VSCode, just skip this**:
 ```
-lldb bin/hello
+lldb build/bin/hello
 ```
 
 See the following table for running and debugging other executables in Labs and Assignments:
 
 | Lab/Assignment    | "program"  | "args"  |
 | -------- | ------- | ------- |
-|  Lab-Exercise-1  | "${workspaceFolder}/bin/lab1"      | "test1" |
-|  Lab-Exercise-2  | "${workspaceFolder}/bin/lab2"      | "test1" |
-|  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
-|  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/icfg/test1.ll"|
-|  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-|  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "Assignment-3/Tests/testcases/ae/test1.ll" |
+|  Lab-Exercise-1  | "${workspaceFolder}/build/bin/lab1"      | "test1" |
+|  Lab-Exercise-2  | "${workspaceFolder}/build/bin/lab2"      | "test1" |
+|  Lab-Exercise-3  | "${workspaceFolder}/build/bin/lab3"      | "test1" |
+|  Assignment-1    | "${workspaceFolder}/build/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/pta/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/taint/test1.ll"|
+|  Assignment-2    | "${workspaceFolder}/build/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
+|  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/ae/test1.ll" |
 
 
 Some resources on LLDB:
@@ -148,7 +159,7 @@ The following is the default content.
       "type": "shell",
       // We assume that SVF is installed under the same folder as Software-Security-Analysis 
       // You need to change LLVM_DIR, SVF_DIR and Z3_DIR to the correct paths if you installed SVF in a different location.
-      "command": "cmake -DCMAKE_BUILD_TYPE=Debug -DSVF_DIR=../SVF -DLLVM_DIR=../SVF/llvm-16.0.0.obj -DZ3_DIR=../SVF/z3.obj . && make",
+      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSVF_DIR=../SVF -DLLVM_DIR=../SVF/llvm-21.1.0.obj -DZ3_DIR=../SVF/z3.obj && cmake --build build -j8",
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -175,13 +186,13 @@ Use the following for `launch.json` for running and debugging
       "request": "launch",
       // Please change to the executable of your current lab or assignment
       // |  Lab/Assignment  | "program"                          | "args"  |
-      // |  Lab-Exercise-1  | "${workspaceFolder}/bin/lab1"      | "test1" |
-      // |  Lab-Exercise-2  | "${workspaceFolder}/bin/lab2"      | "test1" |
-      // |  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
-      // |  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
-      // |  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-      // |  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "Assignment-3/Tests/ae/test1.ll" |
-      "program": "${workspaceFolder}/bin/hello",
+      // |  Lab-Exercise-1  | "${workspaceFolder}/build/bin/lab1"      | "test1" |
+      // |  Lab-Exercise-2  | "${workspaceFolder}/build/bin/lab2"      | "test1" |
+      // |  Lab-Exercise-3  | "${workspaceFolder}/build/bin/lab3"      | "test1" |
+      // |  Assignment-1    | "${workspaceFolder}/build/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
+      // |  Assignment-2    | "${workspaceFolder}/build/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
+      // |  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/ae/test1.ll" |
+      "program": "${workspaceFolder}/build/bin/hello",
       "args": [], // may input the test llvm bc file or other options and flags the program may use
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "C/C++: cpp build active file",

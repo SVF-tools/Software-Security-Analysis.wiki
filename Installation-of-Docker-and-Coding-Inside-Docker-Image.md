@@ -79,4 +79,4 @@ When working on different labs/assignments, change the `"program"` and `"args"` 
 |  Lab-Exercise-3  | "${workspaceFolder}/bin/lab3"      | "test1" |
 |  Assignment-1    | "${workspaceFolder}/bin/ass1"      | "-icfg", "${workspaceFolder}/Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "${workspaceFolder}/Assignment-1/Tests/testcases/pta/test1.ll" <br> "-taint", "${workspaceFolder}/Assignment-1/Tests/testcases/taint/test1.ll"|
 |  Assignment-2    | "${workspaceFolder}/bin/ass2"      | "${workspaceFolder}/Assignment-2/Tests/testcases/sse/test1.ll" |
-|  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "${workspaceFolder}/Assignment-3/Tests/testcases/ae/test1.ll" |
+|  Assignment-3    | "${workspaceFolder}/bin/ass3"      | "${workspaceFolder}/Assignment-3/Tests/ae/test1.ll" |

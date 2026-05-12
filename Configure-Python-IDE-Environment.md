@@ -59,7 +59,7 @@ Right click the container item and select 'Attach Visual Studio Code'
 ## 2.2 Run and debug your program
 - VSCode's built-in debugger helps your editing, compilation and debugging.
 
-- Check that python interpreter should be `/usr/bin/python3`. Click `Search` - `Show and Run Commands` - `Python: Select Interperter`, and choose `/usr/bin/python3`, which should be Python 3.10.
+- Check that the Python interpreter should be `/usr/bin/python3` or the virtual environment where you installed `pysvf`. Click `Search` - `Show and Run Commands` - `Python: Select Interpreter`, and choose a Python 3.8-3.12 interpreter.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter1.png|width=600px]]
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter2.png|width=600px]]
@@ -97,7 +97,7 @@ When working on different labs/assignments, change the `"program"` and `"args"` 
 If you're using **Linux or macOS**, you can install `pysvf` directly in PyCharm terminal:
 
 ```
-python3 -m pip install pysvf -i https://test.pypi.org/simple/
+python3 -m pip install pysvf
 ```
 
 
@@ -116,8 +116,7 @@ For Windows users, follow these steps to configure PyCharm with Docker:
 5. Click **Create** to finish the setup
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-Configuration4.png|width=800px]]
 
-6. Return to the Python Interpreter settings. If you see **Remote Python 3.10.17 Docker(svf-tools/software-security-analysis)**, the configuration was successful
+6. Return to the Python Interpreter settings. If you see a remote Python interpreter from `svf-tools/software-security-analysis`, the configuration was successful
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-Configuration5.png|width=800px]]
-
 
 

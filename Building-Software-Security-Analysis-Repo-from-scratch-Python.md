@@ -12,15 +12,9 @@ Install CMake through your package manager. Some possibilities (these commands m
 * Debian and Ubuntu based systems
 ```
 $ sudo apt-get update
-$ sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-$ sudo apt-get update
 $ sudo apt-get install -y \
-      cmake gcc g++ nodejs doxygen graphviz lcov libncurses5-dev libtinfo6 libzstd-dev \
-      python3.10 python3.10-venv python3.10-dev
-$ curl -sS https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-    python3.10 get-pip.py
-    rm get-pip.py
-$ python3.10 -m pip install -U pip pybind11 setuptools wheel build
+      cmake git gcc g++ nodejs doxygen graphviz lcov libncurses5-dev libtinfo6 libzstd-dev \
+      libz-dev zip unzip wget curl xz-utils python3 python3-venv python3-dev
 ```
 
 ### MacOS 
@@ -32,28 +26,38 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 
 If Homebrew is installed, run the following commands in your terminal (cmake version >=3.23 is required).
 ```
-$ brew install cmake git python@3.10
-$ python3.10 -m pip install -U pip pybind11 setuptools wheel build
+$ brew install cmake git wget xz python
 ```
 
 ## 2 - Build [SVF-Python](https://github.com/SVF-tools/SVF-Python)
 
 This part is applicable to both Ubuntu/Debian and MacOS.
-Grab the SVF sources.
+Grab the SVF-Python sources.
 ```
-git clone https://github.com/SVF-Tools/SVF-Python.git
+git clone https://github.com/SVF-tools/SVF-Python.git
 cd SVF-Python
 
 ```
 
-Build. This should take a few minutes.
+Build. This should take a few minutes.  `build.sh` creates an isolated virtual environment for its build dependencies and uses the current SVF dependency set, including LLVM `21.1.0`.
 ```
 bash build.sh
 ```
 
-Finally, install pysvf
+If you already built SVF from source in a sibling directory, you can reuse it instead of letting `SVF-Python/build.sh` build SVF again:
+
 ```
-python3.10 -m pip install dist/*
+export SVF_DIR=/path/to/SVF
+export LLVM_DIR=$SVF_DIR/llvm-21.1.0.obj
+export Z3_DIR=$SVF_DIR/z3.obj
+bash build.sh
+```
+
+Finally, install the generated wheel into the Python environment you use for assignments.  A virtual environment is recommended on modern Linux/macOS systems.
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install dist/*.whl
 ```
 
 ## 3 - Build Software-Security-Analysis
@@ -73,7 +77,7 @@ Congratulations! All built.
 
 First install jupyter toolkit
 ```
-python3.10 -m pip install jupyter notebook
+python -m pip install jupyter notebook
 
 ```
 
@@ -86,5 +90,3 @@ To start Jupyter notebook, you can refer to any Lab Exercise document like [Lab-
 Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. You can use your python interpreter to run `test.py` under these folders.
 
 We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-Python-IDE-Environment#2-run-with-vscode) or [PyCharm IDE](Configure-Python-IDE-Environment#3-run-with-pycharm)
-
-

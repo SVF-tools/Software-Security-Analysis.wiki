@@ -44,12 +44,12 @@ This is due to the lack of `libzstd`. You can run `apt-get install libzstd-dev` 
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/trouble7.png|width=800px]]
 
-This may be because llvm 16 is not installed correctly or the path to llvm 16 is not set. You can specify a specific `LLVM_DIR` during the cmake phase:
-`cmake .. -DCMAKE_BUILD_TYPE=Debug -DLLVM_DIR=$LLVM_DIR`
+This may be because LLVM `21.1.0` is not installed correctly or the path to LLVM is not set. You can specify the dependency paths during the cmake phase:
+`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSVF_DIR=$SVF_DIR -DLLVM_DIR=$LLVM_DIR -DZ3_DIR=$Z3_DIR`
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/trouble8.png|width=800px]]
 
-This may be because llvm 16 is not installed correctly, or the folder containing llvm 16 does not have permissions. You can check by running `echo $LLVM_DIR`. If there is no output, you need to run `source env.sh`. If `LLVM_DIR` is set and the corresponding path exists, check the permissions of that path. If permissions are insufficient, run `chmod +x $LLVM_DIR`, then rebuild.
+This may be because LLVM `21.1.0` is not installed correctly, or the folder containing LLVM does not have permissions. You can check by running `echo $LLVM_DIR`. If there is no output, you need to run `source env.sh`. If `LLVM_DIR` is set and the corresponding path exists, check the permissions of that path. If permissions are insufficient, run `chmod +x $LLVM_DIR`, then rebuild.
 
 ### Q7: IDE Opening Directory
 
