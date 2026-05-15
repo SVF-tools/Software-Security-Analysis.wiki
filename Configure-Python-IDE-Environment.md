@@ -1,19 +1,16 @@
-# 1. Prerequisite: 
+# 1. Prerequisite:
+
 - [Install Docker](https://docs.docker.com/get-docker/)  
-     - To know more about Docker - 12 mins video to understand Docker:[YouTube](https://www.youtube.com/watch?v=YFl2mCHdv24) [Bilibili](https://www.bilibili.com/video/BV12x411Y7D8?from=search&seid=9671876010358693359&spm_id_from=333.337.0.0)
-     - If you have installation problems on Windows. Please refer to [windows-docker-problem-solutions](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Windows-docker-installation)
+     - To know more about Docker - 12 mins video to understand Docker: [YouTube](https://www.youtube.com/watch?v=YFl2mCHdv24) [Bilibili](https://www.bilibili.com/video/BV12x411Y7D8?from=search&seid=9671876010358693359&spm_id_from=333.337.0.0)
+     - If you have installation problems on Windows, please refer to [windows-docker-problem-solutions](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Windows-docker-installation)
 
 - And you can choose one IDE below
   - [Install VSCode](https://code.visualstudio.com/download)
      - For further using and learning VSCode - [Learn to code with VSCode](https://code.visualstudio.com/learn)
-
   - [Install PyCharm](https://www.jetbrains.com/pycharm/)
      - For further using and learning Pycharm - [Learn to code with Pycharm](https://www.jetbrains.com/pycharm/learn/)
 
-- Download Docker image according to your environment
-
-   `docker pull svftools/software-security-analysis:latest` which can support X86(win, linux, macOS x86) and Arm64 (Mac M1 - M4)
-
+- [Download Docker image](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Installation-of-Docker-and-Coding-Inside-Docker-Image#12-pull-and-load-the-pre-built-image-from-docker-hub-or-build-from-scratch) according to your environment
 
 
 # 2. Run with VSCode
