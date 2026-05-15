@@ -14,18 +14,18 @@ To open and run the `GraphTraversal.ipynb` notebook, follow these steps:
    This will launch Jupyter in your default web browser.
    
    You should see output similar to the image below in your terminal:  
-   [[https://github.com/MingxiuWang/Software-Security-Analysis/blob/slides/images/Jupyter-Launch1.png|width=800px]]
+   [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Jupyter-Launch1.png|width=800px]]
    
    Click on one of the provided URLs or files to access the Jupyter interface.
 
 2. **Open the Notebook**  
     After clicking the URL, you will see an interface similar to the one shown below:  
-    [[https://github.com/MingxiuWang/Software-Security-Analysis/blob/slides/images/Jupyter-Lab1.png|width=800px]]  
+    [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Jupyter-Lab1.png|width=800px]]  
     Navigate to and click on `GraphTraversal.ipynb` to open the notebook.
 
 3. **Run Cells**  
    After opening `GraphTraversal.ipynb`, scroll down to find the code cells. You should see something similar to the image below:  
-      [[https://github.com/MingxiuWang/Software-Security-Analysis/blob/slides/images/Jupyter-Launch2.png|width=800px]]
+      [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Jupyter-Launch2.png|width=800px]]
    To execute a code cell, either click on it and press `Shift + Enter`, or click the "Run" button in the toolbar at the top.
 
 4. **Edit & Experiment**  
