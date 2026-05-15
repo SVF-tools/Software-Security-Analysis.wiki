@@ -3,7 +3,7 @@
 ### 1.1 `launch.json`
 You can open `Lab3.ipynb` as shown in the image below. For more details, see [Configuration & Debugging](Lab-Exercise-1-Python#configuration--debugging).
 
-[[https://github.com/MingxiuWang/Software-Security-Analysis/blob/slides/images/Jupyter-Lab3.png|width=800px]]
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Jupyter-Lab3.png|width=800px]]
 
 
 ## 2. Lab Exercise 3 task
