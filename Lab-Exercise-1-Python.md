@@ -1,4 +1,15 @@
-##  Configuration && debugging
+## Run from VS Code
+
+If you have the [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) installed, then you can run your code in one of three ways:
+1. Running the current cell
+2. Running the current cell, and all cells below it
+3. Running all cells
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/lab1-vscode.png|width=600px]]
+
+The output for each code cell is directly underneath, and all variables from previous code blocks, if evaluated, can be used in future code blocks as if everything was one large Python file with intermediate outputs.
+
+## Run using web browser
 
 To open and run the `GraphTraversal.ipynb` notebook, follow these steps:
 
