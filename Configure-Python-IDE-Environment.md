@@ -46,11 +46,17 @@ Right click the container item and select 'Attach Visual Studio Code'
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/workingDirectory.png|width=600px]]
 
 -----
-### Install/Enable Python Debugger extension in container
 
-#### - To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
-#### - Search for `Python Debugger ` and select Docker extension authored by Microsoft.
+### Install/Enable Python Debugger extension in container
+##### *To install the extension, open the Extensions view (MAC: ⇧⌘X, Windows: Ctrl+Shift+X, Linux: Ctrl+Shift+X)
+
+Search for `Python Debugger` and select Docker extension authored by Microsoft.
+
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-extension.png|width=600px]]
+
+The labs use [Jupyter Notebook](https://jupyter.org/), which displays code and output together. Search for `Jupyter` and install the extension pack authored by Microsoft:
+
+[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/jupyter-extension.png|width=600px]]
 
 ----
 ## 2.2 Run and debug your program
@@ -115,5 +121,3 @@ For Windows users, follow these steps to configure PyCharm with Docker:
 
 6. Return to the Python Interpreter settings. If you see a remote Python interpreter from `svf-tools/software-security-analysis`, the configuration was successful
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-Configuration5.png|width=800px]]
-
-
