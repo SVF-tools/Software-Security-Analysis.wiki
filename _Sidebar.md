@@ -14,7 +14,7 @@
   - [[Building from scratch (Python)|Building Software Security Analysis Repo from scratch Python]]
   - [[Configuring IDE (C++)|Configure IDE]]
   - [[Configuring IDE (Python)|Configure Python IDE Environment]]
-  - [[Uploading submissions using `give`]]
+  - [[Uploading submissions using give]]
 - Documentation
   - [[AE APIs]]
   - [[SVF API]]
