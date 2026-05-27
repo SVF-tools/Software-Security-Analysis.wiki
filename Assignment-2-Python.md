@@ -4,7 +4,8 @@
 - Run `ctest -R "ass2-py/" ` to test all the test cases for Assignment 2.
 
 ####  Submitting Your Work
-- Upload `Assignment_2.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment. 
+- Upload `Assignment_2.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96550) for your submission when you are finished with this assignment.
+- You can also submit `Assignment_2.py` using `give`, you may find [[this guide|Uploading submissions using give]] helpful.
 
 **Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Unfortunately, our internal tests are publicly unavailable. Here, we only provided limited test cases 3 test cases under `Assignment-2/Tests/testcases/sse
    `. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
