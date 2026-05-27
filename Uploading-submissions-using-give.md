@@ -36,4 +36,4 @@ Enter your zPass when prompted, and you should now have access to CSE servers vi
 give cs6131 ass1 Assignment_1.py
 ```
 
-Follow `give` instructions, and you have successfully uploaded your assignment.
+Follow `give` instructions, and you have successfully uploaded your lab/assignment.
