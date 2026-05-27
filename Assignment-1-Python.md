@@ -120,11 +120,14 @@ google-chrome test1.svg
 
 
 #### Submitting Your Work
-- Upload `Assignment1.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490) for your submission.
+
+The easiest way to submit your work is to upload `Assignment1.py` to [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96490).
+
+You can also use the `give` command (available on CSE servers). A guide to submitting your labs/assignments using `give` can be found [[here|Uploading submissions using give]].
 
 Your implementation will be evaluated against our 10 internal tests. You will get the full marks if your code can pass them all. Our internal tests are private. Here, we only provided a handful test cases under `Assignment-1/Tests/testcases`. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
-#### - You will be working on `Assignment1.py` only and there is **NO** need to modify other files under the Assignment-1 folder
+**NOTE:** You will be working on `Assignment1.py` only and there is **NO** need to modify other files under the `Assignment-1` folder.
 
 ## 3. Configuration && debugging
 
