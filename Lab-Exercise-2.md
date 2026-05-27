@@ -53,7 +53,7 @@ For reference, we have provided implementations of `test0()` along with validati
 
 4. Run `ctest -R lab2 -VV` to execute the test suite and ensure all assertions in [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/test.cpp) pass successfully.  
 If using Jupyter notebook, execute each code cell sequentially to validate your implementation.  
-5. Upload `Z3Example.cpp`(or `Lab2.ipynb`) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab.  Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
+5. Upload `Z3Example.cpp` (or `Z3Example.ipynb`) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab. You can also use the `give` command (available on CSE servers). A guide to submitting your labs/assignments using `give` can be found [[here|Uploading submissions using give]]. Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
 
 #### *You will be working on `Z3MgrExamples` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
 
