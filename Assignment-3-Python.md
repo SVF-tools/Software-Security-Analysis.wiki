@@ -8,8 +8,12 @@ Use `Alt + F12` to open a terminal in VSCode and then type the below command lin
 | Your AE tests              | `ctest -R ass3-ae-py `  |
 | Your buffer overflow tests | `ctest -R ass3-buf-py ` |
 | The entire Assignment-3    | `ctest -R ass3.*py `    |
+
 ### Upload
-Upload `Assignment_3.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment. **Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Here, we only provided several simple test cases under `Assignment-3/Tests/ae` for assertion validation and `Assignment-3/Tests/buf` for buffer overflow detection. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
+- Upload `Assignment_3.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment.
+- You can also submit `Assignment_3.py` using `give`, you may find [[this guide|Uploading submissions using give]] helpful.
+
+**Your implementation will be evaluated against X number of our internal tests. If you pass Y tests, you will receive Y/X * 100% marks**. Here, we only provided several simple test cases under `Assignment-3/Tests/ae` for assertion validation and `Assignment-3/Tests/buf` for buffer overflow detection. You are encouraged to add more test cases by yourself to validate the correctness of your implementation.
 
 
 #### *You will be working on `Assignment_3.py` only and there is **NO** need to modify other files under the Assignment-3 folder
