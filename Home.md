@@ -10,7 +10,7 @@
 |7| Lecture: [Automated Code Assertion Verification]() <br>Lab: [SV-COMP Software Verification Competition]()||||
 |8| Lecture: [Abstract Interpretation Foundations]() <br>Lab: [Basic Concepts and Examples]() |  |[Lab-Exercise-3](Lab-Exercise-3)| |
 |9| Lecture: [Abstract Interpretation for Code Analysis and Verification]() <br>Lab: [Automated Abstract Interpretation]() | [SVF AE APIs](AE-APIs) | |[Assignment-3](Assignment-3) |
-|10| Lecture: [Buffer Overflow Detection using Abstract Interpretation]() <br>Lab: [Implementation and testing]() |  | ||
+|10| Lecture: [Bug Detection using Abstract Interpretation]() <br>Lab: [Implementation and testing]() |  | ||
 
 
 
