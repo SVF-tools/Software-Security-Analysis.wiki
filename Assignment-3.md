@@ -173,18 +173,44 @@ fail `safe-overflow` / `safe-nullptr` cases and weaken assertions.
 
 ### 2.3 Cycle and recursion fixpoint
 
-`handleICFGCycle` drives a WTO cycle — a loop head, **or a recursive function
-entry** — to a fixpoint using widening and narrowing.  Iterate the cycle head and
-its body components (`cycle->getWTOComponents()`, `handleICFGNode(node)`) until
-the cycle-head state stops changing.  After a few precise iterations
-(`Options::WidenDelay()`) **widen** the head state to guarantee termination on
-loops such as `for (i = 0; i < 10000; ++i)`, then switch to **narrowing** to
-recover useful bounds.  Add a hard iteration cap so a buggy implementation fails
-predictably instead of hanging.
+`handleICFGCycle` drives a **WTO cycle** to a fixpoint using widening and
+narrowing.  A WTO (weak topological order) cycle is a strongly-connected region
+of the ICFG with a single **head**; it covers two kinds of program structure that
+look different in the source but are identical to the analysis:
 
-Because a recursive function's entry is itself a WTO cycle head (its call
-back-edge is part of the interprocedural WTO), **the same routine handles both
-loops and recursion** — you do not write separate code for recursion.
+1. **Loops** — the loop head and its body, joined by the loop back-edge.
+2. **Recursion** — a recursive function whose entry is reached again through its
+   own call/return back-edge.  The driver builds an **interprocedural** WTO, so
+   that back-edge is part of the cycle and the recursive function entry becomes a
+   cycle head, exactly like a loop head.
+
+Because both reduce to "a cycle head plus body components," **one routine handles
+both — you do not write separate code for recursion.**  The shared algorithm:
+
+- Iterate the cycle head and its body components (`cycle->getWTOComponents()`,
+  `handleICFGNode(node)`) until the cycle-head state stops changing.
+- After a few precise iterations (`Options::WidenDelay()`) **widen** the
+  cycle-head state to force termination, then switch to **narrowing** to recover
+  useful bounds.
+- Add a hard iteration cap so a buggy implementation fails predictably instead of
+  hanging.
+
+The widening/narrowing is what makes both terminate with usable bounds:
+
+- A **loop** such as `for (i = 0; i < 10000; ++i)` would otherwise need 10000
+  iterations to reach a fixpoint; widening jumps `i` to `[0, +inf]`, then the
+  loop guard narrows it back to `[0, 10000]`.
+- A **recursion** such as `int sum(int n){ return n <= 0 ? 0 : n + sum(n-1); }`
+  re-enters `sum` along the back-edge with a changing argument interval each time;
+  widening over those re-entries reaches a fixpoint for the argument and return
+  intervals instead of unrolling the call depth.  The non-recursive **base case**
+  (`n <= 0`) is the branch that lets the cycle stabilise — getting §2.2 right is
+  what stops the recursive arm from being explored forever.
+
+> Both behave the same way to the analysis, but think about them separately when
+> debugging: a loop that never terminates usually means widening is not applied,
+> while a recursion that never terminates usually means the base-case branch was
+> not refined to be feasible (so the recursive call edge is always taken).
 
 ### 2.4 External-API value summaries
 
