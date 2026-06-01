@@ -54,7 +54,20 @@ reporting, and JSON output are already provided in `Assignment_3_Helper.*`.
 The work is grouped into six capability areas.  The first four are the
 *analysis-engine* upgrades — they build the abstract state, the loop/recursion
 fixpoint, the branch reasoning, and the external-API models that everything else
-depends on.  The last two are the *bug checkers* that consume that engine.
+depends on.  The last two are the *bug checkers* that consume that engine.  Build
+and debug them in this order — each step makes the next testable — and use the
+**Dry run** cases to check your work on that area in isolation:
+
+|#|Capability area|What you build|Dry run|
+|-|-|-|-|
+|1|SVF statement transfer functions|The abstract-state layer (copy/cast, binary, store, load, gep, phi).| |
+|2|Branch refinement|Narrow the state along comparison/switch edges; prune infeasible branches.| |
+|3|Cycle + recursion fixpoint|Widening/narrowing so loops **and** recursion terminate with useful bounds.| |
+|4|External-API value summaries|Models for the memory/string library calls (`memcpy`, `strcpy`, …).| |
+|5|Buffer-overflow checker|Report out-of-bounds accesses at the real access site.| |
+|6|Null-pointer-dereference checker|Report dereferences of possibly-null pointers at the real site.| |
+
+Each area maps to the following methods of class `AbstractExecution`:
 
 |#|Method|Description|
 |-|-|-|
@@ -81,15 +94,6 @@ or
 The autograder scores **end-to-end behaviour on the case suite** (true positives,
 false positives, time, and coverage per case) rather than awarding isolated
 points per method, so the analysis and the checkers must work *together*.
-
-A good build/debug order — each step makes the next testable — is:
-
-1. SVF statement transfer functions (the abstract-state layer)
-2. Branch refinement (precision of every downstream check)
-3. Cycle + recursion fixpoint (termination + loop bounds)
-4. External-API value summaries (memory/string library calls)
-5. Buffer-overflow checker
-6. Null-pointer-dereference checker
 
 ### 2.0 Abstract-state API quick reference
 
