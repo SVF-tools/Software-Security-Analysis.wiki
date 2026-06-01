@@ -44,25 +44,61 @@ Make sure your IDE/debug configuration runs the `ass3` target before coding. See
 
 ## 2. Assignment 3 task
 
-|Method|Description|
-|-|-|
-|`updateStateOnCopy`|Handle COPYStmt|
-|`updateStateOnStore`|Handle StoreStmt|
-|`updateStateOnLoad`|Handle LoadStmt|
-|`updateStateOnGep`|Handle GepStmt|
-|`updateStateOnBinary`|Handle BinaryStmt.|
-|`updateStateOnPhi`|Handle PhiStmt.|
-|`bufOverflowDetection`|Check buffer overflow at GepStmt.|
-|`handleICFGCycle`|Widening and narrowing for loops.|
-|`updateStateOnExtCall`|handle External APIs.|
+In this assignment you implement an **abstract executor** that analyses a program
+over the interval + address-set abstract domain and finds two classes of
+memory-safety bugs: **buffer overflows** and **null-pointer dereferences**.  All
+the code you write lives in **`Assignment_3.cpp`** / **`Assignment_3.py`**; the
+driver, weak-topological-order (WTO) construction, checkpoint-stub handling,
+reporting, and JSON output are already provided in `Assignment_3_Helper.*`.
 
-1. Implement the above methods of class `AbstractExecution` in [`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp) or [`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py)
+The work is grouped into six capability areas.  The first four are the
+*analysis-engine* upgrades — they build the abstract state, the loop/recursion
+fixpoint, the branch reasoning, and the external-API models that everything else
+depends on.  The last two are the *bug checkers* that consume that engine.
+
+|#|Method|Description|
+|-|-|-|
+|1|`updateStateOnCopy`|Transfer function for `CopyStmt` (assignment + casts).|
+|1|`updateStateOnBinary`|Transfer function for `BinaryOPStmt` over intervals.|
+|1|`updateStateOnStore`|Transfer function for `StoreStmt` (write through a pointer).|
+|1|`updateStateOnLoad`|Transfer function for `LoadStmt` (read through a pointer).|
+|1|`updateStateOnGep`|Transfer function for `GepStmt` (pointer + offset).|
+|1|`updateStateOnPhi`|Transfer function for `PhiStmt` (join feasible predecessors).|
+|2|`isCmpBranchFeasible`|Refine the state along a comparison-controlled branch edge.|
+|2|`isSwitchBranchFeasible`|Refine the state along a `switch` case edge.|
+|3|`handleICFGCycle`|Widening/narrowing fixpoint for loops **and** recursion.|
+|4|`getStrlen`|Abstract `strlen` over the heap (shared helper).|
+|4|`updateStateOnExtCall`|Value summaries for the memory/string external APIs.|
+|5|`canSafelyAccessMemory`|Decide whether a sized access stays in bounds.|
+|5|`bufOverflowDetection`|Report buffer overflows at the real access site.|
+|6|`canSafelyDerefPtr`|Decide whether a pointer may be null/invalid at a deref.|
+|6|`nullptrDerefDetection`|Report null-pointer dereferences at the real access site.|
+
+Implement the methods of class `AbstractExecution` in
+[`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp)
+or
+[`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py).
+The autograder scores **end-to-end behaviour on the case suite** (true positives,
+false positives, time, and coverage per case) rather than awarding isolated
+points per method, so the analysis and the checkers must work *together*.
+
+A good build/debug order — each step makes the next testable — is:
+
+1. SVF statement transfer functions (the abstract-state layer)
+2. Branch refinement (precision of every downstream check)
+3. Cycle + recursion fixpoint (termination + loop bounds)
+4. External-API value summaries (memory/string library calls)
+5. Buffer-overflow checker
+6. Null-pointer-dereference checker
 
 ### 2.0 Abstract-state API quick reference
 
 Assignment-3 uses the current SVF abstract-interpretation API:
 
 - `getAbsStateFromTrace(node)` returns the per-node `AbstractState`.
+- An `AbstractState` `as` maps each variable to an abstract value that is either
+  an `IntervalValue` (numbers) or an `AddressValue` (a set of memory addresses);
+  `as[var]` reads/writes it.
 - C++ uses `svfStateMgr->...` for sparse-aware GEP/load/store helpers.
 - Python uses `self.svf_state_mgr...` for the same helpers.
 
@@ -73,85 +109,172 @@ Assignment-3 uses the current SVF abstract-interpretation API:
 |Compute GEP element index|`svfStateMgr->getGepElementIndex(gep)`|`self.svf_state_mgr.getGepElementIndex(gep)`|
 |Compute GEP byte offset|`svfStateMgr->getGepByteOffset(gep)`|`self.svf_state_mgr.getGepByteOffset(gep)`|
 |Compute GEP object addresses|`svfStateMgr->getGepObjAddrs(SVFUtil::cast<ValVar>(gep->getRHSVar()), offset)`|`self.svf_state_mgr.getGepObjAddrs(gep.getRHSVar(), offset)`|
+|Base-object byte size|`svfir->getBaseObject(objId)->getByteSizeOfObj()`|`self.svfir.getBaseObject(obj_id).getByteSizeOfObj()`|
 |Copy bytes for assignment external APIs|`utils->handleMemcpy(dst, src, len, start_idx, extCallNode)`|`self.buf_overflow_helper.handleMemcpy(abstract_state, dst, src, len, start_idx)`|
 
+### 2.1 SVF statement transfer functions
 
-### 2.1 Implementing `updateState`
+These six functions form the core abstract-state layer; implement them before
+the branch, loop, or bug logic is expected to work.  Each takes one statement and
+updates the `AbstractState` returned by `getAbsStateFromTrace`.
 
-The `updateStateOnStore` function should store the RHS value at the memory address corresponding to the LHS pointer in the `AbstractState` returned by `getAbsStateFromTrace`. Note that the RHS variable can be either `IntervalValue` or `AddressValue`. Use `svfStateMgr` / `self.svf_state_mgr` for the actual memory update.
+- **`updateStateOnCopy`** — `lhs = rhs`, possibly with a cast.  A plain copy
+  preserves the abstract value; casts reshape it.  Handle the integer/pointer
+  casts `ZEXT`, `SEXT`, `TRUNC`, `BITCAST`, `INTTOPTR`, and `PTRTOINT`
+  deliberately (e.g. zero-extending a byte must keep an *unsigned* value, and
+  `INTTOPTR` of `0` must become the null address).  See `CopyStmt::getCopyKind()`.
+- **`updateStateOnBinary`** — `lhs = op0 <binop> op1` over the interval domain.
+  Find the opcodes in `class BinaryOPStmt::OpCode` (in
+  `SVF/svf/include/SVFIR/SVFStatements.h`); cover arithmetic, division,
+  remainder, bitwise, and shift operators.  You may assume signed, integer-
+  overflow-free arithmetic.
+- **`updateStateOnStore`** — `*lhs = rhs`.  Write the RHS abstract value (which
+  may be an interval *or* an address) through **every feasible address** of the
+  LHS pointer, via `svfStateMgr->storeValue`.
+- **`updateStateOnLoad`** — `lhs = *rhs`.  **Join** the values held at every
+  feasible address of the RHS pointer, via `svfStateMgr->loadValue`.
+- **`updateStateOnGep`** — `lhs = gep rhs, offset`.  Derive the offset addresses
+  from the base pointer using `getGepElementIndex` and `getGepObjAddrs`.
+- **`updateStateOnPhi`** — `lhs = phi(op_i)`.  Join only the values arriving along
+  **feasible** incoming edges (reuse `isBranchFeasible` for conditional intra
+  edges, so an infeasible branch does not pollute the merge).
 
-The `updateStateOnGep` function aims to compute the virtual address by adding an offset to the base pointer and then store the updated address value in the LHS variable of the current `AbstractState`.
+### 2.2 Branch refinement
 
-The `updateStateOnCopy` function should copy the RHS value to the LHS value in the current `AbstractState`.
+`mergeStatesFromPredecessors()` (provided in `Assignment_3_Helper.*`) calls
+`isBranchFeasible()` for every conditional intra-procedural edge, which dispatches
+to the two functions you implement here.  For each taken edge you must
+**(a)** decide whether the branch is feasible given the abstract state, and
+**(b)** *refine* the state along that edge so the successor sees the narrower
+value.  Returning `true` without refinement is sound but imprecise — it will
+fail `safe-overflow` / `safe-nullptr` cases and weaken assertions.
 
-The `updateStateOnBinary` function should perform the binary operation specified by the `BinaryStmt` and store the result in the LHS value in the current `AbstractState`.
+- **`isCmpBranchFeasible`** — a comparison-controlled branch.  Refine the compared
+  variable by meeting it with the half-line implied by the predicate and the
+  taken successor.  Handle: *variable-vs-constant*; *constant-vs-variable* (swap
+  the operands and reverse the predicate); the **false edge** (reverse the
+  predicate); refining the **memory cell behind a loaded value**, so a later load
+  sees the bound; and **pointer-vs-null** narrowing (`p == 0` makes `p` null on
+  one arm and non-null on the other — this is what makes the null checker
+  precise).  Return `false` when the comparison result is incompatible with the
+  taken successor.
+- **`isSwitchBranchFeasible`** — a `switch` edge.  Meet the switch condition with
+  the selected case value (and the cell it was loaded from), and return `false`
+  when that case value is unreachable from the condition's interval.
 
-The `updateStateOnLoad` function should load the value from the memory address corresponding to the RHS pointer and store it in the LHS value in the current `AbstractState`. Use `svfStateMgr` / `self.svf_state_mgr` for the load.
+> Branch refinement sets the **precision ceiling of both checkers at once**.
+> Under-refining produces false positives on the `safe-*` cases; over-pruning a
+> feasible edge silently drops a real bug on the `bug-*` cases.  Only treat an
+> edge as infeasible when the refined interval is genuinely empty.
 
-The `updateStateOnPhi` function should merge the values from the predecessor blocks and store the merged value in the LHS value in the current `AbstractState`.
+### 2.3 Cycle and recursion fixpoint
 
-### 2.2 Implementing `handleCycleWTO`
-The handleCycleWTO function needs to include widening and narrowing logic. This will enable the function to handle loop bounds efficiently (e.g., `for i = 0; i < 10000; ++i`), allowing it to exit the loop after several iterations and determine the correct value of `i`.
+`handleICFGCycle` drives a WTO cycle — a loop head, **or a recursive function
+entry** — to a fixpoint using widening and narrowing.  Iterate the cycle head and
+its body components (`cycle->getWTOComponents()`, `handleICFGNode(node)`) until
+the cycle-head state stops changing.  After a few precise iterations
+(`Options::WidenDelay()`) **widen** the head state to guarantee termination on
+loops such as `for (i = 0; i < 10000; ++i)`, then switch to **narrowing** to
+recover useful bounds.  Add a hard iteration cap so a buggy implementation fails
+predictably instead of hanging.
 
-### 2.3 Implementing `bufOverflowDetection`
-This function takes an `SVFStmt` as input. If the statement is a `GepStmt`, it indicates an attempt to access an offset of a pointer or array. An overflow checking is needed to make sure the access offset is smaller than the size of the underlying object.
+Because a recursive function's entry is itself a WTO cycle head (its call
+back-edge is part of the interprocedural WTO), **the same routine handles both
+loops and recursion** — you do not write separate code for recursion.
 
-The provided framework already includes the following steps:
+### 2.4 External-API value summaries
 
-1. Identifying if the statement is a `GepStmt`.
-2. Using the `updateGepObjOffsetFromBase` function to update the offsets for the GEP objects.
+`handleCallSite()` routes **every** external call through `updateStateOnExtCall`.
+The bodies of library functions are invisible to the analysis, so you provide a
+**summary**: a model of the call's effect on the abstract state.  Implement it as
+a single flat dispatcher on the callee name; defer anything you do not model to
+`utils->handleExtAPI(call)`.
 
-You need to complete the following tasks:
+Implement **`getStrlen`** first — it is shared (the buffer-overflow checker uses
+it too): find the backing object for the string pointer, scan from its base for
+the first `'\0'`, and return the length (or a conservative
+`[0, MaxFieldLimit]` when there is no terminator).
 
-1. **Check Object Sizes and Access Offsets**: After updating the offsets using `updateGepObjOffsetFromBase`, you need to check if the access offset exceeds the effective byte size of the object.
-2. **Report Buffer Overflow**: If an access offset is found to exceed the object's size, you should report a buffer overflow.
+Then model these families in **`updateStateOnExtCall`**:
 
-Specifically, in the `bufOverflowDetection` function, you need to:
+| Callee | Summary |
+|-|-|
+|`mem_insert` / `str_insert`|Overflow-check the destination, then copy bytes if safe.|
+|`memcpy` / `memmove`|Copy `arg2` bytes from `arg1` into `arg0`.|
+|`memset`|Fill `arg0` with `arg1` for `arg2` bytes.|
+|`strcpy` / `strncpy`|Copy `strlen(src)` (or `arg2`) bytes into `arg0`.|
+|`strcat` / `strncat`|Append after `strlen(dst)`.|
+|`strlen` / `wcslen`|Set the return value to `getStrlen(arg0)`.|
+|*default*|`utils->handleExtAPI(extCallNode)`.|
 
-- Retrieve the base address and size of the object.
-- Get the access offset.
-- Compare the access offset with the object's size. If the offset exceeds the size, report a buffer overflow.
+A summary has two jobs: **propagate values** (so a later read of the destination
+sees the copied data) and **expose the access length/pointer** so the bug
+checkers in §2.5–§2.6 can judge it.  The primitives you need are on
+`svfStateMgr`: `getAbsValue`, `getGepObjAddrs(ptr, IntervalValue(index))`, and
+per-address `as.load(addr)` / `as.store(addr, val)`.  For copy-like APIs you may
+use [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpydst-src-len-start_idx-extcallnode)
+(C++) / [`AbstractExecutionHelper.handleMemcpy`](AE-Python-APIs#abstractexecutionhelperhandlememcpyabstractstate-abstractstate-dst-svfvar-src-svfvar-len-intervalvalue-start_idx-int)
+(Python) to copy from `src` to `dst` once you have confirmed the write is in
+bounds.
 
-Ensure you use the provided tools and functions correctly to perform these checks and report any buffer overflows.
+### 2.5 Buffer-overflow detection
 
-It is important to note that a buffer overflow bug may occur during a `GepStmt`. For example:
-```
-int arr[5];
-arr[10] = 1;
-```
-A buffer overflow might also occur after multiple `GepStmt`s, such as:
-```
-int arr[5];
-int* ptr = arr + 3;
-ptr[4] = 1;
-```
-Therefore, each `GepStmt` must be checked to ensure that the RHS variable's effective length still supports the current offset. If a bug is detected, invoke `reportBufOverflow` to report a bug.
+This checker reports an out-of-bounds memory access. It is built from a shared
+helper plus the per-node checker; the checker must **find the bug at the real
+access site**, not rely on a checkpoint stub.
 
-### 2.4 Implementing `updateStateOnExtCall`
+- **`canSafelyAccessMemory(value, len, node)`** — return `false` iff an access of
+  `len` bytes starting at `value` can exceed its base object.  For each address
+  of `value`, look up the base-object byte size
+  (`svfir->getBaseObject(objId)->getByteSizeOfObj()`), add any `GepObjVar`
+  offset-from-base, and compare against the size.  An access is out of bounds
+  when `offset + len - 1 >= object_size` (past the end) or `offset < 0` (before
+  the start).  Skip null / black-hole addresses and non-constant-size objects
+  conservatively.
+- **`bufOverflowDetection(node)`** — inspect the node's own statements and report
+  on a detected overflow with `reportBufOverflow(node)`:
+  - **`GepStmt`** — record the GEP object's offset-from-base
+    (`updateGepObjOffsetFromBase` + `getGepByteOffset`); report when the access
+    offset is negative or reaches the object size.  A bug can appear at a single
+    GEP (`int arr[5]; arr[10] = 1;`) **or only after several GEPs**
+    (`int arr[5]; int* p = arr + 3; p[4] = 1;`), so every GEP must be checked
+    against its base object's remaining length.
+  - **`StoreStmt`** — the access width is `sizeof(stored value)`; reuse
+    `canSafelyAccessMemory` on the destination pointer (a wide store can cross
+    the end even when the base pointer is in bounds).
+  - **external-API call node** (`memcpy`/`memset`/`strcpy`/`strcat`/…) — compute
+    the written length and check `dst_start + len - 1` with
+    `canSafelyAccessMemory`.
 
-The `updateStateOnExtCall` function is responsible for handling external function calls within the abstract execution framework. This function ensures that operations involving external calls, such as buffer manipulations, are safely executed without causing buffer overflows. You will need to check and report buffer overflows, and update the abstract state if no buffer overflows are reported.
+> The `SAFE_BUFACCESS` / `UNSAFE_BUFACCESS` checkpoint stubs are handled for you
+> in `Assignment_3_Helper.*` and also call `canSafelyAccessMemory`, so getting
+> that helper right covers both the implicit detection and the stub checks.
 
-#### Key Responsibilities
+### 2.6 Null-pointer-dereference detection
 
-- **Memory Insertion (`mem_insert`)**: This function checks whether the buffer has sufficient space to accommodate the data being inserted at a specified position.
-  - **Check**: Ensure `sizeof(buffer) > position + data_size`.
-  - **Action**: If the check fails, invoke `reportBufOverflow` to report a potential buffer overflow.
+This checker reports a read or write through a pointer that may be null. As with
+buffer overflow, it pairs a shared helper with a per-node checker that finds the
+deref at the real site.
 
-- **String Insertion (`str_insert`)**: Similar to `mem_insert`, but involves inserting a string into a buffer.
-  - **Check**: Ensure `sizeof(buffer) > position + strlen(data)`.
-  - **Action**: If the check fails, invoke `reportBufOverflow`.
+- **`canSafelyDerefPtr(value, node)`** — return `false` iff `value` may be a null
+  (or freed/invalid) pointer about to be dereferenced.  Inspect the address set
+  of `value` and report unsafe when it contains the null address
+  (`AbstractState::isNullMem`) or freed memory.  For this to work, "null" must be
+  tracked as a real abstract value: a literal null and `inttoptr 0` become the
+  null address, and that value must survive copies, stores, loads, `phi`, and
+  `select` (so a pointer loaded back from memory still knows it might be null) —
+  which is exactly what §2.1 and §2.2 provide.
+- **`nullptrDerefDetection(node)`** — inspect the node's statements and call
+  `reportNullDeref(node)` on an unsafe dereference:
+  - **`LoadStmt`** — check the loaded-from pointer (`rhs`).
+  - **`StoreStmt`** — check the stored-to pointer (`lhs`).
+  - **`GepStmt`** — check the base pointer (`rhs`) for field access through null.
+  - **external-API call node** — check the pointer arguments the summary
+    dereferences (e.g. `memcpy`/`strcpy` args 0 and 1, `memset` arg 0).
 
-#### Implementation Details
-
-For each external call, the function retrieves the relevant arguments and performs the necessary checks, update abstract states for memory copy-like APIs via `handleMemcpy` if no buffer overflows are found:
-
-- **Buffer Size Retrieval**: For each buffer address, determine the object's byte size using `svfir->getBaseObject(objId)->getByteSizeOfObj()` in C++ or `self.svfir.getBaseObject(obj_id).getByteSizeOfObj()` in Python.
-- **Offset Calculation**: Calculate the access offset by adding the position and data size or string length.
-- **Overflow Detection**: Compare the calculated access offset with the buffer size. If the offset exceeds the size, report a buffer overflow using `reportBufOverflow`.
-- **Handle memory copy**: use [`handleMemcpy`](AE-CPP-APIs#absextapihandlememcpydst-src-len-start_idx-extcallnode) in C++ or [`AbstractExecutionHelper.handleMemcpy`](AE-Python-APIs#abstractexecutionhelperhandlememcpyabstractstate-abstractstate-dst-svfvar-src-svfvar-len-intervalvalue-start_idx-int) in Python to simulate copying from src to dst, with configurable memcpy length and destination starting position if no buffer overflows are reported.
-
-
-This function ensures robust handling of external calls, preventing unsafe memory operations that could lead to vulnerabilities.
+> The `SAFE_PTRDEREF` / `UNSAFE_PTRDEREF` checkpoint stubs are handled in
+> `Assignment_3_Helper.*` and reuse `canSafelyDerefPtr`, so a correct helper
+> covers both the implicit detection and the stub checks.
 
 ### Run Tests
 - For C++ implementation, please refer to [`this section`](Assignment-3-CPP#running-tests)
