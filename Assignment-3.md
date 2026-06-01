@@ -36,31 +36,92 @@ driver, weak-topological-order (WTO) construction, reporting, and output
 formatting are already provided in `Assignment_3_Helper.*`.
 
 The work is grouped into six capability areas. The first four build the analysis
-engine — the abstract state, the loop/recursion fixpoint, the branch reasoning,
-and the external-API models. The last two are the bug checkers that build on top
-of that engine. They are easiest to build and debug in this order, because each
-area makes the next one testable.
+**engine** — the abstract state, the branch reasoning, the loop/recursion
+fixpoint, and the external-API models. The last two are the **bug checkers** that
+sit on top of that engine. They are easiest to build and debug in this order,
+because each area makes the next one observable: until the engine tracks values
+with some precision, the checkers have nothing reliable to reason about.
 
-| # | Capability area | What you build |
-|-|-|-|
-| 1 | SVF statement transfer functions | The abstract-state layer: how individual statements update the per-variable interval / address-set state. |
-| 2 | Branch refinement | Narrow the state along branch edges and prune branches that cannot be taken. |
-| 3 | Cycle + recursion fixpoint | Make loops **and** recursion terminate with useful bounds. |
-| 4 | External-API value summaries | Model the effect of library calls whose bodies the analysis cannot see. |
-| 5 | Buffer-overflow checker | Decide whether a memory access can go out of bounds, and report it. |
-| 6 | Null-pointer-dereference checker | Decide whether a dereferenced pointer may be null, and report it. |
+The sections below describe **what each area is responsible for** — not how to
+implement it. The contract of each method, and the APIs you may call, are
+documented in the header comments above the method in `Assignment_3.cpp` /
+`Assignment_3.py` and in the [abstract-execution API reference](AE-APIs).
 
-Each area maps to a small number of methods of class `AbstractExecution` that you
-must complete:
+### 2.1 SVF statement transfer functions
 
-| # | Methods to implement |
-|-|-|
-| 1 | `updateStateOnCopy`, `updateStateOnBinary`, `updateStateOnStore`, `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnPhi` |
-| 2 | `isCmpBranchFeasible`, `isSwitchBranchFeasible` |
-| 3 | `handleICFGCycle` |
-| 4 | `getStrlen`, `updateStateOnExtCall` |
-| 5 | `canSafelyAccessMemory`, `bufOverflowDetection` |
-| 6 | `canSafelyDerefPtr`, `nullptrDerefDetection` |
+*Methods: `updateStateOnCopy`, `updateStateOnBinary`, `updateStateOnStore`,
+`updateStateOnLoad`, `updateStateOnGep`, `updateStateOnPhi`.*
+
+This is the foundation: the rules that say how a **single** program statement
+changes the abstract state. The abstract state maps every variable to an
+abstract value — an interval for a number, or a set of memory addresses for a
+pointer. Each statement kind (assignment and casts, arithmetic, writing through a
+pointer, reading through a pointer, pointer arithmetic, and merging values from
+different predecessors) needs a transfer function that updates that state
+soundly. Everything else in the assignment reads the state these functions
+produce, so imprecision here propagates everywhere.
+
+### 2.2 Branch refinement
+
+*Methods: `isCmpBranchFeasible`, `isSwitchBranchFeasible`.*
+
+A conditional carries information about each of its outgoing edges: on the taken
+edge of a comparison you know more about the compared value than you did before.
+This area is responsible for **using that information** — narrowing the state
+that flows into each successor, and recognising when an edge's condition can
+never hold so that branch is not explored. This is what keeps the analysis
+*precise*: too little refinement makes the checkers cry wolf on safe code; too
+aggressive pruning makes them miss real bugs. It is also what lets recursion
+terminate (see §2.3).
+
+### 2.3 Cycle and recursion fixpoint
+
+*Method: `handleICFGCycle`.*
+
+A loop body, or a recursive function reached again through its own call/return
+edge, forms a **cycle** in the control-flow graph. Re-analysing a cycle naively
+may never settle — a counter that keeps growing, a recursion that keeps
+re-entering. This area is responsible for driving such a cycle to a **fixpoint**
+that terminates while still yielding useful bounds. The driver already builds the
+cycles (including across recursive calls) and hands them to you; loops and
+recursion look the same at this level, so **one routine handles both** — you do
+not write separate recursion code.
+
+### 2.4 External-API value summaries
+
+*Methods: `getStrlen`, `updateStateOnExtCall`.*
+
+Real programs call library functions — the memory and string family
+(`memcpy`, `memset`, `strcpy`, `strlen`, and friends) — whose bodies the analysis
+never sees. For each such call this area provides a **summary**: a model of the
+call's effect on the abstract state. A summary has two jobs — propagate values
+(so a later read of the destination sees what was written) and expose the access
+length and pointers, so the bug checkers in §2.5–§2.6 can judge whether the call
+is safe. Calls you do not model are deferred to a provided fallback.
+
+### 2.5 Buffer-overflow checker
+
+*Methods: `canSafelyAccessMemory`, `bufOverflowDetection`.*
+
+The first bug checker. Its job is to decide, from the abstract state, whether a
+memory access can reach **outside the bounds of the object it belongs to** —
+past the end of an array, or before its start — and to report it at the real
+access site. This builds directly on the engine: it needs the object a pointer
+refers to, how far into that object the access lands, and how many bytes it
+touches — all of which the transfer functions, branch refinement, and API
+summaries above are responsible for producing.
+
+### 2.6 Null-pointer-dereference checker
+
+*Methods: `canSafelyDerefPtr`, `nullptrDerefDetection`.*
+
+The second bug checker. Its job is to decide whether a pointer that is about to
+be read or written **may be null** (or otherwise invalid), and to report it at
+the real dereference site. For this to work, "null" has to be tracked as a real
+abstract value that survives as it flows through the program — which is exactly
+what the engine in §2.1–§2.2 is responsible for. Like the overflow checker, it
+must fire on genuinely unsafe dereferences without flagging pointers that have
+been established as safe.
 
 The header comments above each method in `Assignment_3.cpp` / `Assignment_3.py`
 describe its contract. Read the surrounding `Assignment_3_Helper.*` code to see
