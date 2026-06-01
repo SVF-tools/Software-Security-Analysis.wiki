@@ -35,71 +35,51 @@ the code you write lives in **`Assignment_3.cpp`** / **`Assignment_3.py`**; the
 driver, weak-topological-order (WTO) construction, reporting, and output
 formatting are already provided in `Assignment_3_Helper.*`.
 
-The work is grouped into six capability areas. The first four build the analysis
-**engine** — the abstract state, the branch reasoning, the loop/recursion
-fixpoint, and the external-API models. The last two are the **bug checkers** that
-sit on top of that engine. They are easiest to build and debug in this order,
-because each area makes the next one observable: until the engine tracks values
-with some precision, the checkers have nothing reliable to reason about.
+The work falls into **three groups**. The first is the general analysis
+**engine** — the abstract state, the reasoning, and the library-call models that
+everything else relies on. The other two are the **bug checkers** that sit on top
+of it. Build them in that order: until the engine tracks values with some
+precision, the checkers have nothing reliable to reason about.
 
-The sections below describe **what each area is responsible for** — not how to
+The subsections below describe **what each part is responsible for** — not how to
 implement it. The contract of each method, and the APIs you may call, are
 documented in the header comments above the method in `Assignment_3.cpp` /
 `Assignment_3.py` and in the [abstract-execution API reference](AE-APIs).
 
-### 2.1 SVF statement transfer functions
+### 2.1 General analysis engine
 
-*Methods: `updateStateOnCopy`, `updateStateOnBinary`, `updateStateOnStore`,
-`updateStateOnLoad`, `updateStateOnGep`, `updateStateOnPhi`.*
+This is the core of the abstract executor: it walks the program over the
+interval + address-set domain and keeps, for every variable, an abstract value
+(an interval for a number, a set of memory addresses for a pointer). It has four
+responsibilities, each a small set of methods to complete:
 
-This is the foundation: the rules that say how a **single** program statement
-changes the abstract state. The abstract state maps every variable to an
-abstract value — an interval for a number, or a set of memory addresses for a
-pointer. Each statement kind (assignment and casts, arithmetic, writing through a
-pointer, reading through a pointer, pointer arithmetic, and merging values from
-different predecessors) needs a transfer function that updates that state
-soundly. Everything else in the assignment reads the state these functions
-produce, so imprecision here propagates everywhere.
+- **Statement transfer functions** — the rules for how a *single* statement
+  updates the abstract state: assignment and casts, arithmetic, writing and
+  reading through a pointer, pointer arithmetic, and merging values that arrive
+  from different predecessors. Everything downstream reads the state these
+  produce, so imprecision here propagates everywhere.
+  *(`updateStateOnCopy`, `updateStateOnBinary`, `updateStateOnStore`,
+  `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnPhi`.)*
+- **Branch refinement** — a condition tells you something about each of its
+  outgoing edges; this uses that to narrow the state flowing into each successor
+  and to drop edges whose condition can never hold. It sets the precision ceiling
+  of both checkers: too little refinement raises false alarms on safe code, too
+  aggressive pruning hides real bugs.
+  *(`isCmpBranchFeasible`, `isSwitchBranchFeasible`.)*
+- **Cycle and recursion fixpoint** — a loop body, or a recursive function
+  re-entered through its own call/return edge, forms a cycle; this drives such a
+  cycle to a fixpoint that *terminates* while still yielding useful bounds. The
+  driver builds the cycles for you, and loops and recursion are handled by the
+  same routine — you do not write separate recursion code.
+  *(`handleICFGCycle`.)*
+- **External-API value summaries** — library calls (the `memcpy` / `strcpy` /
+  `memset` / `strlen` family) have no body the analysis can see, so each needs a
+  *summary* of its effect: propagate the values it writes, and expose the
+  pointers and length it touches so the checkers below can judge it. Unmodelled
+  calls fall back to a provided default.
+  *(`getStrlen`, `updateStateOnExtCall`.)*
 
-### 2.2 Branch refinement
-
-*Methods: `isCmpBranchFeasible`, `isSwitchBranchFeasible`.*
-
-A conditional carries information about each of its outgoing edges: on the taken
-edge of a comparison you know more about the compared value than you did before.
-This area is responsible for **using that information** — narrowing the state
-that flows into each successor, and recognising when an edge's condition can
-never hold so that branch is not explored. This is what keeps the analysis
-*precise*: too little refinement makes the checkers cry wolf on safe code; too
-aggressive pruning makes them miss real bugs. It is also what lets recursion
-terminate (see §2.3).
-
-### 2.3 Cycle and recursion fixpoint
-
-*Method: `handleICFGCycle`.*
-
-A loop body, or a recursive function reached again through its own call/return
-edge, forms a **cycle** in the control-flow graph. Re-analysing a cycle naively
-may never settle — a counter that keeps growing, a recursion that keeps
-re-entering. This area is responsible for driving such a cycle to a **fixpoint**
-that terminates while still yielding useful bounds. The driver already builds the
-cycles (including across recursive calls) and hands them to you; loops and
-recursion look the same at this level, so **one routine handles both** — you do
-not write separate recursion code.
-
-### 2.4 External-API value summaries
-
-*Methods: `getStrlen`, `updateStateOnExtCall`.*
-
-Real programs call library functions — the memory and string family
-(`memcpy`, `memset`, `strcpy`, `strlen`, and friends) — whose bodies the analysis
-never sees. For each such call this area provides a **summary**: a model of the
-call's effect on the abstract state. A summary has two jobs — propagate values
-(so a later read of the destination sees what was written) and expose the access
-length and pointers, so the bug checkers in §2.5–§2.6 can judge whether the call
-is safe. Calls you do not model are deferred to a provided fallback.
-
-### 2.5 Buffer-overflow checker
+### 2.2 Buffer-overflow checker
 
 *Methods: `canSafelyAccessMemory`, `bufOverflowDetection`.*
 
@@ -108,10 +88,9 @@ memory access can reach **outside the bounds of the object it belongs to** —
 past the end of an array, or before its start — and to report it at the real
 access site. This builds directly on the engine: it needs the object a pointer
 refers to, how far into that object the access lands, and how many bytes it
-touches — all of which the transfer functions, branch refinement, and API
-summaries above are responsible for producing.
+touches — all of which §2.1 is responsible for producing.
 
-### 2.6 Null-pointer-dereference checker
+### 2.3 Null-pointer-dereference checker
 
 *Methods: `canSafelyDerefPtr`, `nullptrDerefDetection`.*
 
@@ -119,9 +98,9 @@ The second bug checker. Its job is to decide whether a pointer that is about to
 be read or written **may be null** (or otherwise invalid), and to report it at
 the real dereference site. For this to work, "null" has to be tracked as a real
 abstract value that survives as it flows through the program — which is exactly
-what the engine in §2.1–§2.2 is responsible for. Like the overflow checker, it
-must fire on genuinely unsafe dereferences without flagging pointers that have
-been established as safe.
+what the engine in §2.1 is responsible for. Like the overflow checker, it must
+fire on genuinely unsafe dereferences without flagging pointers that have been
+established as safe.
 
 The header comments above each method in `Assignment_3.cpp` / `Assignment_3.py`
 describe its contract. Read the surrounding `Assignment_3_Helper.*` code to see
