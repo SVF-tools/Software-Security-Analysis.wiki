@@ -58,30 +58,23 @@ responsibilities, each a small set of methods to complete:
   reading through a pointer, pointer arithmetic, and merging values that arrive
   from different predecessors. Everything downstream reads the state these
   produce, so imprecision here propagates everywhere.
-  *(`updateStateOnCopy`, `updateStateOnBinary`, `updateStateOnStore`,
-  `updateStateOnLoad`, `updateStateOnGep`, `updateStateOnPhi`.)*
 - **Branch refinement** — a condition tells you something about each of its
   outgoing edges; this uses that to narrow the state flowing into each successor
   and to drop edges whose condition can never hold. It sets the precision ceiling
   of both checkers: too little refinement raises false alarms on safe code, too
   aggressive pruning hides real bugs.
-  *(`isCmpBranchFeasible`, `isSwitchBranchFeasible`.)*
 - **Cycle and recursion fixpoint** — a loop body, or a recursive function
   re-entered through its own call/return edge, forms a cycle; this drives such a
   cycle to a fixpoint that *terminates* while still yielding useful bounds. The
   driver builds the cycles for you, and loops and recursion are handled by the
   same routine — you do not write separate recursion code.
-  *(`handleICFGCycle`.)*
 - **External-API value summaries** — library calls (the `memcpy` / `strcpy` /
   `memset` / `strlen` family) have no body the analysis can see, so each needs a
   *summary* of its effect: propagate the values it writes, and expose the
   pointers and length it touches so the checkers below can judge it. Unmodelled
   calls fall back to a provided default.
-  *(`getStrlen`, `updateStateOnExtCall`.)*
 
 ### 2.2 Buffer-overflow checker
-
-*Methods: `canSafelyAccessMemory`, `bufOverflowDetection`.*
 
 The first bug checker. Its job is to decide, from the abstract state, whether a
 memory access can reach **outside the bounds of the object it belongs to** —
@@ -91,8 +84,6 @@ refers to, how far into that object the access lands, and how many bytes it
 touches — all of which §2.1 is responsible for producing.
 
 ### 2.3 Null-pointer-dereference checker
-
-*Methods: `canSafelyDerefPtr`, `nullptrDerefDetection`.*
 
 The second bug checker. Its job is to decide whether a pointer that is about to
 be read or written **may be null** (or otherwise invalid), and to report it at
@@ -105,8 +96,7 @@ established as safe.
 The header comments above each method in `Assignment_3.cpp` / `Assignment_3.py`
 describe its contract. Read the surrounding `Assignment_3_Helper.*` code to see
 the APIs available to you, and consult the
-[abstract-execution API reference](AE-APIs) for the abstract-state, GEP, load and
-store helpers.
+[abstract-execution API reference](AE-APIs) for the available helpers.
 
 Implement the methods of class `AbstractExecution` in
 [`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp)
