@@ -2,10 +2,14 @@
 ```
 ../Assignment-3/
 |-- CPP
-|   |-- Assignment_3_Helper.cpp
-|   |-- Assignment_3_Helper.h
-|   |-- Assignment_3.cpp
-|   |-- Assignment_3.h
+|   |-- Assignment_3.cpp     # <-- the ONLY file you implement
+|   |-- Assignment_3.h       # umbrella header (pulls in the harness below)
+|   |-- Semantics.h          # the interface you implement (+ makeSemantics)
+|   |-- Env.h                # abstract environment: registers + memory cells (provided)
+|   |-- StateTable.h/.cpp    # per-node state store: read/write/load/store (provided)
+|   |-- MemLayout.h/.cpp     # GEP / alloca memory layout (provided)
+|   |-- FindingLog.h/.cpp    # findings + JSON report (provided)
+|   |-- Interpreter.h/.cpp   # the driver / fixpoint engine (provided)
 |   |-- CMakeLists.txt
 |   `-- test-ae.cpp
 |-- Python
@@ -32,8 +36,10 @@ In this assignment you implement an **abstract executor** that analyses a progra
 over the interval + address-set abstract domain and finds two classes of
 memory-safety bugs: **buffer overflows** and **null-pointer dereferences**. All
 the code you write lives in **`Assignment_3.cpp`** / **`Assignment_3.py`**; the
-driver, weak-topological-order (WTO) construction, reporting, and output
-formatting are already provided in `Assignment_3_Helper.*`.
+driver, weak-topological-order (WTO) construction, abstract environment,
+reporting, and output formatting are already provided by the harness (in C++:
+`Interpreter.*`, `Env.h`, `StateTable.*`, `MemLayout.*`, `FindingLog.*`; in
+Python: `Assignment_3_Helper.py`).
 
 The work falls into **three groups**. The first is the general analysis
 **engine** — the abstract state, the reasoning, and the library-call models that
@@ -71,8 +77,8 @@ responsibilities, each a small set of methods to complete:
 - **External-API value summaries** — library calls (the `memcpy` / `strcpy` /
   `memset` / `strlen` family) have no body the analysis can see, so each needs a
   *summary* of its effect: propagate the values it writes, and expose the
-  pointers and length it touches so the checkers below can judge it. Unmodelled
-  calls fall back to a provided default.
+  pointers and length it touches so the checkers below can judge it. Calls you
+  do not model are handled conservatively.
 
 ### 2.2 Buffer-overflow checker
 
@@ -93,15 +99,19 @@ what the engine in §2.1 is responsible for. Like the overflow checker, it must
 fire on genuinely unsafe dereferences without flagging pointers that have been
 established as safe.
 
-The header comments above each method in `Assignment_3.cpp` / `Assignment_3.py`
-describe its contract. Read the surrounding `Assignment_3_Helper.*` code to see
-the APIs available to you, and consult the
-[abstract-execution API reference](AE-APIs) for the available helpers.
+The header comments above each method describe its contract, and the
+[abstract-execution API reference](AE-APIs) lists the available helpers.
 
-Implement the methods of class `AbstractExecution` in
-[`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp)
-or
-[`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py).
+- **C++:** implement the `Semantics` interface declared in `Semantics.h` — its
+  methods plus the `makeSemantics` factory — in
+  [`Assignment_3.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/CPP/Assignment_3.cpp).
+  Reach program state only through the machine services the driver gives you
+  (`m.env(node)`, `m.states()`, `m.layout()`, `m.log()`, `m.step(node)`); the
+  harness headers (`Env.h`, `StateTable.h`, `MemLayout.h`, `FindingLog.h`,
+  `Interpreter.h`) document their exact API.
+- **Python:** implement the methods of class `AbstractExecution` in
+  [`Assignment_3.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-3/Python/Assignment_3.py);
+  the driver and helpers live in `Assignment_3_Helper.py`.
 
 ## 3. How your work is assessed
 
