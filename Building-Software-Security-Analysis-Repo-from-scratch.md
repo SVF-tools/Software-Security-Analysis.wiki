@@ -117,7 +117,7 @@ See the following table for running and debugging other executables in Labs and 
 |  Lab-Exercise-3  | "${workspaceFolder}/build/bin/lab3"      | "test1" |
 |  Assignment-1    | "${workspaceFolder}/build/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/pta/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/taint/test1.ll"|
 |  Assignment-2    | "${workspaceFolder}/build/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-|  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/ae/test1.ll" |
+|  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/stmt.ll" <br> "Assignment-3/Tests/buf_overflow.ll" <br> "Assignment-3/Tests/null_deref.ll" |
 
 
 Some resources on LLDB:
@@ -191,7 +191,7 @@ Use the following for `launch.json` for running and debugging
       // |  Lab-Exercise-3  | "${workspaceFolder}/build/bin/lab3"      | "test1" |
       // |  Assignment-1    | "${workspaceFolder}/build/bin/ass1"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
       // |  Assignment-2    | "${workspaceFolder}/build/bin/ass2"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-      // |  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/ae/test1.ll" |
+      // |  Assignment-3    | "${workspaceFolder}/build/bin/ass3"      | "Assignment-3/Tests/stmt.ll" <br> "Assignment-3/Tests/buf_overflow.ll" <br> "Assignment-3/Tests/null_deref.ll" |
       "program": "${workspaceFolder}/build/bin/hello",
       "args": [], // may input the test llvm bc file or other options and flags the program may use
       "cwd": "${workspaceFolder}",
