@@ -82,7 +82,7 @@ If SVF is not in the sibling directory `../SVF`, either edit `env.sh` or pass th
 
 Configure.  Use an out-of-source build directory so generated files do not pollute the repository checkout.
 ```
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 ```
 
 Build. (-j8 utilize multi-cores on your machine)
