@@ -47,7 +47,7 @@ To open and run the `GraphTraversal.ipynb` notebook, follow these steps:
 > pip install notebook
 > ```
 
-#### More information about Python
+## More information about Python
 
 - https://www.learnpython.org
 - https://www.w3schools.com/python/
