@@ -11,8 +11,6 @@
 ```
 
 ## 1. Get the latest Lab-Exercise-1 code template
-If you haven't already, `git clone https://github.com/SVF-tools/Software-Security-Analysis.git`
-
 #### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before coding.
 
 If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull` again. If you want to retrieve your code back, type `git stash pop`.
