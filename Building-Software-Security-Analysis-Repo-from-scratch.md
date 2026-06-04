@@ -65,7 +65,7 @@ git clone https://github.com/SVF-tools/Software-Security-Analysis
 cd Software-Security-Analysis
 ```
 
-Set `SVF_DIR` (the SVF source code directory you just built SVF), `LLVM_DIR` and `Z3_DIR` environmental variables so that you can build Software-Security-Analysis using SVF, LLVM and Z3 as libraries. Type the following:
+Set `SVF_DIR` (the SVF source code directory you just built SVF), `LLVM_DIR` and `Z3_DIR` environment variables so that you can build Software-Security-Analysis using SVF, LLVM and Z3 as libraries. Type the following:
 ```
 source env.sh
 ```
