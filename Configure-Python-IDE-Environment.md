@@ -67,7 +67,7 @@ The labs use [Jupyter Notebook](https://jupyter.org/), which displays code and o
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter1.png|width=600px]]
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-interpreter2.png|width=600px]]
 
-- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [test.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/test.py) in `${workspaceFolder}/python/Assignment-1/Python` folder.
+- Software-Security-Analysis has prepared configurations in [`launch.json`](../blob/main/.vscode/launch.json) in `.vscode` folder to debug [test.py](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/test.py) in `${workspaceFolder}/Assignment-1/Python` folder.
 
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-VSCode-Debug.png|width=600px]]
@@ -78,9 +78,9 @@ When working on different labs/assignments, change the `"program"` and `"args"` 
 
 | Lab/Assignment    | "program"  | "args"  |
 | -------- | ------- | ------- |
-|  Assignment-1    | "${workspaceFolder}/python/Assignment-1/Python/Main.py"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" |
-|  Assignment-2    | "${workspaceFolder}/python/Assignment-2/Python/Main.py"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-|  Assignment-3    | "${workspaceFolder}/python/Assignment-3/Python/Main.py"      | "Assignment-3/Tests/ae/test1.ll" |
+|  Assignment-1    | "${workspaceFolder}/Assignment-1/Python/test.py"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/pta/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/taint/test1.ll" |
+|  Assignment-2    | "${workspaceFolder}/Assignment-2/Python/test-sse.py"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
+|  Assignment-3    | "${workspaceFolder}/Assignment-3/Python/test-ae.py"      | "Assignment-3/Tests/stmt.ll" <br> "Assignment-3/Tests/buf_overflow.ll" <br> "Assignment-3/Tests/null_deref.ll" |
 
 # 3. Run with PyCharm
 
