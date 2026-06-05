@@ -159,7 +159,7 @@ The following is the default content.
       "type": "shell",
       // We assume that SVF is installed under the same folder as Software-Security-Analysis 
       // You need to change LLVM_DIR, SVF_DIR and Z3_DIR to the correct paths if you installed SVF in a different location.
-      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSVF_DIR=../SVF -DLLVM_DIR=../SVF/llvm-21.1.0.obj -DZ3_DIR=../SVF/z3.obj && cmake --build build -j8",
+      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSVF_DIR=../SVF -DLLVM_DIR=../SVF/llvm-21.1.0.obj -DZ3_DIR=../SVF/z3.obj && cmake --build build -j8",
       "options": {
         "cwd": "${workspaceFolder}"
       },
