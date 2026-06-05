@@ -9,13 +9,13 @@ Use `Alt + F12` to open a terminal in VSCode and then type the below command lin
 | The entire Assignment-3 | `ctest -R ass3.*py `   |
 
 ### Upload
-- Upload `Assignment_3.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment.
+- Upload `Assignment_3.py` to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/96551) for your submission when you are finished with this assignment. **`Assignment_3.py` is the only file accepted — any other file under `Assignment-3/` will be ignored by the autograder**, so put every class and helper method you add inside `Assignment_3.py`.
 - You can also submit `Assignment_3.py` using `give`, you may find [[this guide|Uploading submissions using give]] helpful.
 
 **Your implementation will be evaluated against a set of internal tests; your mark is the fraction of them that your implementation passes.** Only a few small sample programs ship under `Assignment-3/Tests` so you can sanity-check your build; you are encouraged to write more test cases of your own to validate your implementation.
 
 
-#### *You will be working on `Assignment_3.py` only and there is **NO** need to modify other files under the Assignment-3 folder
+#### *You work in `Assignment_3.py` only — do **NOT** modify any other file under the Assignment-3 folder (the harness `AEHelper.py` / `AEReporter.py` and the test driver are not part of your submission and are replaced during marking).
 [SVF AE Python API](AE-Python-APIs) to help with your implementation.
 
 When implementing `handleICFGCycle`, remember that `self.post_abs_trace[node]` returns a reference to the C++ `AbstractState`. Use `.clone()` when saving a previous iteration state before mutating the trace.
