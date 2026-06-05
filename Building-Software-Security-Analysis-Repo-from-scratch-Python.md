@@ -14,7 +14,7 @@ Install CMake through your package manager. Some possibilities (these commands m
 $ sudo apt-get update
 $ sudo apt-get install -y \
       cmake git gcc g++ nodejs doxygen graphviz lcov libncurses5-dev libtinfo6 libzstd-dev \
-      libz-dev zip unzip wget curl xz-utils python3 python3-venv python3-dev
+      libz-dev zip unzip wget curl xz-utils python3 python3-venv python3-dev patchelf
 ```
 
 ### MacOS 
