@@ -2,14 +2,13 @@ These are instructions for building LLVM, SVF, and the assignments (Software-Sec
 
 ## 0 - Pre-requisites
 
-These instructions are for UNIX systems like Linux or macOS. Windows Subsystem for Linux might do as well.
+These instructions are for UNIX systems like Linux or macOS. WSL is confirmed to work as well.
 
 ## 1 - Install Packages
 
 ### Ubuntu/Debian
 
-Install CMake through your package manager. Some possibilities (these commands may require use of `sudo`):
-* Debian and Ubuntu based systems
+Install CMake and other dependencies using `apt`:
 ```
 $ sudo apt-get update
 $ sudo apt-get install -y \
@@ -18,13 +17,14 @@ $ sudo apt-get install -y \
 ```
 
 ### MacOS 
-* macOS using [Homebrew](https://brew.sh/). If you haven't installed Homebrew, run the following command in your terminal.
+
+Install dependencies on macOS using [Homebrew](https://brew.sh/). If you haven't installed Homebrew, run the following command in your terminal.
 
 ```angular2html
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-If Homebrew is installed, run the following commands in your terminal (cmake version >=3.23 is required).
+If Homebrew is installed, run the following commands in your terminal (`cmake` version `>=3.23` is required).
 ```
 $ brew install cmake git wget xz python
 ```
@@ -75,10 +75,9 @@ Congratulations! All built.
 
 ### Lab Exercise
 
-First install jupyter toolkit
+First install the Jupyter toolkit:
 ```
 python -m pip install jupyter notebook
-
 ```
 
 And then go to `Lab-Exercise-$i/Python` folder, `$i` can be 1, 2 or 3. Then you can see `*.ipynb` file. 
