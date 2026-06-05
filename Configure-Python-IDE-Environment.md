@@ -54,7 +54,13 @@ Search for `Python Debugger` and select Docker extension authored by Microsoft.
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Python-extension.png|width=600px]]
 
-The labs use [Jupyter Notebook](https://jupyter.org/), which displays code and output together. Search for `Jupyter` and install the extension pack authored by Microsoft:
+The labs use [Jupyter Notebook](https://jupyter.org/), which displays code and output together. First, install the `ipykernel` package from `pip`, using your command line of choice (this is required for the VS Code Jupyter extension to work properly):
+
+```
+pip install ipykernel
+```
+
+Search for `Jupyter` and install the extension pack authored by Microsoft:
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/jupyter-extension.png|width=600px]]
 
