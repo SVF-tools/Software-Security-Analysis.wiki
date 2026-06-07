@@ -186,8 +186,19 @@ will trip an assertion at the end of `analyse()`.
 - For Python implementation, please refer to [`this section`](Assignment-3-Python#running-tests)
 
 ### Upload Your Solution
-- For C++ implementation, please refer to [`this section`](Assignment-3-CPP#submitting-your-work)
-- For Python implementation, please refer to [`this section`](Assignment-3-Python#submitting-your-work)
+
+Submit with `give` on a CSE machine, from the directory containing your file(s). File names are exact and case-sensitive — do not rename, zip, or add other files.
+
+| Language | Command |
+|----------|---------|
+| **C++** | `give cs6131 ass3 Assignment_3.cpp Assignment_3.h` |
+| **Python** | `give cs6131 ass3 Assignment_3.py` |
+
+A successful submission reports `Your submission is ACCEPTED.`. For C++, both `Assignment_3.cpp` and `Assignment_3.h` are required — submitting the `.cpp` without its `.h` is rejected with `all accept groups fail`. You may resubmit any number of times before the deadline; only your **latest** accepted submission is marked. See [[Uploading submissions using give]] for details.
+
+Language-specific notes:
+- C++: [`submitting your work`](Assignment-3-CPP#upload)
+- Python: [`submitting your work`](Assignment-3-Python#upload)
 
 ## 4. Configuration and Debugging
 
