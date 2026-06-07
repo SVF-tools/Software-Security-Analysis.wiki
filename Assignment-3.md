@@ -2,8 +2,8 @@
 ```
 ../Assignment-3/
 |-- CPP
-|   |-- Assignment_3.h     # the student-facing AbstractExecution class
-|   |-- Assignment_3.cpp   # <-- the ONLY file you implement
+|   |-- Assignment_3.h     # <-- the file you implement and submit
+|   |-- Assignment_3.cpp   # <-- the file you implement and submit
 |   |-- AEHelper.cpp       # harness: WTO + stub / checkpoint dispatch +
 |   |                      #          abstract-state helpers + validator
 |   |-- AEReporter.h/.cpp  # harness: bug accumulation + JSON / coverage summary
@@ -33,8 +33,10 @@ Make sure your IDE/debug configuration runs the `ass3` target before coding. See
 
 In this assignment you implement an **abstract executor** that analyses a program
 over the interval + address-set abstract domain and finds two classes of
-memory-safety bugs: **buffer overflows** and **null-pointer dereferences**. All
-the code you write lives in **`Assignment_3.cpp`** / **`Assignment_3.py`**.
+memory-safety bugs: **buffer overflows** and **null-pointer dereferences**. 
+
+- For the C++ implementation, you need to complete your assignment in two files, **`Assignment_3.h`** and **`Assignment_3.cpp`**, and submit both files via `WebCMS` or `give`.
+- For the Python implementation, you need to complete your assignment in **`Assignment_3.py`** and submit that file.
 
 The harness is split into two side files that you should treat as read-only:
 
