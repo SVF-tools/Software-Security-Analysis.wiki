@@ -1,8 +1,8 @@
 ## Static Analysis Course Outline
 |#|Slides|Reading Material|Lab Exercise|Assignment|
 |-|------|---------------------|---------------------|--------|
-|1| Lecture: [Course Overview and Introduction]() <br>Lab: [Programming Practices, Graph Algorithms, Vulnerability]() | [Configure IDE](Configure-IDE)| [Lab-Exercise-1](Lab-Exercise-1) | | |
-|2| Lecture: [LLVM, SVFIR and Control-Flow]() <br> Lab: [Code Graphs, Control-Flow Reachability]()  | [LLVM-IR](https://godbolt.org/z/sra58dhbG) [SVF-IR](SVFIR) <br> [SVF APIs](SVF-API)   |  | [Assignment-1](Assignment-1) | |
+|1| Lecture: [Course Overview and Introduction](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.intro.pdf) <br>Lab: [Programming Practices, Graph Algorithms, Vulnerability](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/1.lab-cpp.pdf) | [Configure IDE](Configure-IDE)| [Lab-Exercise-1](Lab-Exercise-1) | | |
+|2| Lecture: [LLVM, SVFIR and Control-Flow](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/2.SVFIR-control-flow.pdf) <br> Lab: [Control-Flow Graph](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/2.lab-control-flow.pdf) and [Constraint Graph](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/2.lab-ander.pdf)  | [LLVM-IR](https://godbolt.org/z/sra58dhbG) [SVF-IR](SVFIR) <br> [SVF APIs](SVF-API)   |  | [Assignment-1](Assignment-1) | |
 |3| Lecture: [Data-Flow and Taint Analysis]()<br>Lab: [Information Flow Tracking]() |  | | |
 |4| Lecture: [Code Verification and Theorem Prover]() <br> Lab: [z3 theorem prover]() | [Z3 Constraints](https://jfmc.github.io/z3-play)| [Lab-Exercise-2](Lab-Exercise-2)| |
 |5| Lecture: [Code Verification Using Symbolic Execution]() <br> Lab: [Manual Assertion-based Verification using Z3]()| [SVF Z3 APIs](SVF-Z3-API)| | [Assignment-2](Assignment-2)|
