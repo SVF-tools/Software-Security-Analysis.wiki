@@ -64,3 +64,28 @@ For Python, please refer to [this section](Lab-Exercise-1-Python).
 For C++, please refer to [this section](Lab-Exercise-1-CPP#more-information-about-c).
 
 For Python, please refer to [this section](Lab-Exercise-1-Python#more-information-about-python).
+
+## 5. Implementation hints
+
+* Points-to sets
+    * To read
+        * C++: `getPts`
+        * Python: `get_pts`
+    * To write
+        * C++: `unionPts`, `addPts`
+        * Python: `union_pts`, `add_pts`
+* Edges/instructions
+    * To read
+        * C++: `getOutEdges`, `getInEdges`
+        * Python: `get_out_edges`, `get_in_edges`
+    * To write
+        * C++: `addEdge`
+        * Python: `add_edge`
+* Worklist
+    * C++: `pushIntoWorklist`, `popFromWorklist`
+    * Python: `push_into_worklist`, `pop_from_worklist`
+* You are implementing this in `CGraph`; you have direct access to its fields
+* Some interfaces operate on node IDs (like the worklist methods) and some
+operate on pointers to node objects (like some of the points-to set methods)
+* Beware of unintentionally modifying references to data structures!
+* Adding to the worklist is conditional in the main loop, if you are adding to it unconditionally, you may be doing something wrong
