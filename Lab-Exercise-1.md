@@ -89,3 +89,4 @@ For Python, please refer to [this section](Lab-Exercise-1-Python#more-informatio
 operate on pointers to node objects (like some of the points-to set methods)
 * Beware of unintentionally modifying references to data structures!
 * Adding to the worklist is conditional in the main loop, if you are adding to it unconditionally, you may be doing something wrong
+* You may see some extra nodes and edges in the PAG vs. the initial constraint graph because the PAG includes constants (e.g., integers) which are not considered during points-to analysis.
