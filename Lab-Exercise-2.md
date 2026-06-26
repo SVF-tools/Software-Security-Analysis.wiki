@@ -26,10 +26,10 @@ For Python, please refer to [`this section`](Lab-Exercise-2-Python#11-launchjson
 
 
 ## 2. Lab-Exercise-2 task
-1. Implement methods `Z3ExampleMgr::test1()` through `Z3ExampleMgr::test10()` in class `Z3ExampleMgr` in [`Z3Examples.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Examples.cpp).
+1. Implement methods `Z3Examples::test1()` through `Z3Examples::test10()` in class `Z3Examples` in [`Z3Examples.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/Z3Examples.cpp).
 
 You can complete the implementation either:
-- In C++ by implementing the methods directly in `Z3ExampleMgr.cpp`, or
+- In C++ by implementing the methods directly in `Z3Examples.cpp`, or
 - In Python using Jupyter notebook, with each test in its own code cell in [`Z3Examples.ipynb`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/Python/Z3Examples.ipynb)
 
 The goal is to translate C code into Z3 logic expressions and solve them to prove assertions. Use the [SVF Z3Mgr API](https://github.com/SVF-tools/Teaching-Software-Verification/wiki/Z3-API) (or [Python-Z3-API](SVF-Python-Z3-API)) to help with your implementation.
@@ -53,11 +53,11 @@ For reference, we have provided implementations of `test0()` along with validati
 
 4. Run `ctest -R lab2 -VV` to execute the test suite and ensure all assertions in [`test.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Lab-Exercise-2/CPP/test.cpp) pass successfully.  
 If using Jupyter notebook, execute each code cell sequentially to validate your implementation.  
-5. Upload `Z3Example.cpp` (or `Z3Example.ipynb`) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/24T2/resources/98130) for your submission when you are finished with this lab. You can also use the `give` command (available on CSE servers), a guide can be found [[here|Uploading submissions using give]].
+5. Upload `Z3Examples.cpp` (or `Z3Examples.ipynb`) to UNSW [`WebCMS`](https://webcms3.cse.unsw.edu.au/COMP6131/26T2/resources/121563) for your submission when you are finished with this lab. You can also use the `give` command (available on CSE servers), a guide can be found [[here|Uploading submissions using give]].
 
 Your implementation will be evaluated against our internal tests. You will get the full marks if your code can pass them all.
 
-#### *You will be working on `Z3MgrExamples` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
+#### *You will be working on `Z3Examples` (or `test code cell`) only. There is **NO** need to modify other files under the Lab-Exercise-2 folder.
 
 ## 3. Debugging
 For C++, please refer to [`this section`](Lab-Exercise-2-CPP#debugging)
