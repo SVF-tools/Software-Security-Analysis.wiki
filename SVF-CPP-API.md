@@ -57,7 +57,7 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 |SVF::BVDataPTAImpl::mayAlias(NodeID ptr1, NodeID ptr2)| Returns true if two pointers may alias|
 |SVF::BVDataPTAImpl::alias(NodeID ptr1, NodeID ptr2)| Returns `AliasResult` enum value|
 
-The `AliasResult` enum is defined in SVF as follows:
+The `AliasResult` enum is defined in SVF as follows. `mayAlias` returns true if `AliasResult` is not `NoAlias`.
 ```cpp
 enum AliasResult
 {
