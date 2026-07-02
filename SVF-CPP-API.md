@@ -51,10 +51,21 @@ A [points-to set](https://github.com/SVF-tools/SVF/blob/master/svf/include/Memor
 |SVF::PointerAnalysis::dumpPts(NodeID ptr, PointsTo pts)| print out the points-to set of `ptr`|
 
 ## [Alias Relations]() 
-Two pointers (SVFVars) are aliases if their points-to sets share common object(s) determined by points-to analysis (e.g., AndersenPTA)
+Two pointers (SVFVars) are aliases if their points-to sets share common object(s) determined by points-to analysis (e.g., AndersenPTA).
 |Members|Meanings|
 |------|------------------------------------------|
-|SVF::BVDataPTAImpl::alias(NodeID ptr1, NodeID ptr2)| Return true if the two pointers `ptr1` and `ptr2` are aliases|
+|SVF::BVDataPTAImpl::alias(NodeID ptr1, NodeID ptr2)| Returns `AliasResult` enum value|
+
+The `AliasResult` enum is defined in SVF as follows:
+```cpp
+enum AliasResult
+{
+    NoAlias,
+    MayAlias,
+    MustAlias,
+    PartialAlias,
+};
+```
 
 
 ## [ConstraintGraph](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ConsG.h), [ConstraintNode](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ConsGNode.h) and [ConstraintEdge](https://github.com/SVF-tools/SVF/blob/master/svf/include/Graphs/ConsGEdge.h)
