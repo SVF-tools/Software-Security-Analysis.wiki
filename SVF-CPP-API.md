@@ -54,6 +54,7 @@ A [points-to set](https://github.com/SVF-tools/SVF/blob/master/svf/include/Memor
 Two pointers (SVFVars) are aliases if their points-to sets share common object(s) determined by points-to analysis (e.g., AndersenPTA).
 |Members|Meanings|
 |------|------------------------------------------|
+|SVF::BVDataPTAImpl::mayAlias(NodeID ptr1, NodeID ptr2)| Returns true if two pointers may alias|
 |SVF::BVDataPTAImpl::alias(NodeID ptr1, NodeID ptr2)| Returns `AliasResult` enum value|
 
 The `AliasResult` enum is defined in SVF as follows:
