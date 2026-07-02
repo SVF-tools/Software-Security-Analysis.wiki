@@ -378,8 +378,19 @@ Two pointers (SVFVars) are aliases if their points-to sets share common object(s
 
 | Python API | Description |
 |------------|-------------|
-| `alias(node1_id, node2_id)` | Returns true if the two pointers `node1_id` and `node2_id` are aliases |
+| `mayAlias(node1_id, node2_id)` | Returns true if the two pointers `node1_id` and `node2_id` are aliases |
+| `alias(node1_id, node2_id)` | Returns `AliasResult` enum value. |
 
+The `AliasResult` enum is defined in SVF as follows. `mayAlias` returns true if `AliasResult` is not `NoAlias`.
+```
+enum AliasResult
+{
+    NoAlias,   //0
+    MayAlias,  //1
+    MustAlias, //2
+    PartialAlias, //3
+};
+```
 
 ## `ConstraintGraph`, `ConstraintNode`, `ConstraintEdge`
 
