@@ -56,7 +56,7 @@ For reference, we have provided implementations of `test0()` along with validati
 
 ### 2.3 Z3 Expressions and SSA (Static Single Assignment) Form
 
-SVF IR and LLVM IR represent top-level variables in SSA form. In this lab, when translating high-level C code to Z3, you should follow the same idea where needed: each assignment to the same variable should be represented by a fresh SSA version, such as `x0`, `x1`, and `x2`. Each version captures the value of the variable after a particular assignment, and later uses should refer to the latest SSA version visible at that program point. If different program variables already have distinct names, no additional SSA versioning is needed for them.
+SVF IR and LLVM IR represent top-level variables in SSA form. In this lab, when translating high-level C code to Z3, you should follow the same idea where needed: each assignment to the same C variable `x` should be represented by a fresh SSA version, such as `x0`, `x1`, and `x2`. Each version captures the value of the variable after a particular assignment, and later uses should refer to the latest SSA version visible at that program point. If different program variables already have distinct names, no additional SSA versioning is needed for them.
 
 For example, without fresh SSA versions, different assignments to the same variable may be encoded as conflicting Z3 constraints, making the formula incorrectly unsatisfiable even though the original assertion is valid.
 
