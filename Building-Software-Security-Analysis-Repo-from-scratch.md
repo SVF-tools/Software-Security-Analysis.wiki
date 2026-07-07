@@ -38,7 +38,7 @@ cd SVF
 
 Build. This should take a few minutes.  The default build creates `Release-build` and downloads/builds the matching LLVM and Z3 dependencies under the SVF directory.
 ```
-bash build.sh
+bash build.sh debug
 ```
 
 The current SVF build uses LLVM `21.1.0`; after a successful build you should have these directories:
