@@ -44,12 +44,10 @@ bash build.sh
 The current SVF build uses LLVM `21.1.0`; after a successful build you should have these directories:
 
 ```
-SVF/Release-build
+SVF/Debug-build
 SVF/llvm-21.1.0.obj
 SVF/z3.obj
 ```
-
-If you want a debug SVF build as well, run `bash build.sh debug` instead and configure Software-Security-Analysis with `-DCMAKE_BUILD_TYPE=Debug`.
 
 Finally, **move up one level**.
 ```
