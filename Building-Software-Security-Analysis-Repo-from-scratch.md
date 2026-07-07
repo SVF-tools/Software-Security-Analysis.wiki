@@ -36,7 +36,7 @@ git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 ```
 
-Build. This should take a few minutes.  The default build creates `Release-build` and downloads/builds the matching LLVM and Z3 dependencies under the SVF directory.
+Build. This should take a few minutes. This creates `Debug-build` and downloads/builds the matching LLVM and Z3 dependencies under the SVF directory.
 ```
 bash build.sh debug
 ```
