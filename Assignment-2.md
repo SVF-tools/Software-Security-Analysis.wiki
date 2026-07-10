@@ -39,14 +39,30 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 
 |Method|Description|
 |-|-|
-|`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program. The method differs from Assignment-1 only in the first argument which is `ICFGEdge*` rather than `ICFGNode*`. Ensure the algorithm terminates on recursive programs. Recursion can be handled in two ways: either treat a call to an already active function as a recursive back edge and stop expanding it, or allow recursive calls to unfold up to a fixed bound (K). The first approach explores each recursive function at most once per DFS call chain, similar to loop handling in Assignment 1, while the second provides more path coverage but still guarantees termination. Non-recursive call chains should still be traversed context-sensitively without bounding.|
-|`SSE::collectAndTranslatePath`|Collect each program path from the entry to each assertion of the program. In this function, you will need to (1) add each `path` into the `paths` set, (2) call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path). |
-|`SSE::handleCall`|Translate callPE in a context-sensitive manner |
-|`SSE::handleRet`|Translate retPE  in a context-sensitive manner |
+|`SSE::reachability`|Control-flow reachability analysis starting from the entry (GlobalICFGNode) of the program. More [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-2/_edit#ssereachability)|
+|`SSE::collectAndTranslatePath`|Collect each program path from the entry to each assertion of the program. More [here](https://github.com/SVF-tools/Software-Security-Analysis/wiki/Assignment-2/_edit#ssecollectandtranslatepath)|
+|`SSE::handleCall`|Translate callPE in a context-sensitive manner|
+|`SSE::handleRet`|Translate retPE  in a context-sensitive manner|
 |`SSE::handleBranch`|Translate branch intraICFGEdge and evaluate the branch condition and return true if the branch evaluated is feasible, otherwise infeasible|
-|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt` into constraints |
+|`SSE::handleNonBranch`|Translate `AddrStmt`, `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `CmpStmt` into constraints|
 
-#### - Run Tests
+#### `SSE::reachability`
+
+The method differs from Assignment-1 only in the first argument which is `ICFGEdge*` rather than `ICFGNode*`. 
+
+Ensure the algorithm terminates on recursive programs. Recursion can be handled in two ways: either treat a call to an already active function as a recursive back edge and stop expanding it, or allow recursive calls to unfold up to a fixed bound (K). The first approach explores each recursive function at most once per DFS call chain, similar to loop handling in Assignment 1, while the second provides more path coverage but still guarantees termination.
+
+Non-recursive call chains should still be traversed context-sensitively without bounding.
+
+#### `SSE::collectAndTranslatePath`
+
+In this function, you will need to:
+1. add each `path` into the `paths` set, and
+2. call `translatePath` to convert each path into Z3 expressions.
+
+Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path).
+
+#### Run Tests
 For C++, you can refer to [`this section`](Assignment-2-CPP#run-tests)  
 For Python, you can refer to [`this section`](Assignment-2-Python#run-tests)
 
