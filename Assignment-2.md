@@ -57,10 +57,9 @@ Non-recursive call chains should still be traversed context-sensitively without 
 #### `SSE::collectAndTranslatePath`
 
 In this function, you will need to:
-1. add each `path` into the `paths` set, and
-2. call `translatePath` to convert each path into Z3 expressions.
-
-Note that `translatePath` returns true if the path is feasible, infeasible otherwise. (3) If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path).
+1. Add each `path` into the `paths` set
+2. call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise.
+3. If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path).
 
 #### Run Tests
 For C++, you can refer to [`this section`](Assignment-2-CPP#run-tests)  
