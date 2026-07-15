@@ -35,8 +35,13 @@
 |`callingCtx`| calling context (vector of call ICFGNode*) used for path translation only|
 |`callstack`| calling context (vector of call ICFGNode*) used for reachability analysis only|
 
+### Other functions
 
-### Z3 Python API Reference
+| Method/Field | Description |
+|--------|-------------|
+|`FunObjVar.postDominate(m: SVFBasicBlock, n: SVFBasicBlock)`|check if `m` postdominates `n`|
+
+## Z3 Python API Reference
 
 If you cannot find the following API, please install `python3 -m pip install z3-solver`
 
