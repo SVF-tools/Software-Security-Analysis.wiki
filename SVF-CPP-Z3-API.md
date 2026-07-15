@@ -59,7 +59,7 @@
 |SVF::CallCFGEdge::getCallPEs()| return all CallPEs at the call site (actual-to-formal arguments assignments)|
 |SVF::RetCFGEdge::getRetPE()| return the RetPE at the call site (return-to-receiving argument assignment). Note that it can be nullptr if the callee function returns void|
 
-### Z3 C++ API Reference
+## Z3 C++ API Reference
 
 #### 1️⃣ Creating Z3 Expressions
 
