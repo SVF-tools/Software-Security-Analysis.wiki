@@ -50,7 +50,7 @@ Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-
 
 The method differs from Assignment-1 only in the first argument which is `ICFGEdge*` rather than `ICFGNode*`. 
 
-Ensure the algorithm terminates on recursive programs. Recursion can be handled in two ways: either treat a call to an already active function as a recursive back edge and stop expanding it, or allow recursive calls to unfold up to a fixed bound (K). The first approach explores each recursive function at most once per DFS call chain, similar to loop handling in Assignment 1, while the second provides more path coverage but still guarantees termination. The first approach suffices for our internal marking.
+Ensure the algorithm terminates on recursive programs. Recursion can be handled in two ways: either treat a call to an already active function as a recursive back edge and stop expanding it, or allow recursive calls to unfold up to a fixed bound (K). The first approach explores each recursion at most once per DFS call chain, similar to loop handling in Assignment 1, while the second provides more path coverage but still guarantees termination. The first approach suffices for our internal marking.
 
 Non-recursive call chains should still be traversed context-sensitively without bounding.
 
