@@ -59,7 +59,7 @@ Non-recursive call chains should still be traversed context-sensitively without 
 In this function, you will need to:
 1. Add each `path` into the `paths` set
 2. Call `translatePath` to convert each path into Z3 expressions. Note that `translatePath` returns true if the path is feasible, infeasible otherwise.
-3. Each branch edge on a path must be evaluated to determine its feasibility. If a branch is infeasible, the translation can terminate early; otherwise, the corresponding branch condition should be added to the solver. During ICFG reachability analysis, remember to remove the branch-condition constraints from the solver when backtracking to explore another path.
+3. Each branch edge on a path must be evaluated to determine its feasibility. If a branch is infeasible, the translation can terminate early; otherwise, the corresponding branch condition should be added to the solver. During ICFG reachability analysis, remember to **remove the branch-condition constraints from the solver when backtracking** to explore another path.
 4. If a path is feasible, you will need to call `assertchecking` to verify the assertion (which is the last ICFGNode of this path).
 
 #### Run Tests
