@@ -8,7 +8,7 @@
 |5| Lecture: [Code Verification Using Symbolic Execution](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/5.sse-intra.pdf) <br> Lab: [Manual Assertion-based Verification using Z3](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/5.lab-sse.pdf)| [SVF Z3 APIs](SVF-Z3-API)| | [Assignment-2](Assignment-2)|
 |6| Study Break | |||
 |7| Lecture: [Automated Code Assertion Verification](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/6.sse-inter.pdf) <br>Lab: [Code Verification and Z3 Theorem Prover](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/6.lab-sse.pdf)||||
-|8| Lecture: [Abstract Interpretation Foundations]() <br>Lab: [Basic Concepts and Examples]() |  |[Lab-Exercise-3](Lab-Exercise-3)| |
+|8| Lecture: [Abstract Interpretation Foundations](https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/7.abs.pdf) <br>Lab: [Basic Concepts and Examples]() |  |[Lab-Exercise-3](Lab-Exercise-3)| |
 |9| Lecture: [Abstract Interpretation for Code Analysis and Verification]() <br>Lab: [Automated Abstract Interpretation]() | [SVF AE APIs](AE-APIs) | |[Assignment-3](Assignment-3) |
 |10| Lecture: [Bug Detection using Abstract Interpretation]() <br>Lab: [Implementation and testing]() |  | ||
 
