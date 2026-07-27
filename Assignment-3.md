@@ -33,7 +33,7 @@ Make sure your IDE/debug configuration runs the `ass3` target before coding. See
 
 In this assignment you implement an **abstract executor** that analyses a program
 over the interval + address-set abstract domain and finds two classes of
-memory-safety bugs: **buffer overflows** and **null-pointer dereferences**. 
+memory-safety bugs: buffer overflows and null-pointer dereferences (**You may add your own functions beyond those provided in the starter code**). 
 
 - For the C++ implementation, you need to complete your assignment in two files, **`Assignment_3.h`** and **`Assignment_3.cpp`**, and submit both files via `WebCMS` or `give`.
 - For the Python implementation, you need to complete your assignment in **`Assignment_3.py`** and submit that file.
