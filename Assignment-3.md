@@ -118,7 +118,7 @@ four responsibilities:
   effect: propagate the values it writes, and expose the pointers and length
   it touches so the checkers below can judge it. Calls you do not model are
   handled conservatively. *Typically lives inside `handleCallSite`.*
-- Any more algorithms/methods to reduce false alarms and increase the detection of true alarms.
+- Any more algorithms/methods to reduce false alarms and increase the detection of true alarms. You may wish to create your own test cases to validate the effectiveness of your implementation.
 
 ### 2.2 Buffer-overflow checker
 
