@@ -294,7 +294,7 @@ nodes and from the external-call path where appropriate.
   [Python domains](AE-Python-APIs#abstract-domains) and
   [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
 
-## 3. Marking levels
+## 3. How your work is assessed
 
 Assignment 3 is worth 100 points. Public examples are provided for
 development, but they are not the complete marking suite. Additional hidden
