@@ -20,14 +20,6 @@ Assignment-3/
 |   |-- CMakeLists.txt
 |   `-- test-ae.py
 `-- Tests/
-    |-- GRADING.md
-    |-- README.md
-    |-- buf_overflow.c
-    |-- buf_overflow.ll
-    |-- null_deref.c
-    |-- null_deref.ll
-    |-- stmt.c
-    |-- stmt.ll
     |-- level-1/
     `-- level-2/
 ```
@@ -46,7 +38,7 @@ Make sure your IDE/debug configuration runs the `ass3` target. See
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/Update.png|width=600px]]
 
-## 2. Assignment overview
+## 2. Assignment tasks
 
 Implement an abstract executor over SVF's interval and address-set domains.
 The executor must analyse interprocedural control flow, model relevant
@@ -58,40 +50,8 @@ external APIs, and detect buffer overflows and null-pointer dereferences.
 - Treat `AEState`, `AEHelper`, `AEReporter`, the test drivers, and CMake files
   as supplied infrastructure.
 
-### 2.1 General analysis engine
-
-The engine computes an `AEState` before and after each reachable ICFG node.
-It covers statement transfer, branch feasibility, loop/recursion fixpoints,
-and external-API value summaries.
-
-### 2.2 Buffer-overflow checker
-
-Use the computed state to decide whether a memory access may fall outside its
-base object's byte bounds, and report the real access site.
-
-### 2.3 Null-pointer-dereference checker
-
-Track null and invalid addresses as abstract values, detect unsafe
-dereferences, and avoid reporting pointers established as safe.
-
-## 3. Implementation model
-
-### 3.1 Assignment-owned state
-
-Assignment 3 owns its traces; it does not reuse SVF's
-`AbstractInterpretation` trace.
-
-- C++: `Map<const ICFGNode*, AEState> preAbsTrace` and `postAbsTrace`.
-- Python: `self.pre_abs_trace` and `self.post_abs_trace`, with `AEState`
-  values.
-- Use `getAEState(node)` to obtain a node's post-state.
-- Python snapshots must be cloned and wrapped explicitly:
-  `AEState(state.raw.clone())`.
-
-See [C++ state ownership](AE-CPP-APIs#state-ownership) and
-[Python state ownership](AE-Python-APIs#state-ownership).
-
-### 3.2 Driver entry points
+Tasks 1-4 form the general analysis engine. Tasks 5-6 are the two bug
+checkers built on top of that engine.
 
 The supplied `analyse()` method starts the analysis. You must complete these
 five driver entry points:
@@ -109,25 +69,7 @@ A typical design has `handleFunction` dispatch WTO components,
 Other decompositions are valid if every reachable node and checkpoint is
 handled.
 
-### 3.3 Task hooks
-
-The starter provides no-op hooks for the task-specific work. You may override
-these hooks or add equivalent helper functions with your own names:
-
-| Task | Starter hook |
-|---|---|
-| Statement transfer | `updateAbsState` |
-| Branch feasibility | `mergeStatesFromPredecessors` |
-| External summaries | `updateStateOnExtCall` |
-| Buffer-overflow checking | `bufOverflowDetection` |
-| Null-dereference checking | `nullptrDerefDetection` |
-
-Defining a hook is not enough: call it from the appropriate driver entry
-point.
-
-## 4. Implementation tasks
-
-### 4.1 Task 1: Statement transfer functions
+### 2.1 Task 1: Statement transfer functions
 
 **What to implement**
 
@@ -144,7 +86,7 @@ hook is `updateAbsState`.
 
 **Starter and helper functions**
 
-- Both languages: `getAEState` obtains the Assignment-owned post-state.
+- Both languages: `getAEState` obtains the current node's post-state.
 - C++: the `AbstractExecution` facade supplies `getAbsValue`,
   `updateAbsValue`, `loadValue`, `storeValue`, `getGepObjAddrs`,
   `getGepElementIndex`, `getGepByteOffset`, and
@@ -172,7 +114,7 @@ hook is `updateAbsState`.
   [Python statements](AE-Python-APIs#statement-and-icfg-queries), and
   [Python domains](AE-Python-APIs#abstract-domains).
 
-### 4.2 Task 2: Branch feasibility
+### 2.2 Task 2: Branch feasibility
 
 **What to implement**
 
@@ -210,7 +152,7 @@ Call it before executing the current node.
   [Python control-flow APIs](AE-Python-APIs#statement-and-icfg-queries) and
   [Python domains](AE-Python-APIs#abstract-domains).
 
-### 4.3 Task 3: Cycle and recursion fixpoint
+### 2.3 Task 3: Cycle and recursion fixpoint
 
 **What to implement**
 
@@ -243,7 +185,7 @@ Implement the traversal in `handleFunction` and the fixpoint in
   [Python state operations](AE-Python-APIs#aestate-quick-reference) and
   [Python WTO APIs](AE-Python-APIs#wto-calls-and-summaries).
 
-### 4.4 Task 4: External-API value summaries
+### 2.4 Task 4: External-API value summaries
 
 **What to implement**
 
@@ -283,7 +225,7 @@ The supplied task hook is `updateStateOnExtCall`; call it from
   [Python calls and summaries](AE-Python-APIs#wto-calls-and-summaries) and
   [Python state ownership](AE-Python-APIs#state-ownership).
 
-### 4.5 Task 5: Buffer-overflow checker
+### 2.5 Task 5: Buffer-overflow checker
 
 **What to implement**
 
@@ -317,7 +259,7 @@ nodes and from the external-call path where appropriate.
   methods. See
   [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
 
-### 4.6 Task 6: Null-pointer-dereference checker
+### 2.6 Task 6: Null-pointer-dereference checker
 
 **What to implement**
 
@@ -352,7 +294,7 @@ nodes and from the external-call path where appropriate.
   [Python domains](AE-Python-APIs#abstract-domains) and
   [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
 
-## 5. Marking levels
+## 3. Marking levels
 
 Assignment 3 is worth 100 points. Public examples are provided for
 development, but they are not the complete marking suite. Additional hidden
@@ -380,7 +322,7 @@ For the public case commands and expected results, see
 `Assignment-3/Tests/README.md` and `Assignment-3/Tests/GRADING.md` in the
 student repository.
 
-## 6. Run and submit
+## 4. Run and submit
 
 ### Run tests
 
@@ -407,7 +349,7 @@ Language-specific submission notes:
 - C++: [submitting your work](Assignment-3-CPP#upload)
 - Python: [submitting your work](Assignment-3-Python#upload)
 
-## 7. Configuration and debugging
+## 5. Configuration and debugging
 
 - C++: [configuration and debugging](Assignment-3-CPP#3-configuration--debugging)
 - Python: [configuration and debugging](Assignment-3-Python#3-configuration-and-debugging)
