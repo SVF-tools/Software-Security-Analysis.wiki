@@ -36,11 +36,11 @@
         as2[a] = IntervalValue(3, 10); // as2: a in [3, 10]
         AEState widenedState = as1.widening(as2); // widenedState: a in [1, +inf]
     }
-   
+
     ```
 
     **Input:** `state` (an AEState)
-    
+
     **Output:** Widened state (an AEState)
 
 -----
@@ -67,7 +67,7 @@
     ```
 
     **Input:** `varId` (a NodeID), `val` (an AbstractValue)
-    
+
     **Output:** Loaded value (an AbstractValue, can be Interval Value or Address Value)
 
 -----
@@ -93,7 +93,7 @@
     ```
 
     **Input:** None
-    
+
     **Output:** None (prints the abstract trace)
 
 ```
@@ -107,220 +107,253 @@ Var1(a)             :  Value: [1, 5]
 
 ## Assignment-3
 
-> **Naming note.** SVF master no longer exposes a separate `AbstractStateManager` / `AEState` class. The dense per-`ICFGNode` trace and the GEP / load / store / pointer helpers now live on `SVF::AbstractInterpretation` and are forwarded through methods on Assignment-3's `AbstractExecution` (its base class — call them as bare methods, e.g. `getGepByteOffset(gep)` or `loadValue(ptr, node)`).  The per-node `SVF::AbstractState` value object is still returned by `getAbsStateFromTrace(node)` and is what you call `widening` / `narrowing` / `joinWith` / `meetWith` on.
+This section matches the current Assignment-3 skeleton. The authoritative
+interfaces are in `Assignment-3/CPP/AEState.h`, `Assignment_3.h`,
+`AEHelper.cpp`, and `AEReporter.h`.
 
-The tables below list the SVF C++ APIs the Assignment-3 solution actually
-calls.  They are grouped by what they operate on (statements, abstract
-state, IR queries, harness facade) so you can scan them in the order you
-will use them while writing `Assignment_3.cpp`.
+### State ownership
 
-### SVF statement & ICFG queries
+Assignment 3 owns its abstract trace. It does not inherit from or delegate
+state storage to SVF's `AbstractInterpretation`.
 
-| API | Introduction |
+```cpp
+Map<const ICFGNode*, AEState> preAbsTrace;
+Map<const ICFGNode*, AEState> postAbsTrace;
+
+AEState& getAEState(const ICFGNode* node);
+```
+
+- Each map value is an `AEState`, not a raw `AbstractState`.
+- `getAEState(node)` returns the post-state and creates a default entry when
+  necessary.
+- `postAbsTrace` is a protected data member. It is indexed as
+  `postAbsTrace[node]`; it is not called as `postAbsTrace()`.
+- There is no `getAbsStateFromTrace()` API in Assignment 3.
+- `AEState` contains one `AbstractState`. Use `raw()` only when an SVF domain
+  operation specifically requires the underlying type.
+
+`AEState` and `AbstractState` both have value semantics in C++. Copying either
+one creates an independent state:
+
+```cpp
+AEState& current = getAEState(node);
+AEState snapshot = current;
+AbstractState rawSnapshot = current.raw();
+```
+
+### Feature-to-API map
+
+| Feature | Main APIs |
 |---|---|
-| `SVFUtil::isa<T>(node)` / `SVFUtil::dyn_cast<T>(stmt)` | Type-test / downcast for SVFStmt and ICFGNode subtypes. |
-| `stmt->getICFGNode()` | Containing ICFG node of a statement (use to look up the abstract state with `getAbsStateFromTrace`). |
-| `AssignStmt::getLHSVar()` / `getRHSVar()` | LHS / RHS `SVFVar*` of `CopyStmt`, `LoadStmt`, `StoreStmt`, `GepStmt`, `PhiStmt`, `SelectStmt`. |
-| `AssignStmt::getLHSVarID()` / `getRHSVarID()` | `NodeID` for the same operands; compare with `IRGraph::NullPtr` to detect null-pointer operands. |
-| `BinaryOPStmt::getOpcode()` | Returns the opcode (compare against `BinaryOPStmt::Add` / `Sub` / `Mul` / `UDiv` / `SDiv` / `URem` / `SRem` / `And` / `Or` / `Xor` / `Shl` / `LShr` / `AShr` / ...). |
-| `BinaryOPStmt::getOpVarID(index)` / `getResID()` | Operand and result `NodeID`s for binary operations. |
-| `CmpStmt::getOpVarID(index)` / `getResID()` / `getPredicate()` | Operands, result, and predicate enum (`CmpStmt::ICMP_EQ` / `ICMP_NE` / `ICMP_SLT` / ...). |
-| `SelectStmt::getTrueValue()` / `getFalseValue()` / `getCondition()` | Operands of a select instruction. |
-| `PhiStmt::getOpVarNum()` / `getOpVar(index)` / `getOpICFGNode(index)` | Number of incoming values, the value at `index`, and the predecessor ICFG node it came from. |
-| `CallPE::getResID()` / `getOpVarNum()` / `getOpVarID(index)` / `getOpCallICFGNode(index)` | `CallPE` is phi-like — the result is the formal parameter, each operand pairs an actual parameter with its call site. |
-| `RetPE::getLHSVarID()` / `getRHSVarID()` | Caller-side LHS and callee-side return-value variables for a return-edge statement. |
-| `AddrStmt::getLHSVarID()` / `getRHSVarID()` | LHS / RHS of an `addr` (alloca / global) statement. |
-| `GepStmt::isConstantOffset()` / `accumulateConstantByteOffset()` | Quickly classify and read constant byte offsets when the GEP is constant. |
-| `CallICFGNode::getCalledFunction()` / `getCaller()` / `getArgument(i)` / `arg_size()` / `getRetICFGNode()` | Static callee, caller `FunObjVar*`, ith argument `ValVar*`, argument count, matching return ICFG node. |
-| `RetICFGNode::getActualRet()` | The actual-return `SVFVar*` used to write nondeterministic return values to TOP. |
-| `IntraCFGEdge::getCondition()` / `getSuccessorCondValue()` | Branch condition and successor value used by `mergeStatesFromPredecessors` to filter infeasible edges. |
-| `ICFGNode::getInEdges()` / `getOutEdges()` / `getSVFStmts()` / `getId()` / `getFun()` / `toString()` | ICFG node iteration. |
-| `ICFG::getGlobalICFGNode()` / `getFunEntryICFGNode(fun)` | Get the global initialisation node, or a function's entry node. |
-| `SVFIR::getBaseObject(id)` / `getGNode(id)` / `getFunObjVar(name)` | Resolve `NodeID` → base object, `NodeID` → `SVFVar*`, function name → `FunObjVar*`. |
-| `BaseObjVar::isConstantByteSize()` / `getByteSizeOfObj()` / `isBlackHoleObj()` | Object metadata used by the buffer-overflow ground-truth and the checker. |
-| `GepObjVar::getConstantFieldIdx()` | Accumulated byte offset of a derived GEP object from its base. |
-| `IRGraph::NullPtr` | The dedicated null-pointer node — compare a `NodeID` against this to detect null operands. |
+| 1. Statement transfer | `SVFUtil::isa/dyn_cast/cast`, statement operand queries, `getAEState`, `AEState::operator[]`, value and memory helpers |
+| 2. Predecessor merge and branch refinement | `ICFGNode::getInEdges`, `ICFGEdge::getSrcNode`, `IntraCFGEdge::getCondition`, `getSuccessorCondValue`, `joinWith`, interval `meet_with` |
+| 3. Cycle and recursion fixpoint | `ICFGWTO`, `ICFGWTOComp`, `ICFGSingletonWTO`, `ICFGCycleWTO`, `Options::WidenDelay`, `widening`, `narrowing`, `ander->inSameCallGraphSCC` |
+| 4. External-API summaries | `CallICFGNode` queries, `SVFUtil::isExtCall`, `loadValue`, `storeValue`, GEP helpers |
+| 5. Buffer-overflow checker | `SVFIR::getBaseObject/getGNode`, `BaseObjVar` size metadata, `getGepByteOffset`, `reportBufOverflow` |
+| 6. Null-dereference checker | null and black-hole address predicates, `AEState::isFreedMem`, pointer operands, `reportNullDeref` |
 
-### Abstract values, intervals, addresses
+### `AEState` quick reference
 
-| API | Introduction |
+#### Construction and raw-state access
+
+| API | Meaning |
 |---|---|
-| `IntervalValue(lower, upper)` / `IntervalValue::top()` | Construct an interval / get the universal interval. |
-| `IntervalValue::lb()` / `ub()` / `is_numeral()` / `is_zero()` / `is_infinite()` / `isBottom()` / `equals(other)` | Bounds queries used by the transfer functions and the branch refinement. |
-| `IntervalValue::getIntNumeral()` / `BoundedInt::getIntNumeral()` | Concrete integer when the interval is a single value (or when reading a bound). |
-| `AbstractValue::getInterval()` / `getAddrs()` / `isInterval()` / `isAddr()` | Project an `AbstractValue` to its interval or address-set view. |
-| `AbstractValue::join_with(other)` / `meet_with(other)` / `equals(other)` | Lattice operations on `AbstractValue`. |
-| `AddressValue` | Set-of-addresses value; iterate with a range-for to walk each `addr`. |
-| `AbstractState::widening(other)` / `narrowing(other)` / `joinWith(other)` / `meetWith(other)` | Lattice operations on the per-node state used by `handleICFGCycle`. |
-| `AbstractState::isBlackHoleObjAddr(addr)` / `isNullMem(addr)` / `isFreedMem(addr)` | Filter sentinel / null / freed addresses out of `AddressValue` iteration. |
-| `AbstractState::getIDFromAddr(addr)` | Recover the base-object `NodeID` from a virtual address (low bits of `0x7f******`). |
-| `AbstractState::inVarToValTable(id)` / `inVarToAddrsTable(id)` | Whether the state already records a value / address-set for `id` (use before reading `as[id]` to avoid creating default entries). |
-| `as[id]` | Read / write the `AbstractValue` for `NodeID id` in an `AbstractState&`. |
-| `AbstractState::printAbstractState()` | Debug-print the entire state. |
-| `Options::WidenDelay()` | Read the configurable widening delay (number of iterations before widening kicks in). |
+| `AEState()` | Construct an empty Assignment-3 state. |
+| `AEState(const AbstractState& state)` | Copy a raw state into an `AEState`. |
+| `AbstractState& raw()` / `const AbstractState& raw() const` | Access the contained raw state. |
+| `operator AbstractState&()` | Pass an `AEState` to an API expecting an `AbstractState`. |
+| `AEState& operator=(const AbstractState&)` | Copy a raw lattice result back into an `AEState`. |
 
-### `AbstractExecution` facade (call as bare methods from `Assignment_3.cpp`)
+#### Variables, objects, and memory
 
-| API | Introduction |
+| API | Meaning |
 |---|---|
-| `getAbsStateFromTrace(node)` | Returns the `AbstractState&` for the ICFG `node` (lives inside the underlying `AbstractInterpretation`'s trace). |
-| `postAbsTrace()` | Returns the `Map<const ICFGNode*, AbstractState>&` keyed by ICFG node — use this when you need to read a previously-computed post-state of a different node (e.g. a `CallPE` reading from its call site). |
-| `getAbsValue(var, node)` (overloaded for `ValVar*`, `ObjVar*`, `SVFVar*`) | Read the `AbstractValue` of `var` at `node`. |
-| `updateAbsValue(var, val, node)` | Write `val` for `var` at `node`. |
-| `loadValue(pointer, node)` | Load through `pointer` (`ValVar*`) — replaces the old `AEState::loadValue(varId)`. |
-| `storeValue(pointer, val, node)` | Store `val` through `pointer` — replaces the old `AEState::storeValue(varId, val)`. |
-| `getGepObjAddrs(pointer, offset)` | Resolve a `ValVar*` + `IntervalValue` offset into the set of derived GEP-object addresses. |
-| `getGepElementIndex(gep)` / `getGepByteOffset(gep)` | Element-index / byte-offset of a `GepStmt` (use the byte version for buffer-bound math). |
-| `getAllocaInstByteSize(addr)` | Byte size of the object created by an `AddrStmt` (alloca). |
-| `reportBufOverflow(node)` / `reportNullDeref(node)` | Record a bug at `node`; the harness deduplicates by location and kind. |
+| `state[varId]` | Read or update the `AbstractValue` associated with a `NodeID`. |
+| `getAbsValue(var)` / `updateAbsValue(var, value)` | Read or update a `ValVar`, `ObjVar`, or general `SVFVar`. |
+| `loadValue(pointer)` / `storeValue(pointer, value)` | Load or store through an abstract pointer (`ValVar*` or `NodeID`). |
+| `load(addr)` / `store(addr, value)` | Access one virtual memory address directly. |
+| `initObjVar(obj)` | Initialise an object variable in the state. |
+| `getIDFromAddr(addr)` | Convert a virtual address to its PAG node ID. |
+| `inVarToValTable(id)` / `inVarToAddrsTable(id)` | Test whether a variable has an interval/value or address entry. |
+| `inAddrToValTable(id)` / `inAddrToAddrsTable(id)` | Test whether a memory location has a value or address entry. |
+| `isFreedMem(addr)` | Test whether an abstract address denotes freed memory. |
+| `getLocToVal()` | Read the location-to-abstract-value table. |
 
-### Harness driver hooks (entry points the harness calls into)
+#### GEP and allocation helpers
 
-| API | Introduction |
+| API | Meaning |
 |---|---|
-| `handleGlobalNode()` | Replay the SVFModule's global ICFG node so global state is initialised before main is entered. |
-| `handleFunction(funEntry)` | Iterate one function's interprocedural WTO; dispatch singletons to `handleICFGNode` and cycles to `handleICFGCycle`. |
-| `handleICFGNode(node)` | Merge predecessor states, run the per-statement transfer functions, dispatch call sites via `handleCallSite`, run the bug checkers; return whether the post-state changed. |
-| `handleICFGCycle(cycle)` | Drive a WTO cycle (loop head or recursive-function entry) to a fixpoint with widening / narrowing. |
-| `handleCallSite(callNode)` | Dispatch a call ICFG node; the harness expects you to forward stub/checkpoint calls to `handleStubFunctions` / `handleCheckpointStubs`, model external APIs via `updateStateOnExtCall`, and inline non-extern callees with the `ander->inSameCallGraphSCC` recursion skip. |
-| `handleStubFunctions(call)` / `handleCheckpointStubs(call)` | Sub-dispatchers for `svf_assert` / `svf_assert_eq` and the `SAFE_*` / `UNSAFE_*` ground-truth checkpoints (defined in `AEHelper.cpp` — call them from your `handleCallSite`). |
-| `isExternalCallForAssignment(func)` | Whether `func` belongs to the assignment's external-API whitelist (the memory / string family plus `mem_insert` / `str_insert`). |
-| `ander->inSameCallGraphSCC(caller, callee)` | Andersen-based SCC check used to skip recursive callsites (the outer WTO cycle drives the recursion). |
-| `getReporter()` | Access the `AEReporter` instance for advanced bug-reporting needs. |
+| `getGepElementIndex(gep)` | Compute the flattened element-index interval for a GEP. |
+| `getGepByteOffset(gep)` | Compute the byte-offset interval for a GEP. |
+| `getGepObjAddrs(pointer, offset)` | Materialise abstract GEP object addresses from a base pointer and element offset. |
+| `getAllocaInstByteSize(addr)` | Compute the byte size represented by an `AddrStmt` allocation. |
+| `getPointeeElement(object)` | Return the pointee element type for an object, when available. |
 
------
+The `getElementIndex()` and `getByteOffset()` methods are aliases for
+`getGepElementIndex()` and `getGepByteOffset()`.
 
-#### CallPE — phi-like formal-parameter resolution
+#### Lattice and debugging operations
 
-`CallPE` joins all of a function's actual parameters at the entry. The result variable is the formal parameter; each operand pairs an actual parameter with its call site.
+| API | Behaviour |
+|---|---|
+| `joinWith(other)` | Join `other` into this state in place. |
+| `widening(other)` | Return a new raw `AbstractState`. |
+| `narrowing(other)` | Return a new raw `AbstractState`. |
+| `equals(other)` / `operator==` | Compare states. |
+| `printAbstractState()` | Print this state for debugging. |
+
+Widening and narrowing deliberately return raw `AbstractState` values. Assign
+the result back to an `AEState` when updating a trace entry:
 
 ```cpp
-void AbstractExecution::updateStateOnCall(const CallPE* callPE) {
-    AbstractState& as = getAbsStateFromTrace(callPE->getICFGNode());
-    NodeID formal = callPE->getResID();
-    AbstractValue joined;
-    for (u32_t i = 0; i < callPE->getOpVarNum(); ++i) {
-        const ICFGNode* callSite = callPE->getOpCallICFGNode(i);
-        NodeID actual = callPE->getOpVarID(i);
-        if (postAbsTrace().count(callSite))
-            joined.join_with(postAbsTrace()[callSite][actual]);
-    }
-    as[formal] = joined;
+AEState& headState = getAEState(head);
+AbstractState next = headState.widening(candidate);
+headState = next;
+```
+
+### `AbstractExecution` state facade
+
+These pre-implemented member functions select the appropriate `AEState` for
+an ICFG node:
+
+| API | Meaning |
+|---|---|
+| `getAbsValue(var, node)` | Read a `ValVar`, `ObjVar`, or `SVFVar` from `node`'s post-state. |
+| `updateAbsValue(var, value, node)` | Update a variable in `node`'s post-state. |
+| `loadValue(pointer, node)` | Load through a `ValVar*` in `node`'s post-state. |
+| `storeValue(pointer, value, node)` | Store through a `ValVar*` in `node`'s post-state. |
+| `getGepObjAddrs(pointer, offset)` | Compute addresses using the pointer's ICFG node. |
+| `getGepElementIndex(gep)` / `getGepByteOffset(gep)` | Compute GEP element and byte offsets using the statement's ICFG node. |
+| `getAllocaInstByteSize(addr)` | Compute allocation size using the statement's ICFG node. |
+
+You may instead obtain an `AEState&` once and call its methods directly:
+
+```cpp
+AEState& state = getAEState(stmt->getICFGNode());
+AbstractValue value = state.loadValue(pointer);
+state.storeValue(pointer, value);
+```
+
+### Statement and ICFG queries
+
+Use `SVFUtil::isa<T>`, `SVFUtil::dyn_cast<T>`, and `SVFUtil::cast<T>` to test
+and cast SVF objects.
+
+| Statement | APIs used by Assignment 3 |
+|---|---|
+| `AddrStmt` | `getICFGNode`, `getLHSVarID`, `getRHSVar`, `getArrSize` |
+| `CopyStmt` | `getICFGNode`, `getLHSVarID`, `getRHSVarID`, `getCopyKind`, `isValueCopy`, `isZext`, `isSext`, `isInt2Ptr`, `isPtr2Int`, `isBitcast` |
+| `BinaryOPStmt` | `getResID`, `getOpVarID(index)`, `getOpcode` |
+| `CmpStmt` | `getResID`, `getOpVarID(index)`, `getOpVar(index)`, `getPredicate` |
+| `LoadStmt` | `getICFGNode`, `getLHSVarID`, `getRHSVarID`, `getRHSVar` |
+| `StoreStmt` | `getICFGNode`, `getLHSVarID`, `getLHSVar`, `getRHSVarID` |
+| `GepStmt` | `getICFGNode`, `getLHSVarID`, `getRHSVarID`, `getRHSVar`, `isConstantOffset`, constant/dynamic offset queries |
+| `PhiStmt` | `getResID`, `getOpVarNum`, `getOpVarID(index)`, `getOpICFGNode(index)` |
+| `CallPE` | `getResID`, `getOpVarNum`, `getOpVarID(index)`, `getOpCallICFGNode(index)` |
+| `RetPE` | `getLHSVarID`, `getRHSVarID` |
+| `SelectStmt` | `getResID`, `getCondition`, `getTrueValue`, `getFalseValue` |
+
+`PhiStmt`, `CallPE`, and `SelectStmt` are multi-operand statements. Do not
+assume that they use the two-operand `AssignStmt` interface.
+
+For control flow and branch refinement:
+
+| API | Meaning |
+|---|---|
+| `node->getInEdges()` | Enumerate predecessor edges. |
+| `edge->getSrcNode()` | Obtain the predecessor node. |
+| `IntraCFGEdge::getCondition()` | Obtain the branch condition, if any. |
+| `IntraCFGEdge::getSuccessorCondValue()` | Obtain the edge's branch/switch value. |
+| `condition->getInEdges()` | Find statements defining a condition variable. |
+| `icfg->getICFGEdge(src, dst, kind)` | Query a specific ICFG edge when checking path feasibility. |
+
+When reading a predecessor state, check whether the entry exists before
+indexing the map if a missing entry should not create a new state:
+
+```cpp
+if (postAbsTrace.count(pred) != 0) {
+    AEState predecessor = postAbsTrace.at(pred);
+    // Merge or refine the independent copy.
 }
 ```
 
------
+### Abstract domains
 
-#### `getAbsStateFromTrace(node)` and the post-trace
+| Type | Common APIs |
+|---|---|
+| `AbstractValue` | constructors, `getInterval`, `getAddrs`, `isInterval`, `isAddr`, `join_with`, `equals` |
+| `IntervalValue` | constructors, `top`, `lb`, `ub`, `isBottom`, `is_numeral`, `is_zero`, `getIntNumeral`, arithmetic operators, `meet_with` |
+| `AddressValue` | constructors, `insert`, `hasIntersect` |
+| `AbstractState` | `joinWith`, `widening`, `narrowing`, `equals`, `operator==`, `load`, `store`, `clear` |
 
-```cpp
-AbstractState& as = getAbsStateFromTrace(node);            // per-node value object
-auto& post = postAbsTrace();                               // Map<ICFGNode*, AbstractState>
-if (post.count(prevNode))
-    val.join_with(post[prevNode][someVarId]);
-```
+Important address constants and predicates include `IRGraph::NullPtr`,
+`NullMemAddr`, `AbstractState::isNullMem(addr)`,
+`AbstractState::isBlackHoleObjAddr(addr)`,
+`AbstractState::isVirtualMemAddress(addr)`, and
+`AbstractState::getVirtualMemAddress(id)`.
 
-`AbstractState` is a value object (call `widening` / `narrowing` / `joinWith` / `meetWith` / `printAbstractState()` on it); `postAbsTrace()` lets you read another node's post-state by ICFG-node key.
+### WTO, calls, and summaries
 
------
+| Area | APIs |
+|---|---|
+| WTO traversal | `funcToWTO`, `ICFGWTO::getWTOComponents`, `ICFGSingletonWTO::getICFGNode`, `ICFGCycleWTO::head`, `ICFGCycleWTO::getWTOComponents` |
+| Fixpoint control | `Options::WidenDelay`, `AEState::widening`, `AEState::narrowing`, state equality |
+| Recursion | `CallICFGNode::getCaller`, `ander->inSameCallGraphSCC(caller, callee)` |
+| Call dispatch | `getCalledFunction`, `getCaller`, `getArgument(index)`, `arg_size`, `getRetICFGNode`, `RetICFGNode::getActualRet`, `SVFUtil::isExtCall` |
+| Harness dispatch | `handleStubFunctions`, `handleCheckpointStubs`, `updateStateOnCall` |
 
-#### `loadValue` / `storeValue` (through a `ValVar*` pointer)
+`isExternalCallForAssignment()` is supplied by the harness, but ordinary
+external-call routing can be tested with `SVFUtil::isExtCall(function)`.
 
-```cpp
-void AbstractExecution::updateStateOnLoad(const LoadStmt* load) {
-    const ICFGNode* node = load->getICFGNode();
-    AbstractState& as = getAbsStateFromTrace(node);
-    as[load->getLHSVarID()] =
-        this->loadValue(SVFUtil::cast<ValVar>(load->getRHSVar()), node);
-}
+The helper names added privately by a complete solution are implementation
+choices, not required APIs. Students may decompose the six features
+differently.
 
-void AbstractExecution::updateStateOnStore(const StoreStmt* store) {
-    const ICFGNode* node = store->getICFGNode();
-    AbstractState& as = getAbsStateFromTrace(node);
-    AbstractValue val = (store->getRHSVarID() == IRGraph::NullPtr)
-        ? AbstractValue(AddressValue(AbstractState::nullMem()))
-        : as[store->getRHSVarID()];
-    this->storeValue(SVFUtil::cast<ValVar>(store->getLHSVar()), val, node);
-}
-```
+### Checker metadata and reports
 
------
+| API | Use |
+|---|---|
+| `svfir->getBaseObject(id)` | Resolve a PAG object to its base object. |
+| `svfir->getGNode(id)` | Resolve a PAG node ID. |
+| `BaseObjVar::isConstantByteSize()` | Test whether an object's byte size is known. |
+| `BaseObjVar::getByteSizeOfObj()` | Read the known object byte size. |
+| `BaseObjVar::isBlackHoleObj()` | Test for an unknown/black-hole object. |
+| `getGepByteOffset(gep)` | Compute the current GEP's byte-offset interval. |
+| `AEState::isFreedMem(addr)` | Test for use-after-free while checking dereferences. |
+| `reportBufOverflow(node)` | Record a buffer-overflow finding. |
+| `reportNullDeref(node)` | Record a null-dereference finding. |
 
-#### GEP arithmetic (`getGepElementIndex`, `getGepByteOffset`, `getGepObjAddrs`)
+`GepObjVar::getConstantFieldIdx()` is a field index, not a general accumulated
+byte offset. Use `getGepByteOffset()` and maintain any required offset across
+GEP chains explicitly.
 
-```cpp
-void AbstractExecution::updateStateOnGep(const GepStmt* gep) {
-    const ICFGNode* node = gep->getICFGNode();
-    AbstractState& as = getAbsStateFromTrace(node);
-    IntervalValue offset = this->getGepElementIndex(gep);
-    AddressValue gepAddrs =
-        this->getGepObjAddrs(SVFUtil::cast<ValVar>(gep->getRHSVar()), offset);
-    as[gep->getLHSVarID()] = AbstractValue(gepAddrs);
-}
-```
-
-* `getGepElementIndex(gep)` and `getGepByteOffset(gep)` return `IntervalValue`s (element-index vs byte-offset views of the same GEP).
-* `getGepObjAddrs(pointer, offset)` resolves the derived address set; iterate the result and call `getIDFromAddr` to walk each base object.
-
------
-
-#### Buffer-bound math: `getBaseObject` / `getConstantFieldIdx`
+### Minimal transfer patterns
 
 ```cpp
-for (const auto& addr : ptrVal.getAddrs()) {
-    if (AbstractState::isBlackHoleObjAddr(addr) || AbstractState::isNullMem(addr))
-        continue;
-    NodeID objId = as.getIDFromAddr(addr);
-    const BaseObjVar* baseObj = svfir->getBaseObject(objId);
-    if (!baseObj || !baseObj->isConstantByteSize())
-        continue;
-    u32_t size = baseObj->getByteSizeOfObj();
-    IntervalValue baseOffset(0);
-    if (auto* gepObj = SVFUtil::dyn_cast<GepObjVar>(svfir->getGNode(objId)))
-        baseOffset = IntervalValue((s64_t)gepObj->getConstantFieldIdx());
-    // ... compare baseOffset + accessOffset against size
-}
+const ICFGNode* node = stmt->getICFGNode();
+AEState& state = getAEState(node);
+
+if (state.inVarToValTable(rhsId))
+    state[lhsId] = state[rhsId];
 ```
-
------
-
-#### Call-site dispatch (the `handleCallSite` student TODO)
-
-The harness's `handleCallSite` is the entry point for every `CallICFGNode`. The supplied dispatch table in `Assignment_3.cpp` recommends:
-
-* `svf_assert` / `svf_assert_eq` → `handleStubFunctions(call)`
-* `SAFE_BUFACCESS` / `UNSAFE_BUFACCESS` / `SAFE_PTRDEREF` / `UNSAFE_PTRDEREF` → `handleCheckpointStubs(call)`
-* `nd` / `rand` → write `IntervalValue::top()` to the actual-return variable on `postAbsTrace()[callNode]`.
-* `SVFUtil::isExtCall(callee)` → `updateStateOnExtCall(callNode)` then run the bug checkers on the call's pointer / length arguments.
-* Otherwise → skip if `ander->inSameCallGraphSCC(caller, callee)`, otherwise `handleFunction(svfir->getICFG()->getFunEntryICFGNode(callee))` and forward `postAbsTrace()[callNode]` to `callNode->getRetICFGNode()`.
-
------
-
-#### `AbstractState::getIDFromAddr(addr)`
-
-Recover the internal object ID from a `0x7f******` virtual address.
 
 ```cpp
-AbstractState& as = getAbsStateFromTrace(node);
-int internalID = as.getIDFromAddr(addr); // strips the 0x7f000000 mask
+const ValVar* loadPointer = SVFUtil::cast<ValVar>(load->getRHSVar());
+AbstractValue loaded = state.loadValue(loadPointer);
+state[load->getLHSVarID()] = loaded;
+
+AbstractValue stored = state[store->getRHSVarID()];
+const ValVar* storePointer = SVFUtil::cast<ValVar>(store->getLHSVar());
+state.storeValue(storePointer, stored);
 ```
-
------
-
-#### `AbstractState::printAbstractState()`
 
 ```cpp
-AbstractState& as = getAbsStateFromTrace(icfgNode);
-as.printAbstractState();
+IntervalValue offset = state.getGepElementIndex(gep);
+const ValVar* base = SVFUtil::cast<ValVar>(gep->getRHSVar());
+AddressValue addresses = state.getGepObjAddrs(base, offset);
+state[gep->getLHSVarID()] = addresses;
 ```
 
-```
------------Var and Value-----------
-Var4                 Value: [5, 5]
-Var2                 Value: [5, 5]
-Var1                 Value: {0x7f000005}
-0x7f000005           Value: [5, 5]
-———————————————————————————————————
-```
-
------
+These examples show API ownership and call shapes only; the transfer,
+feasibility, fixpoint, summary, and checker policies remain part of the
+assignment.
