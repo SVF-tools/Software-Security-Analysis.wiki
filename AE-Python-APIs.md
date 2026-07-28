@@ -64,83 +64,52 @@ self.post_abs_trace[other_node] = snapshot
 The pre-implemented `Assignment3._storePostState(node, state)` performs the
 same clone-and-wrap operation.
 
-### Feature-to-API map
+### Feature 1: Statement transfer functions
 
-| Feature | Main APIs |
-|---|---|
-| 1. Statement transfer | `isinstance`, statement operand queries, `getAEState`, `AEState` indexing, value and memory helpers |
-| 2. Predecessor merge and branch refinement | `getInEdges`, `getSrcNode`, `getCondition`, `getSuccessorCondValue`, `joinWith`, interval `meet_with` |
-| 3. Cycle and recursion fixpoint | `ICFGWTO`, `ICFGWTONode`, `ICFGWTOCycle`, `widening`, `narrowing`, `inSameCallGraphSCC` |
-| 4. External-API summaries | `CallICFGNode` queries, `pysvf.isExtCall`, `loadValue`, `storeValue`, `AEReporter` helpers |
-| 5. Buffer-overflow checker | `SVFIR.getBaseObject/getGNode`, base-object size metadata, `getGepByteOffset`, `reportBufOverflow` |
-| 6. Null-dereference checker | null and black-hole address predicates, `isFreedMem`, pointer operands, `reportNullDeref` |
+#### Starter and helper functions
 
-### `AEState` quick reference
+- `self.getAEState(node)` obtains the current node's post-state.
+- Call value, memory, GEP, and allocation operations on an `AEState`, for
+  example `state.loadValue(pointer)` and `state.getGepElementIndex(gep)`.
+- Inherited starting helpers include `initObjVar`, `updateStateOnAddr`,
+  `updateStateOnCmp`, `updateStateOnCall`, `updateStateOnRet`, and
+  `updateStateOnSelect`. You may reuse or override them in `Assignment3`; you
+  remain responsible for complete dispatch and transfer behaviour.
 
-#### Construction, delegation, and copying
+Use `isinstance(obj, pysvf.TypeName)` to test statement and node subtypes.
+
+#### State and memory APIs
 
 | API | Meaning |
 |---|---|
 | `AEState()` | Construct a wrapper containing a new empty `pysvf.AbstractState`. |
-| `AEState(raw_state)` | Wrap the supplied raw state; this does not clone it. |
+| `AEState(raw_state)` | Wrap the supplied raw state without cloning it. |
 | `state.raw` | Access the contained `pysvf.AbstractState`. |
-| `unwrap_state(state)` | Return `state.raw` for an `AEState`, or return an already-raw state unchanged. |
-| `state.someRawMethod(...)` | `AEState.__getattr__` delegates unknown attributes to the raw state. |
-| `state.clone()` | Delegated raw-state clone; the result is a `pysvf.AbstractState`. |
-| `state == other` / `state.equals(other)` | Compare with either an `AEState` or raw state. |
-
-#### Variables, objects, and memory
-
-| API | Meaning |
-|---|---|
+| `unwrap_state(state)` | Return the raw state contained by an `AEState`, or an already-raw state unchanged. |
+| `state.clone()` | Clone the delegated raw state; the result is a `pysvf.AbstractState`. |
 | `state[var_id]` / `state[var_id] = value` | Read or update a variable's `pysvf.AbstractValue`. |
-| `state.getAbsValue(var)` | Read a `pysvf.SVFVar`; absent non-object variables are initialised to top. |
-| `state.updateAbsValue(var, value)` | Update a `ValVar`, `ObjVar`, or general `SVFVar`. |
-| `state.loadValue(pointer)` | Load through a `pysvf.SVFVar` or integer node ID. |
-| `state.storeValue(pointer, value)` | Store through a `pysvf.SVFVar` or integer node ID. |
-| `state.load(addr)` / `state.store(addr, value)` | Access one virtual memory address through delegated raw-state APIs. |
-| `state.initObjVar(obj)` | Initialise an object variable through the delegated raw-state API. |
+| `state.getAbsValue(var)` / `state.updateAbsValue(var, value)` | Read or update an SVF variable. |
+| `state.loadValue(pointer)` / `state.storeValue(pointer, value)` | Load or store through an abstract pointer. |
+| `state.load(addr)` / `state.store(addr, value)` | Access one virtual memory address. |
+| `state.initObjVar(obj)` | Initialise an object variable. |
 | `state.getIDFromAddr(addr)` | Convert a virtual address to its PAG node ID. |
 | `state.inVarToValTable(id)` / `state.inVarToAddrsTable(id)` | Test variable-table membership. |
 | `state.inAddrToValTable(id)` / `state.inAddrToAddrsTable(id)` | Test memory-table membership. |
-| `state.isFreedMem(addr)` | Test whether an address denotes freed memory. |
-| `state.clear()` | Clear the delegated raw state. |
 
-#### GEP and allocation helpers
+#### GEP and allocation APIs
 
 | API | Meaning |
 |---|---|
 | `state.getGepElementIndex(gep)` | Compute the flattened element-index interval for a GEP. |
 | `state.getGepByteOffset(gep)` | Compute the byte-offset interval for a GEP. |
-| `state.getGepObjAddrs(pointer, offset)` | Materialise GEP object addresses from a base pointer and element offset. |
+| `state.getGepObjAddrs(pointer, offset)` | Materialise GEP object addresses. |
 | `state.getAllocaInstByteSize(addr)` | Compute the byte size represented by an `AddrStmt` allocation. |
 | `state.getPointeeElement(pointer_id)` | Return the pointee element type when available. |
 
 `getElementIndex()` and `getByteOffset()` are aliases for
 `getGepElementIndex()` and `getGepByteOffset()`.
 
-#### Lattice operations
-
-| API | Behaviour |
-|---|---|
-| `state.joinWith(other)` | Join an `AEState` or raw state into `state` in place. |
-| `state.widening(other)` | Return a new raw `pysvf.AbstractState`. |
-| `state.narrowing(other)` | Return a new raw `pysvf.AbstractState`. |
-| `state.equals(other)` | Compare with an `AEState` or raw state. |
-
-Wrap widening and narrowing results before storing them in a trace:
-
-```python
-raw_next = self.getAEState(head).widening(candidate)
-self.post_abs_trace[head] = AEState(raw_next)
-```
-
-If `raw_next` may be mutated elsewhere, use `AEState(raw_next.clone())`
-instead.
-
-### Statement and ICFG queries
-
-Use `isinstance(obj, pysvf.TypeName)` to test statement and node subtypes.
+#### Statement queries
 
 | Statement | APIs used by Assignment 3 |
 |---|---|
@@ -156,20 +125,55 @@ Use `isinstance(obj, pysvf.TypeName)` to test statement and node subtypes.
 | `pysvf.RetPE` | `getLHSVarID()`, `getRHSVarID()` |
 | `pysvf.SelectStmt` | `getResId()`, `getCondition()`, `getTrueValue()`, `getFalseValue()` |
 
-The Python binding's capitalisation differs from C++ for several
-multi-operand methods: use `getResId()` and `getOpVarId()`, not the C++
+The Python binding uses `getResId()` and `getOpVarId()`, not the C++
 `getResID()` and `getOpVarID()`.
 
-For control flow and branch refinement:
+#### Abstract domains
+
+| Type | Common APIs |
+|---|---|
+| `pysvf.AbstractValue` | constructors, `getInterval()`, `getAddrs()`, `isInterval()`, `isAddr()`, `join_with()`, `equals()`, `clone()` |
+| `pysvf.IntervalValue` | constructors, `top()`, `lb()`, `ub()`, `isBottom()`, `is_numeral()`, `is_zero()`, `getIntNumeral()`, arithmetic, `meet_with()` |
+| `pysvf.AddressValue` | constructors, `insert()`, `hasIntersect()` |
+| `pysvf.AbstractState` | `clone()`, `joinWith()`, `widening()`, `narrowing()`, equality, `load()`, `store()`, `clear()` |
+
+Minimal transfer patterns:
+
+```python
+state = self.getAEState(stmt.getICFGNode())
+if state.inVarToValTable(rhs_id):
+    state[lhs_id] = state[rhs_id]
+```
+
+```python
+state[load.getLHSVarID()] = state.loadValue(load.getRHSVar())
+state.storeValue(store.getLHSVar(), state[store.getRHSVarID()])
+```
+
+### Feature 2: Branch feasibility
+
+#### Starter and helper functions
+
+- `node.getInEdges()` and `edge.getSrcNode()` enumerate incoming states.
+- `pysvf.IntraCFGEdge` condition and successor-value queries identify the
+  branch represented by an edge.
+- `isBranchFeasible` is inherited; override it in `Assignment3` if your
+  feasibility logic needs more precision.
+- `self.post_abs_trace` supplies predecessor post-states;
+  `self.pre_abs_trace` holds function-entry input.
+
+#### Control-flow and lattice APIs
 
 | API | Meaning |
 |---|---|
 | `node.getInEdges()` | Enumerate predecessor edges. |
 | `edge.getSrcNode()` | Obtain the predecessor node. |
 | `edge.getCondition()` | Obtain an intra-edge branch condition, if any. |
-| `edge.getSuccessorCondValue()` | Obtain the edge's branch/switch value. |
+| `edge.getSuccessorCondValue()` | Obtain the edge's branch or switch value. |
 | `condition.getInEdges()` | Find statements defining a condition variable. |
-| `self.icfg.getICFGEdge(src, dst, kind)` | Query a specific edge when checking path feasibility. |
+| `self.icfg.getICFGEdge(src, dst, kind)` | Query a specific ICFG edge. |
+| `state.joinWith(other)` | Join an `AEState` or raw state in place. |
+| `interval.meet_with(value)` | Refine an interval by intersection. |
 
 Do not alias a predecessor trace entry when it will be refined:
 
@@ -179,44 +183,86 @@ candidate = AEState(predecessor.raw.clone())
 candidate.joinWith(other)
 ```
 
-### Abstract domains
+Comparison predicates are queried through `pysvf.CmpStmt.getPredicate()`.
+The abstract-domain operations listed under Feature 1 can be used to compare,
+meet, and join refined values.
 
-| Type | Common APIs |
-|---|---|
-| `pysvf.AbstractValue` | constructors, `getInterval()`, `getAddrs()`, `isInterval()`, `isAddr()`, `join_with()`, `equals()`, `clone()` |
-| `pysvf.IntervalValue` | constructors, `top()`, `lb()`, `ub()`, `isBottom()`, `is_numeral()`, `is_zero()`, `getIntNumeral()`, arithmetic, `meet_with()` |
-| `pysvf.AddressValue` | constructors, `insert()`, `hasIntersect()` |
-| `pysvf.AbstractState` | `clone()`, `joinWith()`, `widening()`, `narrowing()`, equality, `load()`, `store()`, `clear()` |
+### Feature 3: Loop and recursion fixpoint
 
-Address handling uses `pysvf.NullMemAddr`,
-`pysvf.AbstractState.isNullMem(addr)`,
-`pysvf.AbstractState.isBlackHoleObjAddr(addr)`, and
-`var.isConstNullPtrValVar()`. `AEState` also exposes the static address
-predicates.
+#### Starter and helper functions
 
-### WTO, calls, and summaries
+- `initWto`, `self.func_to_wto`, `ICFGWTONode`, and `ICFGWTOCycle` provide
+  the interprocedural WTO.
+- `self.widen_delay` controls the number of precise iterations before
+  widening.
+- `getCallGraphSCC` and `self.inSameCallGraphSCC(caller, callee)` provide
+  call-graph SCC operations and identify recursive calls.
+- `self.getAEState`, `self.pre_abs_trace`, and `self.post_abs_trace` hold
+  cycle snapshots and results.
+
+#### WTO and fixpoint APIs
 
 | Area | APIs |
 |---|---|
 | WTO traversal | `self.func_to_wto[fun.getId()]`, `wto.components`, `ICFGWTONode.node/getICFGNode()`, `ICFGWTOCycle.head`, `ICFGWTOCycle.components` |
 | Fixpoint control | `self.widen_delay`, `AEState.widening()`, `AEState.narrowing()`, state equality |
-| Recursion | `call.getCaller()`, `self.inSameCallGraphSCC(caller, callee)` |
-| Call dispatch | `getCalledFunction()`, `getCaller()`, `getArgument(index)`, `arg_size()`, `getRetICFGNode()`, `getActualRet()`, `pysvf.isExtCall(fun)` |
-| Harness dispatch | `handleStubFunction(call)`, `handleCheckpointStubs(call)`, `updateStateOnCall(call_pe)` |
+| Recursion | `call.getCaller()`, `getCallGraphSCC`, `self.inSameCallGraphSCC(caller, callee)` |
 
-The solution's private helper names are examples of decomposition, not
-required APIs. Students may organise the six features differently.
+`AEState.widening()` and `narrowing()` return raw
+`pysvf.AbstractState` values. Wrap them before storing them in a trace:
+
+```python
+raw_next = self.getAEState(head).widening(candidate)
+self.post_abs_trace[head] = AEState(raw_next)
+```
+
+Use `AEState(raw_next.clone())` if `raw_next` may be mutated elsewhere.
+
+### Feature 4: External-API value summaries
+
+#### Starter and helper functions
+
+- `handleStubFunction`, `handleCheckpointStubs`,
+  `isExternalCallForAssignment`, `pysvf.isExtCall`, `updateStateOnCall`,
+  `inSameCallGraphSCC`, and `_storePostState` are supplied by the harness.
+- `self.buf_overflow_helper` provides memory and string summary helpers.
+- State operations from Feature 1 model the values and memory changed by a
+  summary.
+
+#### Call and summary APIs
+
+| Area | APIs |
+|---|---|
+| Call dispatch | `getCalledFunction()`, `getCaller()`, `getArgument(index)`, `arg_size()`, `getRetICFGNode()`, `getActualRet()` |
+| Call classification | `pysvf.isExtCall(fun)`, `isExternalCallForAssignment`, `inSameCallGraphSCC` |
+| Harness dispatch | `handleStubFunction(call)`, `handleCheckpointStubs(call)`, `updateStateOnCall(call_pe)`, `_storePostState(node, state)` |
+| Value and memory effects | `getAbsValue`, `updateAbsValue`, `loadValue`, `storeValue`, `getGepObjAddrs`, interval arithmetic |
 
 For external memory and string summaries, `self.buf_overflow_helper` is an
 `AEReporter`:
 
 | API | Meaning |
 |---|---|
-| `handleMemcpy(state, dst, src, length, start_idx)` | Copy modelled cells. `start_idx` is a destination element index; the byte length is scaled by destination element size. |
-| `getStrlen(state, value)` | Return a length interval; if no positive length is derived (including unresolved or zero-length data), it falls back to `[0, max_field_limit]`. |
+| `handleMemcpy(state, dst, src, length, start_idx)` | Copy modelled cells. `start_idx` is a destination element index. |
+| `getStrlen(state, value)` | Return a string-length interval, with a conservative fallback when no precise length is available. |
 | `getGepObjAddrs(state, var_id, offset)` | Compute GEP addresses for an integer variable ID. |
 
-### Checker metadata and reports
+Use `_storePostState` when propagating a state to a return node so the new
+trace entry does not alias a mutable source entry.
+
+### Feature 5: Buffer-overflow checker
+
+#### Starter and helper functions
+
+- `state.getGepByteOffset`, `state.getGepElementIndex`,
+  `state.getGepObjAddrs`, and `state.getAllocaInstByteSize` recover access
+  offsets and sizes.
+- `self.svfir.getBaseObject(id)` and `self.svfir.getGNode(id)` resolve
+  objects.
+- `BaseObjVar` exposes size and black-hole metadata.
+- `self.reportBufOverflow(node)` records a finding.
+
+#### Buffer and object APIs
 
 | API | Use |
 |---|---|
@@ -224,38 +270,43 @@ For external memory and string summaries, `self.buf_overflow_helper` is an
 | `self.svfir.getGNode(id)` | Resolve a PAG node ID. |
 | `base.isConstantByteSize()` | Test whether object byte size is known. |
 | `base.getByteSizeOfObj()` | Read a known object byte size. |
-| `base.isBlackHoleObj()` | Test for an unknown/black-hole object. |
+| `base.isBlackHoleObj()` | Test for an unknown or black-hole object. |
 | `state.getGepByteOffset(gep)` | Compute the current GEP's byte-offset interval. |
-| `state.isFreedMem(addr)` | Test for use-after-free while checking dereferences. |
+| `state.getGepElementIndex(gep)` | Compute the current GEP's element-index interval. |
+| `state.getGepObjAddrs(pointer, offset)` | Materialise addresses for a base pointer and offset. |
+| `state.getAllocaInstByteSize(addr)` | Obtain an allocation's byte size. |
 | `self.reportBufOverflow(node)` | Record a buffer-overflow finding. |
-| `self.reportNullDeref(node)` | Record a null-dereference finding. |
 
 `GepObjVar.getConstantFieldIdx()` is a field index, not a general accumulated
 byte offset. Use `state.getGepByteOffset(gep)` and maintain any required
 offset across GEP chains explicitly.
 
-### Minimal transfer patterns
+### Feature 6: Null-pointer-dereference checker
 
-```python
-state = self.getAEState(stmt.getICFGNode())
+#### Starter and helper functions
 
-if state.inVarToValTable(rhs_id):
-    state[lhs_id] = state[rhs_id]
-```
+- `pysvf.NullMemAddr` and `var.isConstNullPtrValVar()` identify explicit
+  null values.
+- `pysvf.AbstractState.isNullMem`,
+  `pysvf.AbstractState.isBlackHoleObjAddr`, and `state.isFreedMem` classify
+  addresses.
+- Load, store, GEP, and call queries expose dereferenced pointers.
+- `self.reportNullDeref(node)` records a finding.
 
-```python
-state[load.getLHSVarID()] = state.loadValue(load.getRHSVar())
+#### Null and address APIs
 
-value = state[store.getRHSVarID()]
-state.storeValue(store.getLHSVar(), value)
-```
+| API | Use |
+|---|---|
+| `value.getAddrs()` | Enumerate the addresses represented by a pointer value. |
+| `pysvf.AbstractState.isNullMem(addr)` | Test whether an address is null. |
+| `pysvf.AbstractState.isBlackHoleObjAddr(addr)` | Test whether an address denotes an unknown object. |
+| `state.isFreedMem(addr)` | Test whether an address denotes freed memory. |
+| `load.getRHSVar()` | Obtain the pointer read by a load. |
+| `store.getLHSVar()` | Obtain the pointer written by a store. |
+| `gep.getRHSVar()` | Obtain the base pointer used by a GEP. |
+| `call.getArgument(index)` | Obtain pointer arguments used by an external operation. |
+| `self.reportNullDeref(node)` | Record a null-pointer-dereference finding. |
 
-```python
-offset = state.getGepElementIndex(gep)
-addresses = state.getGepObjAddrs(gep.getRHSVar(), offset)
-state[gep.getLHSVarID()] = addresses
-```
-
-These examples show API ownership and call shapes only; the transfer,
-feasibility, fixpoint, summary, and checker policies remain part of the
-assignment.
+The solution's private helper names are examples of decomposition, not
+required APIs. Students may organise these features differently or implement
+additional features.

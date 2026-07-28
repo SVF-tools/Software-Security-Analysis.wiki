@@ -83,35 +83,10 @@ handled.
 run the statement dispatcher for each statement on the node. The supplied
 hook is `updateAbsState`.
 
-**Starter and helper functions**
-
-- Both languages: `getAEState` obtains the current node's post-state.
-- C++: the `AbstractExecution` facade supplies `getAbsValue`,
-  `updateAbsValue`, `loadValue`, `storeValue`, `getGepObjAddrs`,
-  `getGepElementIndex`, `getGepByteOffset`, and
-  `getAllocaInstByteSize`.
-- Python: call the equivalent operations on an `AEState`, for example
-  `state.loadValue(pointer)` and `state.getGepElementIndex(gep)`.
-- C++: `updateStateOnCall(const CallPE*)` is supplied for phi-like actual-to-
-  formal parameter propagation.
-- Python: inherited starting helpers include `initObjVar`,
-  `updateStateOnAddr`, `updateStateOnCmp`, `updateStateOnCall`,
-  `updateStateOnRet`, and `updateStateOnSelect`. You may reuse or override
-  them in `Assignment3`; you remain responsible for complete dispatch and
-  transfer behaviour.
-
 **AE APIs**
 
-- C++: `AEState::operator[]`, variable/memory helpers, statement operand
-  queries, `AbstractValue`, `IntervalValue`, and `AddressValue`.
-  See [C++ AEState](AE-CPP-APIs#aestate-quick-reference),
-  [C++ statements](AE-CPP-APIs#statement-and-icfg-queries), and
-  [C++ domains](AE-CPP-APIs#abstract-domains).
-- Python: `AEState` indexing, `loadValue`, `storeValue`, GEP helpers, exact
-  PySVF method capitalisation, and the PySVF abstract domains.
-  See [Python AEState](AE-Python-APIs#aestate-quick-reference),
-  [Python statements](AE-Python-APIs#statement-and-icfg-queries), and
-  [Python domains](AE-Python-APIs#abstract-domains).
+- [C++ APIs for Feature 1](AE-CPP-APIs#feature-1-statement-transfer-functions)
+- [Python APIs for Feature 1](AE-Python-APIs#feature-1-statement-transfer-functions)
 
 ### 2.2 Feature 2: Branch feasibility
 
@@ -129,27 +104,10 @@ The supplied hook is `mergeStatesFromPredecessors`. C++ receives an output
 `AbstractState&`; Python returns a feasibility flag and the merged raw state.
 Call it before executing the current node.
 
-**Starter and helper functions**
-
-- `node.getInEdges()` / `node->getInEdges()` and
-  `edge.getSrcNode()` / `edge->getSrcNode()`.
-- `IntraCFGEdge` condition and successor-value queries.
-- C++ may define a task-local `isBranchFeasible` helper.
-- Python inherits `isBranchFeasible`; override it in `Assignment3` if your
-  feasibility logic needs more precision.
-- `postAbsTrace` / `post_abs_trace` for predecessor post-states and
-  `preAbsTrace` / `pre_abs_trace` for function-entry input.
-
 **AE APIs**
 
-- C++: edge queries, comparison predicates, state copies, `joinWith`, and
-  interval `meet_with`. See
-  [C++ control-flow APIs](AE-CPP-APIs#statement-and-icfg-queries) and
-  [C++ domains](AE-CPP-APIs#abstract-domains).
-- Python: the equivalent edge queries, cloned raw states, `joinWith`, and
-  interval `meet_with`. See
-  [Python control-flow APIs](AE-Python-APIs#statement-and-icfg-queries) and
-  [Python domains](AE-Python-APIs#abstract-domains).
+- [C++ APIs for Feature 2](AE-CPP-APIs#feature-2-branch-feasibility)
+- [Python APIs for Feature 2](AE-Python-APIs#feature-2-branch-feasibility)
 
 ### 2.3 Feature 3: Loop and recursion fixpoint
 
@@ -165,24 +123,10 @@ Call it before executing the current node.
 Implement the traversal in `handleFunction` and the fixpoint in
 `handleICFGCycle`.
 
-**Starter and helper functions**
-
-- C++: `initWTO`, `funcToWTO`, `ICFGSingletonWTO`, `ICFGCycleWTO`,
-  `Options::WidenDelay()`, `ander->getCallGraphSCC()` and `ander->inSameCallGraphSCC` (for call graph SCC operations and identifying function recursions).
-- Python: `initWto`, `func_to_wto`, `ICFGWTONode`, `ICFGWTOCycle`,
-  `self.widen_delay`, `getCallGraphSCC` and `inSameCallGraphSCC`.
-- `getAEState` and the pre/post traces hold cycle snapshots and results.
-
 **AE APIs**
 
-- C++: `AEState::widening`, `narrowing`, equality, raw-state copies, and WTO
-  component queries. See
-  [C++ state operations](AE-CPP-APIs#aestate-quick-reference) and
-  [C++ WTO APIs](AE-CPP-APIs#wto-calls-and-summaries).
-- Python: remember that `AEState.widening()` and `narrowing()` return raw
-  `pysvf.AbstractState` values; wrap them before storing in a trace. See
-  [Python state operations](AE-Python-APIs#aestate-quick-reference) and
-  [Python WTO APIs](AE-Python-APIs#wto-calls-and-summaries).
+- [C++ APIs for Feature 3](AE-CPP-APIs#feature-3-loop-and-recursion-fixpoint)
+- [Python APIs for Feature 3](AE-Python-APIs#feature-3-loop-and-recursion-fixpoint)
 
 ### 2.4 Feature 4: External-API value summaries
 
@@ -202,27 +146,10 @@ Implement the traversal in `handleFunction` and the fixpoint in
 The supplied task hook is `updateStateOnExtCall`; call it from
 `handleCallSite`.
 
-**Starter and helper functions**
-
-- C++: `handleStubFunctions`, `handleCheckpointStubs`,
-  `isExternalCallForAssignment`, `SVFUtil::isExtCall`,
-  `updateStateOnCall`, and `inSameCallGraphSCC`.
-- Python: `handleStubFunction`, `handleCheckpointStubs`,
-  `isExternalCallForAssignment`, `pysvf.isExtCall`,
-  `updateStateOnCall`, `inSameCallGraphSCC`, and `_storePostState`.
-- Python `AEReporter` also provides `handleMemcpy`, `getStrlen`, and
-  `getGepObjAddrs` for memory/string summaries.
-
 **AE APIs**
 
-- C++: call-node queries, state load/store, GEP addresses, intervals, and WTO
-  recursion checks. See
-  [C++ calls and summaries](AE-CPP-APIs#wto-calls-and-summaries) and
-  [C++ state facade](AE-CPP-APIs#abstractexecution-state-facade).
-- Python: call-node queries, clone-and-wrap rules, state load/store, GEP
-  addresses, and reporter helpers. See
-  [Python calls and summaries](AE-Python-APIs#wto-calls-and-summaries) and
-  [Python state ownership](AE-Python-APIs#state-ownership).
+- [C++ APIs for Feature 4](AE-CPP-APIs#feature-4-external-api-value-summaries)
+- [Python APIs for Feature 4](AE-Python-APIs#feature-4-external-api-value-summaries)
 
 ### 2.5 Feature 5: Buffer-overflow checker
 
@@ -240,23 +167,10 @@ The supplied task hook is `updateStateOnExtCall`; call it from
 The supplied task hook is `bufOverflowDetection`. Invoke it for ordinary ICFG
 nodes and from the external-call path where appropriate.
 
-**Starter and helper functions**
-
-- `getGepByteOffset`, `getGepElementIndex`, `getGepObjAddrs`, and
-  `getAllocaInstByteSize`.
-- `svfir->getBaseObject/getGNode` in C++, or
-  `self.svfir.getBaseObject/getGNode` in Python.
-- `BaseObjVar` size and black-hole metadata.
-- `reportBufOverflow`.
-
 **AE APIs**
 
-- C++: GEP byte offsets, base-object metadata, address-to-object conversion,
-  and reporting. See
-  [C++ checker APIs](AE-CPP-APIs#checker-metadata-and-reports).
-- Python: the equivalent `AEState`, `SVFIR`, `BaseObjVar`, and reporting
-  methods. See
-  [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
+- [C++ APIs for Feature 5](AE-CPP-APIs#feature-5-buffer-overflow-checker)
+- [Python APIs for Feature 5](AE-Python-APIs#feature-5-buffer-overflow-checker)
 
 ### 2.6 Feature 6: Null-pointer-dereference checker
 
@@ -274,24 +188,10 @@ nodes and from the external-call path where appropriate.
 The supplied task hook is `nullptrDerefDetection`. Invoke it for ordinary
 nodes and from the external-call path where appropriate.
 
-**Starter and helper functions**
-
-- `IRGraph::NullPtr` and `NullMemAddr` in C++; `pysvf.NullMemAddr` and
-  `var.isConstNullPtrValVar()` in Python.
-- `AbstractState::isNullMem`, `isBlackHoleObjAddr`, and
-  `AEState::isFreedMem`.
-- Statement pointer operands and `reportNullDeref`.
-
 **AE APIs**
 
-- C++: address predicates, `AbstractValue::getAddrs`, freed-memory checks, and
-  reporting. See
-  [C++ domains](AE-CPP-APIs#abstract-domains) and
-  [C++ checker APIs](AE-CPP-APIs#checker-metadata-and-reports).
-- Python: null/address predicates, `getAddrs()`, `isFreedMem()`, and
-  reporting. See
-  [Python domains](AE-Python-APIs#abstract-domains) and
-  [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
+- [C++ APIs for Feature 6](AE-CPP-APIs#feature-6-null-pointer-dereference-checker)
+- [Python APIs for Feature 6](AE-Python-APIs#feature-6-null-pointer-dereference-checker)
 
 ## 3. How your work is assessed
 
