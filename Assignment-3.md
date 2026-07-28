@@ -225,8 +225,8 @@ student repository.
 
 ### Run tests
 
-- C++: [running tests](Assignment-3-CPP#running-tests)
-- Python: [running tests](Assignment-3-Python#running-tests)
+- C++: [running tests](Assignment-3-CPP#run-tests)
+- Python: [running tests](Assignment-3-Python#run-tests)
 
 ### Upload your solution
 
@@ -251,4 +251,4 @@ Language-specific submission notes:
 ## 5. Configuration and debugging
 
 - C++: [configuration and debugging](Assignment-3-CPP#3-configuration--debugging)
-- Python: [configuration and debugging](Assignment-3-Python#3-configuration-and-debugging)
+- Python: [configuration and debugging](Assignment-3-Python#3-configuration--debugging)

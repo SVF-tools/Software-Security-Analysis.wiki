@@ -89,9 +89,7 @@ To start Jupyter notebook, you can refer to any Lab Exercise document like [Lab-
 Python files are under `Assignment-$i/Python` folder, `$i` can be 1, 2 or 3. Use your Python interpreter to run the test driver in that folder — `test.py` for Assignment-1, `test-sse.py` for Assignment-2, `test-ae.py` for Assignment-3.  Assignment-3's driver takes a `.ll` file as its argument, for example:
 
 ```bash
-python3 Assignment-3/Python/test-ae.py Assignment-3/Tests/stmt.ll
-python3 Assignment-3/Python/test-ae.py Assignment-3/Tests/buf_overflow.ll
-python3 Assignment-3/Python/test-ae.py Assignment-3/Tests/null_deref.ll
+python3 Assignment-3/Python/test-ae.py Assignment-3/Tests/level-1/01-stmt-basic.ll
 ```
 
 We highly recommend you to use VSCode or PyCharm, please refer to [VSCode IDE for Python](Configure-Python-IDE-Environment#2-run-with-vscode) or [PyCharm IDE](Configure-Python-IDE-Environment#3-run-with-pycharm)

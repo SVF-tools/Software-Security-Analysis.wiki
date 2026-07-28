@@ -86,7 +86,7 @@ When working on different labs/assignments, change the `"program"` and `"args"` 
 | -------- | ------- | ------- |
 |  Assignment-1    | "${workspaceFolder}/Assignment-1/Python/test.py"      | "-icfg", "Assignment-1/Tests/testcases/icfg/test1.ll" <br> "-pta", "Assignment-1/Tests/testcases/pta/test1.ll" <br> "-taint", "Assignment-1/Tests/testcases/taint/test1.ll" |
 |  Assignment-2    | "${workspaceFolder}/Assignment-2/Python/test-sse.py"      | "Assignment-2/Tests/testcases/sse/test1.ll" |
-|  Assignment-3    | "${workspaceFolder}/Assignment-3/Python/test-ae.py"      | "Assignment-3/Tests/stmt.ll" <br> "Assignment-3/Tests/buf_overflow.ll" <br> "Assignment-3/Tests/null_deref.ll" |
+|  Assignment-3    | "${workspaceFolder}/Assignment-3/Python/test-ae.py"      | "Assignment-3/Tests/level-1/01-stmt-basic.ll" |
 
 # 3. Run with PyCharm
 
