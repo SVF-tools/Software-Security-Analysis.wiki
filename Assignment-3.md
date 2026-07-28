@@ -40,7 +40,7 @@ Make sure your IDE/debug configuration runs the `ass3` target. See
 
 ## 2. Assignment tasks
 
-Implement an abstract executor over interval and address-set domains.
+Implement an abstract executor over SVF's interval and address-set domains.
 The executor must analyse interprocedural control flow, model relevant
 external APIs, handle branches, loops and recursions, verify assertions, detect buffer overflows and null-pointer dereferences.
 
