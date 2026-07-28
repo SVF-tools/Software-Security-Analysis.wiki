@@ -52,7 +52,6 @@ external APIs, handle branches, loops and recursions, verify assertions, detect 
 
 **Features 1–4** form the general analysis engine, while **Features 5–6** are bug checkers built on top. These are only suggested requirements; **additional features may be needed for precise detection**. You are strongly encouraged to **create your own tests** and explore **other necessary features** to capture true positives and reduce false positives in real-world programs.
 
-
 The supplied `analyse()` method starts the analysis. You **must** complete these five driver entry points (feel free to **add your own methods/helpers** in the `AbstractExecution` class):
 
 | Entry point | Implementation |
@@ -62,6 +61,8 @@ The supplied `analyse()` method starts the analysis. You **must** complete these
 | `handleICFGNode` | Build the incoming state, execute statements/calls/checkers, and report whether the post-state changed. |
 | `handleICFGCycle` | Drive a loop or recursive SCC to a terminating fixpoint. |
 | `handleCallSite` | Dispatch stubs, external calls, and ordinary callees. |
+| `bufOverflowDetection` | Detect a buffer overflow on a particular ICFGNode |
+| `nullptrDerefDetection` | Detect a null deference on a particular ICFGNode |
 
 A typical design has `handleFunction` dispatch WTO components,
 `handleICFGNode` run Features 1, 2, 5, and 6, and `handleCallSite` run Feature 4.
@@ -72,16 +73,11 @@ handled.
 
 **What to implement**
 
-- Initialise global and allocated objects.
-- Dispatch each `SVFStmt` subtype and update the current node's `AEState`.
-- Model address, copy/cast, binary, comparison, load, store, GEP, phi,
-  call-parameter, return-parameter, and select statements.
-- Preserve null addresses and distinguish intervals from address sets.
-- Join values for phi-like statements only from relevant incoming sites.
+- Handle `AddrStmt`, `BinaryOPStmt`, `CmpStmt`, `LoadStmt`, `StoreStmt`, `CopyStmt`, `GepStmt`, `PhiStmt`, `CallPE`, `RetPE`, `SelectStmt`.
+- Initialise objects and also nullptr (`IRGraph::NullPtr`) as a null memory address (`AddressValue(NullMemAddr)`) and distinguish intervals from address sets.
 
-`handleGlobalNode` should replay global statements. `handleICFGNode` should
-run the statement dispatcher for each statement on the node. The supplied
-hook is `updateAbsState`.
+`handleGlobalNode` should handle global statements. `handleICFGNode` should
+run the statement dispatcher for each type of SVF statement on the node.
 
 **Starter and helper functions**
 
@@ -125,10 +121,6 @@ hook is `updateAbsState`.
   available.
 - Ensure phi operands are taken only from feasible incoming paths.
 
-The supplied hook is `mergeStatesFromPredecessors`. C++ receives an output
-`AbstractState&`; Python returns a feasibility flag and the merged raw state.
-Call it before executing the current node.
-
 **Starter and helper functions**
 
 - `node.getInEdges()` / `node->getInEdges()` and
@@ -155,7 +147,7 @@ Call it before executing the current node.
 
 **What to implement**
 
-- Walk singleton and cycle components in the WTO built by the harness.
+- Walk singleton and cycle components in the WTO built with the starter code harness.
 - Iterate a cycle until its head state stabilises.
 - Use precise iterations first, widening to guarantee termination, then
   narrowing to recover useful bounds.
@@ -193,14 +185,12 @@ Implement the traversal in `handleFunction` and the fixpoint in
   call sites.
 - Model value and memory effects for `memcpy`, `memmove`, `memset`, `strcpy`,
   `strncpy`, `strcat`, `strncat`, `strlen`, `wcslen`, `mem_insert`, and
-  `str_insert`.
+  `str_insert` (more if you would like to analyze large-sized programs).
 - Propagate call state to the appropriate return node without aliasing mutable
   Python trace entries.
 - Run the relevant checkers for external memory/string operations.
 - Handle unknown external effects conservatively.
 
-The supplied task hook is `updateStateOnExtCall`; call it from
-`handleCallSite`.
 
 **Starter and helper functions**
 
