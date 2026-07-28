@@ -151,7 +151,7 @@ Call it before executing the current node.
   [Python control-flow APIs](AE-Python-APIs#statement-and-icfg-queries) and
   [Python domains](AE-Python-APIs#abstract-domains).
 
-### 2.3 Feature 3: Cycle and recursion fixpoint
+### 2.3 Feature 3: Loop and recursion fixpoint
 
 **What to implement**
 
