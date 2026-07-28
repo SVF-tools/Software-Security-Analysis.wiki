@@ -53,7 +53,7 @@ external APIs, handle branches, loops and recursions, verify assertions, detect 
 Features 1–4 form the general analysis engine, while Features 5–6 are bug checkers built on top. These are only suggested requirements; **additional features may be needed for precise detection**. You are strongly encouraged to **create your own tests** and explore **other necessary features** to capture true positives and reduce false positives in real-world programs.
 
 
-The supplied `analyse()` method starts the analysis. You **must** complete these five driver entry points (feel free to add your own methods in the `AbstractExecution` class):
+The supplied `analyse()` method starts the analysis. You **must** complete these five driver entry points (feel free to **add your own methods/helpers** in the `AbstractExecution` class):
 
 | Entry point | Implementation |
 |---|---|
