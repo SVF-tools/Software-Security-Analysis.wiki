@@ -40,9 +40,9 @@ Make sure your IDE/debug configuration runs the `ass3` target. See
 
 ## 2. Assignment tasks
 
-Implement an abstract executor over SVF's interval and address-set domains.
+Implement an abstract executor over interval and address-set domains.
 The executor must analyse interprocedural control flow, model relevant
-external APIs, and detect buffer overflows and null-pointer dereferences.
+external APIs, handle branches, loops and recursions, verify assertions, detect buffer overflows and null-pointer dereferences.
 
 - **C++:** implement and submit `Assignment_3.h` and `Assignment_3.cpp`.
 - **Python:** implement and submit `Assignment_3.py`.
@@ -50,11 +50,10 @@ external APIs, and detect buffer overflows and null-pointer dereferences.
 - Treat `AEState`, `AEHelper`, `AEReporter`, the test drivers, and CMake files
   as supplied infrastructure.
 
-Tasks 1-4 form the general analysis engine. Tasks 5-6 are the two bug
-checkers built on top of that engine.
+Features 1–4 form the general analysis engine, while Features 5–6 are bug checkers built on top. **These are only suggested requirements; additional features may be needed for precise detection**. You are strongly encouraged to **create your own tests** and explore other necessary features for real-world programs.
 
-The supplied `analyse()` method starts the analysis. You must complete these
-five driver entry points:
+
+The supplied `analyse()` method starts the analysis. You must complete these five driver entry points (free feel to add your own methods in the `AbstractExecution` class):
 
 | Entry point | Responsibility |
 |---|---|
@@ -65,11 +64,11 @@ five driver entry points:
 | `handleCallSite` | Dispatch stubs, external calls, and ordinary callees. |
 
 A typical design has `handleFunction` dispatch WTO components,
-`handleICFGNode` run Tasks 1, 2, 5, and 6, and `handleCallSite` run Task 4.
+`handleICFGNode` run Features 1, 2, 5, and 6, and `handleCallSite` run Feature 4.
 Other decompositions are valid if every reachable node and checkpoint is
 handled.
 
-### 2.1 Task 1: Statement transfer functions
+### 2.1 Feature 1: Statement transfer functions
 
 **What to implement**
 
@@ -114,7 +113,7 @@ hook is `updateAbsState`.
   [Python statements](AE-Python-APIs#statement-and-icfg-queries), and
   [Python domains](AE-Python-APIs#abstract-domains).
 
-### 2.2 Task 2: Branch feasibility
+### 2.2 Feature 2: Branch feasibility
 
 **What to implement**
 
@@ -152,7 +151,7 @@ Call it before executing the current node.
   [Python control-flow APIs](AE-Python-APIs#statement-and-icfg-queries) and
   [Python domains](AE-Python-APIs#abstract-domains).
 
-### 2.3 Task 3: Cycle and recursion fixpoint
+### 2.3 Feature 3: Cycle and recursion fixpoint
 
 **What to implement**
 
@@ -185,7 +184,7 @@ Implement the traversal in `handleFunction` and the fixpoint in
   [Python state operations](AE-Python-APIs#aestate-quick-reference) and
   [Python WTO APIs](AE-Python-APIs#wto-calls-and-summaries).
 
-### 2.4 Task 4: External-API value summaries
+### 2.4 Feature 4: External-API value summaries
 
 **What to implement**
 
@@ -225,7 +224,7 @@ The supplied task hook is `updateStateOnExtCall`; call it from
   [Python calls and summaries](AE-Python-APIs#wto-calls-and-summaries) and
   [Python state ownership](AE-Python-APIs#state-ownership).
 
-### 2.5 Task 5: Buffer-overflow checker
+### 2.5 Feature 5: Buffer-overflow checker
 
 **What to implement**
 
@@ -259,7 +258,7 @@ nodes and from the external-call path where appropriate.
   methods. See
   [Python checker APIs](AE-Python-APIs#checker-metadata-and-reports).
 
-### 2.6 Task 6: Null-pointer-dereference checker
+### 2.6 Feature 6: Null-pointer-dereference checker
 
 **What to implement**
 
@@ -296,16 +295,16 @@ nodes and from the external-call path where appropriate.
 
 ## 3. How your work is assessed
 
-Assignment 3 is worth 100 points. Public examples are provided for
+Assignment 3 is worth 30 points. Public examples are provided for
 development, but they are not the complete marking suite. Additional hidden
 cases are used; their count, distribution, and per-case weights are not
 published.
 
 | Level | Points | What is assessed |
 |---|---:|---|
-| Level 1 | 30 | Individual abstract-execution features, including the six tasks above. |
-| Level 2 | 40 | End-to-end analysis of active real-program fixtures: target reporting, report precision, and successful completion. |
-| Level 3 | 30 | Large-program execution, target detection, and report precision. |
+| Level 1 | 10 | Individual abstract-execution features, including the six tasks above. |
+| Level 2 | 10 | End-to-end analysis of active real-program fixtures: target reporting, report precision, and successful completion. |
+| Level 3 | 10 | Large-program execution, target detection, and report precision. |
 
 - **Level 1:** small feature-focused public examples are under
   `Tests/level-1/`; marking also uses hidden examples.
