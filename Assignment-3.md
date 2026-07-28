@@ -168,9 +168,9 @@ Implement the traversal in `handleFunction` and the fixpoint in
 **Starter and helper functions**
 
 - C++: `initWTO`, `funcToWTO`, `ICFGSingletonWTO`, `ICFGCycleWTO`,
-  `Options::WidenDelay()`, and `ander->inSameCallGraphSCC`.
+  `Options::WidenDelay()`, `ander->getCallGraphSCC()` and `ander->inSameCallGraphSCC` (for call graph SCC operations and identifying function recursions).
 - Python: `initWto`, `func_to_wto`, `ICFGWTONode`, `ICFGWTOCycle`,
-  `self.widen_delay`, and `inSameCallGraphSCC`.
+  `self.widen_delay`, `getCallGraphSCC` and `inSameCallGraphSCC`.
 - `getAEState` and the pre/post traces hold cycle snapshots and results.
 
 **AE APIs**
