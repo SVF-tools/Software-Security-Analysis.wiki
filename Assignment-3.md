@@ -203,9 +203,32 @@ published.
 - **Level 3:** no public fixture is provided. Marking uses larger programs and
   also imposes a timeout.
 
-Every ground-truth call site (`svf_assert`, `svf_assert_eq`, and the
-`SAFE_*`/`UNSAFE_*` checkpoints) must be reached. The supplied
-`ensureAllAssertsValidated` check fails an analysis that skips one.
+Marking does **not** compare arbitrary text printed by your implementation.
+It uses the supplied harness and reporter:
+
+- `svf_assert` and `svf_assert_eq` inspect the abstract state at the call site.
+  Every assertion call must be reached and validated.
+- `SAFE_*` and `UNSAFE_*` calls are checker checkpoints. Your call-site
+  dispatch must invoke `handleCheckpointStubs` to record reachability and then
+  invoke the matching `bufOverflowDetection` or `nullptrDerefDetection`
+  checker. At an `UNSAFE_*` checkpoint the checker must create the matching
+  bug kind at that checkpoint's `ICFGNode`; at a `SAFE_*` checkpoint it must
+  not create that bug kind.
+- Bug checkers must use `reportBufOverflow(node)` and
+  `reportNullDeref(node)` with the actual unsafe `ICFGNode`. The supplied
+  reporter preserves the bug kind, node ID, source location, and diagnostic.
+  Printing a warning or directly modifying reporter internals is not a
+  substitute for these APIs.
+- Real-program marking matches the reporter's source locations against target
+  locations and measures additional reports as false positives. Successful
+  completion and the marking timeout are also assessed.
+
+Preserve the supplied `AEState`, `AEHelper`, `AEReporter`, drivers, and build
+files. Your implementation must maintain `preAbsTrace`/`postAbsTrace` in C++
+or `pre_abs_trace`/`post_abs_trace` in Python with `AEState` values, route the
+ground-truth stubs as described above, and use the supplied report APIs. The
+grader provides fresh copies of this infrastructure and builds them with your
+submitted `Assignment_3.cpp`/`.h` or `Assignment_3.py`.
 
 For the public case commands and expected results, see
 `Assignment-3/Tests/README.md` and `Assignment-3/Tests/GRADING.md` in the
