@@ -159,8 +159,8 @@ state.storeValue(store.getLHSVar(), state[store.getRHSVarID()])
 - `node.getInEdges()` and `edge.getSrcNode()` enumerate incoming states.
 - `pysvf.IntraCFGEdge` condition and successor-value queries identify the
   branch represented by an edge.
-- `isBranchFeasible` is inherited; override it in `Assignment3` if your
-  feasibility logic needs more precision.
+- Refine a cloned predecessor state according to the edge condition before
+  joining it. The organisation of that refinement is part of your solution.
 - `self.post_abs_trace` supplies predecessor post-states;
   `self.pre_abs_trace` holds function-entry input.
 
@@ -184,8 +184,10 @@ Clone and refine one predecessor state before joining it:
 ```python
 candidate = AEState(
     self.post_abs_trace[edge.getSrcNode()].raw.clone())
-if self.isBranchFeasible(edge, candidate.raw):
-    incoming.joinWith(candidate)
+condition = edge.getCondition()
+successor = edge.getSuccessorCondValue()
+# Refine candidate using condition and successor before joining it.
+incoming.joinWith(candidate)
 ```
 
 Comparison predicates are queried through `pysvf.CmpStmt.getPredicate()`.
