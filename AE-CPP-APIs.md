@@ -229,7 +229,10 @@ Important address constants and predicates include `IRGraph::NullPtr`,
 `AbstractState::isVirtualMemAddress(addr)`, and
 `AbstractState::getVirtualMemAddress(id)`.
 
-Minimal transfer patterns:
+#### Mini example
+
+Copy and load/store transfers can be expressed directly through the node's
+`AEState`:
 
 ```cpp
 const ICFGNode* node = stmt->getICFGNode();
@@ -270,13 +273,23 @@ state.storeValue(storePointer, state[store->getRHSVarID()]);
 | `AEState::joinWith(other)` | Join another incoming state in place. |
 | `IntervalValue::meet_with(value)` | Refine an interval by intersection. |
 
-Copy a predecessor before refining it, and check for an existing trace entry
-when a missing entry should not create a default state:
+#### Mini example
+
+Copy each predecessor before refining it, then join only feasible candidates:
 
 ```cpp
-if (postAbsTrace.count(pred) != 0) {
-    AEState candidate = postAbsTrace.at(pred);
-    // Refine candidate for this edge, then join it into the incoming state.
+AEState incoming;
+for (const ICFGEdge* edge : node->getInEdges()) {
+    auto it = postAbsTrace.find(edge->getSrcNode());
+    if (it == postAbsTrace.end())
+        continue;
+
+    AEState candidate = it->second;
+    const IntraCFGEdge* intra =
+        SVFUtil::dyn_cast<IntraCFGEdge>(edge);
+    if (intra == nullptr || intra->getCondition() == nullptr ||
+        isBranchFeasible(intra, candidate.raw()))
+        incoming.joinWith(candidate);
 }
 ```
 
@@ -305,6 +318,8 @@ used to compare, meet, and join refined values.
 | WTO traversal | `funcToWTO`, `ICFGWTO::getWTOComponents`, `ICFGSingletonWTO::getICFGNode`, `ICFGCycleWTO::head`, `ICFGCycleWTO::getWTOComponents` |
 | Fixpoint control | `Options::WidenDelay`, `AEState::widening`, `AEState::narrowing`, `equals`, `operator==` |
 | Recursion | `CallICFGNode::getCaller`, `ander->getCallGraphSCC()`, `ander->inSameCallGraphSCC(caller, callee)` |
+
+#### Mini example
 
 Widening and narrowing return raw `AbstractState` values. Assign the result
 back to an `AEState` when updating the trace:
@@ -339,6 +354,23 @@ families. Use `SVFUtil::isExtCall(function)` for ordinary external-call
 routing. When propagating a completed call, use `getRetICFGNode()` and
 `getActualRet()` to update the caller-side return value.
 
+#### Mini example
+
+An unmodelled external return can be conservatively set to top before the
+state is propagated to the return node:
+
+```cpp
+const FunObjVar* callee = call->getCalledFunction();
+if (callee != nullptr && SVFUtil::isExtCall(callee)) {
+    AEState summary = getAEState(call);
+    const RetICFGNode* ret = call->getRetICFGNode();
+    if (const ValVar* actualRet = ret->getActualRet())
+        summary.updateAbsValue(
+            actualRet, AbstractValue(IntervalValue::top()));
+    postAbsTrace[ret] = summary;
+}
+```
+
 ### Feature 5: Buffer-overflow checker
 
 #### Starter and helper functions
@@ -368,6 +400,35 @@ routing. When propagating a completed call, use `getRetICFGNode()` and
 byte offset. Use `getGepByteOffset()` and maintain any required offset across
 GEP chains explicitly.
 
+#### Mini example
+
+For a direct GEP from a constant-sized object, compare its byte-offset interval
+with the object size. A complete checker must additionally account for chained
+GEPs and external memory operations.
+
+```cpp
+AEState& state = getAEState(gep->getICFGNode());
+IntervalValue offset = state.getGepByteOffset(gep);
+NodeID basePointerId = gep->getRHSVarID();
+if (!state.inVarToAddrsTable(basePointerId))
+    return;
+
+for (u32_t addr : state[basePointerId].getAddrs()) {
+    if (AbstractState::isNullMem(addr) ||
+        AbstractState::isBlackHoleObjAddr(addr))
+        continue;
+
+    const BaseObjVar* base =
+        svfir->getBaseObject(state.getIDFromAddr(addr));
+    if (base != nullptr && !base->isBlackHoleObj() &&
+        base->isConstantByteSize() &&
+        (offset.lb().getIntNumeral() < 0 ||
+         offset.ub().getIntNumeral() >=
+             static_cast<s64_t>(base->getByteSizeOfObj())))
+        reportBufOverflow(gep->getICFGNode());
+}
+```
+
 ### Feature 6: Null-pointer-dereference checker
 
 #### Starter and helper functions
@@ -391,6 +452,28 @@ GEP chains explicitly.
 | `GepStmt::getRHSVar()` | Obtain the base pointer used by a GEP. |
 | `CallICFGNode::getArgument(index)` | Obtain pointer arguments used by an external operation. |
 | `reportNullDeref(node)` | Record a null-pointer-dereference finding. |
+
+#### Mini example
+
+For a load, inspect the abstract addresses represented by its pointer operand:
+
+```cpp
+if (const LoadStmt* load = SVFUtil::dyn_cast<LoadStmt>(stmt)) {
+    const ValVar* pointer =
+        SVFUtil::cast<ValVar>(load->getRHSVar());
+    AEState& state = getAEState(load->getICFGNode());
+    const AbstractValue& value = state.getAbsValue(pointer);
+    if (value.isAddr()) {
+        for (u32_t addr : value.getAddrs()) {
+            if (AbstractState::isNullMem(addr) ||
+                state.isFreedMem(addr)) {
+                reportNullDeref(load->getICFGNode());
+                break;
+            }
+        }
+    }
+}
+```
 
 The helper names added privately by a complete solution are implementation
 choices, not required APIs. Students may organise these features differently

@@ -137,7 +137,10 @@ The Python binding uses `getResId()` and `getOpVarId()`, not the C++
 | `pysvf.AddressValue` | constructors, `insert()`, `hasIntersect()` |
 | `pysvf.AbstractState` | `clone()`, `joinWith()`, `widening()`, `narrowing()`, equality, `load()`, `store()`, `clear()` |
 
-Minimal transfer patterns:
+#### Mini example
+
+Copy and load/store transfers can be expressed directly through the node's
+`AEState`:
 
 ```python
 state = self.getAEState(stmt.getICFGNode())
@@ -175,12 +178,22 @@ state.storeValue(store.getLHSVar(), state[store.getRHSVarID()])
 | `state.joinWith(other)` | Join an `AEState` or raw state in place. |
 | `interval.meet_with(value)` | Refine an interval by intersection. |
 
-Do not alias a predecessor trace entry when it will be refined:
+#### Mini example
+
+Clone each predecessor before refining it, then join only feasible candidates:
 
 ```python
-predecessor = self.post_abs_trace[pred]
-candidate = AEState(predecessor.raw.clone())
-candidate.joinWith(other)
+incoming = AEState()
+for edge in node.getInEdges():
+    pred = edge.getSrcNode()
+    if pred not in self.post_abs_trace:
+        continue
+
+    candidate = AEState(self.post_abs_trace[pred].raw.clone())
+    if (not isinstance(edge, pysvf.IntraCFGEdge) or
+            edge.getCondition() is None or
+            self.isBranchFeasible(edge, candidate.raw)):
+        incoming.joinWith(candidate)
 ```
 
 Comparison predicates are queried through `pysvf.CmpStmt.getPredicate()`.
@@ -207,6 +220,8 @@ meet, and join refined values.
 | WTO traversal | `self.func_to_wto[fun.getId()]`, `wto.components`, `ICFGWTONode.node/getICFGNode()`, `ICFGWTOCycle.head`, `ICFGWTOCycle.components` |
 | Fixpoint control | `self.widen_delay`, `AEState.widening()`, `AEState.narrowing()`, state equality |
 | Recursion | `call.getCaller()`, `getCallGraphSCC`, `self.inSameCallGraphSCC(caller, callee)` |
+
+#### Mini example
 
 `AEState.widening()` and `narrowing()` return raw
 `pysvf.AbstractState` values. Wrap them before storing them in a trace:
@@ -250,6 +265,24 @@ For external memory and string summaries, `self.buf_overflow_helper` is an
 Use `_storePostState` when propagating a state to a return node so the new
 trace entry does not alias a mutable source entry.
 
+#### Mini example
+
+An unmodelled external return can be conservatively set to top before the
+state is propagated to the return node:
+
+```python
+callee = call.getCalledFunction()
+if callee is not None and pysvf.isExtCall(callee):
+    summary = AEState(self.getAEState(call).raw.clone())
+    ret_node = call.getRetICFGNode()
+    actual_ret = ret_node.getActualRet()
+    if actual_ret is not None:
+        summary.updateAbsValue(
+            actual_ret,
+            pysvf.AbstractValue(pysvf.IntervalValue.top()))
+    self._storePostState(ret_node, summary)
+```
+
 ### Feature 5: Buffer-overflow checker
 
 #### Starter and helper functions
@@ -281,6 +314,32 @@ trace entry does not alias a mutable source entry.
 byte offset. Use `state.getGepByteOffset(gep)` and maintain any required
 offset across GEP chains explicitly.
 
+#### Mini example
+
+For a direct GEP from a constant-sized object, compare its byte-offset interval
+with the object size. A complete checker must additionally account for chained
+GEPs and external memory operations.
+
+```python
+state = self.getAEState(gep.getICFGNode())
+offset = state.getGepByteOffset(gep)
+base_pointer_id = gep.getRHSVarID()
+if not state.inVarToAddrsTable(base_pointer_id):
+    return
+
+for addr in state[base_pointer_id].getAddrs():
+    if (pysvf.AbstractState.isNullMem(addr) or
+            pysvf.AbstractState.isBlackHoleObjAddr(addr)):
+        continue
+
+    base = self.svfir.getBaseObject(state.getIDFromAddr(addr))
+    if (base is not None and not base.isBlackHoleObj() and
+            base.isConstantByteSize() and
+            (int(offset.lb()) < 0 or
+             int(offset.ub()) >= base.getByteSizeOfObj())):
+        self.reportBufOverflow(gep.getICFGNode())
+```
+
 ### Feature 6: Null-pointer-dereference checker
 
 #### Starter and helper functions
@@ -306,6 +365,23 @@ offset across GEP chains explicitly.
 | `gep.getRHSVar()` | Obtain the base pointer used by a GEP. |
 | `call.getArgument(index)` | Obtain pointer arguments used by an external operation. |
 | `self.reportNullDeref(node)` | Record a null-pointer-dereference finding. |
+
+#### Mini example
+
+For a load, inspect the abstract addresses represented by its pointer operand:
+
+```python
+if isinstance(stmt, pysvf.LoadStmt):
+    pointer = stmt.getRHSVar()
+    state = self.getAEState(stmt.getICFGNode())
+    value = state.getAbsValue(pointer)
+    if value.isAddr():
+        for addr in value.getAddrs():
+            if (pysvf.AbstractState.isNullMem(addr) or
+                    state.isFreedMem(addr)):
+                self.reportNullDeref(stmt.getICFGNode())
+                break
+```
 
 The solution's private helper names are examples of decomposition, not
 required APIs. Students may organise these features differently or implement
