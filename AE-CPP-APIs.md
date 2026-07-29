@@ -282,7 +282,11 @@ AEState candidate = postAbsTrace.at(edge->getSrcNode());
 const IntraCFGEdge* intra = SVFUtil::cast<IntraCFGEdge>(edge);
 const SVFVar* condition = intra->getCondition();
 s64_t successor = intra->getSuccessorCondValue();
-// Refine candidate using condition and successor before joining it.
+// Intersect the condition or comparison-operand values in candidate with the
+// constraint represented by successor, then write each refined value back,
+// for example: candidate[refinedVarId] = AbstractValue(refinedInterval).
+// If a required meet is bottom, this edge is infeasible and candidate must
+// not be joined. The line below represents the feasible, non-bottom case.
 incoming.joinWith(candidate);
 ```
 

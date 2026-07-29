@@ -186,7 +186,12 @@ candidate = AEState(
     self.post_abs_trace[edge.getSrcNode()].raw.clone())
 condition = edge.getCondition()
 successor = edge.getSuccessorCondValue()
-# Refine candidate using condition and successor before joining it.
+# Intersect the condition or comparison-operand values in candidate with the
+# constraint represented by successor, then write each refined value back,
+# for example:
+# candidate[refined_var_id] = pysvf.AbstractValue(refined_interval)
+# If a required meet is bottom, this edge is infeasible and candidate must
+# not be joined. The line below represents the feasible, non-bottom case.
 incoming.joinWith(candidate)
 ```
 
