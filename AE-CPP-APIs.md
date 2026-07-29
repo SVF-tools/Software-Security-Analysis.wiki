@@ -255,7 +255,8 @@ state.storeValue(storePointer, state[store->getRHSVarID()]);
 - `node->getInEdges()` and `edge->getSrcNode()` enumerate incoming states.
 - `IntraCFGEdge` condition and successor-value queries identify the branch
   represented by an edge.
-- You may define a feature-local `isBranchFeasible` helper.
+- Refine a copied predecessor state according to the edge condition before
+  joining it. The organisation of that refinement is part of your solution.
 - `postAbsTrace` supplies predecessor post-states; `preAbsTrace` holds
   function-entry input.
 
@@ -279,8 +280,10 @@ Copy and refine one predecessor state before joining it:
 ```cpp
 AEState candidate = postAbsTrace.at(edge->getSrcNode());
 const IntraCFGEdge* intra = SVFUtil::cast<IntraCFGEdge>(edge);
-if (isBranchFeasible(intra, candidate.raw()))
-    incoming.joinWith(candidate);
+const SVFVar* condition = intra->getCondition();
+s64_t successor = intra->getSuccessorCondValue();
+// Refine candidate using condition and successor before joining it.
+incoming.joinWith(candidate);
 ```
 
 Comparison predicates are queried through `CmpStmt::getPredicate()`. The
