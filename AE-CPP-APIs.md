@@ -237,8 +237,7 @@ Copy and load/store transfers can be expressed directly through the node's
 ```cpp
 const ICFGNode* node = stmt->getICFGNode();
 AEState& state = getAEState(node);
-if (state.inVarToValTable(rhsId))
-    state[lhsId] = state[rhsId];
+state[lhsId] = state[rhsId];
 ```
 
 ```cpp
@@ -275,22 +274,13 @@ state.storeValue(storePointer, state[store->getRHSVarID()]);
 
 #### Mini example
 
-Copy each predecessor before refining it, then join only feasible candidates:
+Copy and refine one predecessor state before joining it:
 
 ```cpp
-AEState incoming;
-for (const ICFGEdge* edge : node->getInEdges()) {
-    auto it = postAbsTrace.find(edge->getSrcNode());
-    if (it == postAbsTrace.end())
-        continue;
-
-    AEState candidate = it->second;
-    const IntraCFGEdge* intra =
-        SVFUtil::dyn_cast<IntraCFGEdge>(edge);
-    if (intra == nullptr || intra->getCondition() == nullptr ||
-        isBranchFeasible(intra, candidate.raw()))
-        incoming.joinWith(candidate);
-}
+AEState candidate = postAbsTrace.at(edge->getSrcNode());
+const IntraCFGEdge* intra = SVFUtil::cast<IntraCFGEdge>(edge);
+if (isBranchFeasible(intra, candidate.raw()))
+    incoming.joinWith(candidate);
 ```
 
 Comparison predicates are queried through `CmpStmt::getPredicate()`. The
@@ -356,19 +346,15 @@ routing. When propagating a completed call, use `getRetICFGNode()` and
 
 #### Mini example
 
-An unmodelled external return can be conservatively set to top before the
-state is propagated to the return node:
+For an external call with a return value, a summary can set that value to top
+and propagate the state to the return node:
 
 ```cpp
-const FunObjVar* callee = call->getCalledFunction();
-if (callee != nullptr && SVFUtil::isExtCall(callee)) {
-    AEState summary = getAEState(call);
-    const RetICFGNode* ret = call->getRetICFGNode();
-    if (const ValVar* actualRet = ret->getActualRet())
-        summary.updateAbsValue(
-            actualRet, AbstractValue(IntervalValue::top()));
-    postAbsTrace[ret] = summary;
-}
+AEState summary = getAEState(call);
+const RetICFGNode* ret = call->getRetICFGNode();
+summary.updateAbsValue(
+    ret->getActualRet(), AbstractValue(IntervalValue::top()));
+postAbsTrace[ret] = summary;
 ```
 
 ### Feature 5: Buffer-overflow checker
@@ -402,31 +388,18 @@ GEP chains explicitly.
 
 #### Mini example
 
-For a direct GEP from a constant-sized object, compare its byte-offset interval
+Given a resolved base-object ID, compare a direct GEP's byte-offset interval
 with the object size. A complete checker must additionally account for chained
 GEPs and external memory operations.
 
 ```cpp
 AEState& state = getAEState(gep->getICFGNode());
 IntervalValue offset = state.getGepByteOffset(gep);
-NodeID basePointerId = gep->getRHSVarID();
-if (!state.inVarToAddrsTable(basePointerId))
-    return;
-
-for (u32_t addr : state[basePointerId].getAddrs()) {
-    if (AbstractState::isNullMem(addr) ||
-        AbstractState::isBlackHoleObjAddr(addr))
-        continue;
-
-    const BaseObjVar* base =
-        svfir->getBaseObject(state.getIDFromAddr(addr));
-    if (base != nullptr && !base->isBlackHoleObj() &&
-        base->isConstantByteSize() &&
-        (offset.lb().getIntNumeral() < 0 ||
-         offset.ub().getIntNumeral() >=
-             static_cast<s64_t>(base->getByteSizeOfObj())))
-        reportBufOverflow(gep->getICFGNode());
-}
+const BaseObjVar* base = svfir->getBaseObject(objectId);
+u32_t size = base->getByteSizeOfObj();
+if (offset.lb().getIntNumeral() < 0 ||
+    offset.ub().getIntNumeral() >= static_cast<s64_t>(size))
+    reportBufOverflow(gep->getICFGNode());
 ```
 
 ### Feature 6: Null-pointer-dereference checker
@@ -458,20 +431,13 @@ for (u32_t addr : state[basePointerId].getAddrs()) {
 For a load, inspect the abstract addresses represented by its pointer operand:
 
 ```cpp
-if (const LoadStmt* load = SVFUtil::dyn_cast<LoadStmt>(stmt)) {
-    const ValVar* pointer =
-        SVFUtil::cast<ValVar>(load->getRHSVar());
-    AEState& state = getAEState(load->getICFGNode());
-    const AbstractValue& value = state.getAbsValue(pointer);
-    if (value.isAddr()) {
-        for (u32_t addr : value.getAddrs()) {
-            if (AbstractState::isNullMem(addr) ||
-                state.isFreedMem(addr)) {
-                reportNullDeref(load->getICFGNode());
-                break;
-            }
-        }
-    }
+const ValVar* pointer = SVFUtil::cast<ValVar>(load->getRHSVar());
+AEState& state = getAEState(load->getICFGNode());
+const AbstractValue& value = state.getAbsValue(pointer);
+if (value.isAddr()) {
+    for (u32_t addr : value.getAddrs())
+        if (AbstractState::isNullMem(addr) || state.isFreedMem(addr))
+            reportNullDeref(load->getICFGNode());
 }
 ```
 

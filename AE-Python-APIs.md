@@ -144,8 +144,7 @@ Copy and load/store transfers can be expressed directly through the node's
 
 ```python
 state = self.getAEState(stmt.getICFGNode())
-if state.inVarToValTable(rhs_id):
-    state[lhs_id] = state[rhs_id]
+state[lhs_id] = state[rhs_id]
 ```
 
 ```python
@@ -180,20 +179,13 @@ state.storeValue(store.getLHSVar(), state[store.getRHSVarID()])
 
 #### Mini example
 
-Clone each predecessor before refining it, then join only feasible candidates:
+Clone and refine one predecessor state before joining it:
 
 ```python
-incoming = AEState()
-for edge in node.getInEdges():
-    pred = edge.getSrcNode()
-    if pred not in self.post_abs_trace:
-        continue
-
-    candidate = AEState(self.post_abs_trace[pred].raw.clone())
-    if (not isinstance(edge, pysvf.IntraCFGEdge) or
-            edge.getCondition() is None or
-            self.isBranchFeasible(edge, candidate.raw)):
-        incoming.joinWith(candidate)
+candidate = AEState(
+    self.post_abs_trace[edge.getSrcNode()].raw.clone())
+if self.isBranchFeasible(edge, candidate.raw):
+    incoming.joinWith(candidate)
 ```
 
 Comparison predicates are queried through `pysvf.CmpStmt.getPredicate()`.
@@ -267,20 +259,16 @@ trace entry does not alias a mutable source entry.
 
 #### Mini example
 
-An unmodelled external return can be conservatively set to top before the
-state is propagated to the return node:
+For an external call with a return value, a summary can set that value to top
+and propagate the state to the return node:
 
 ```python
-callee = call.getCalledFunction()
-if callee is not None and pysvf.isExtCall(callee):
-    summary = AEState(self.getAEState(call).raw.clone())
-    ret_node = call.getRetICFGNode()
-    actual_ret = ret_node.getActualRet()
-    if actual_ret is not None:
-        summary.updateAbsValue(
-            actual_ret,
-            pysvf.AbstractValue(pysvf.IntervalValue.top()))
-    self._storePostState(ret_node, summary)
+summary = AEState(self.getAEState(call).raw.clone())
+ret_node = call.getRetICFGNode()
+summary.updateAbsValue(
+    ret_node.getActualRet(),
+    pysvf.AbstractValue(pysvf.IntervalValue.top()))
+self._storePostState(ret_node, summary)
 ```
 
 ### Feature 5: Buffer-overflow checker
@@ -316,28 +304,17 @@ offset across GEP chains explicitly.
 
 #### Mini example
 
-For a direct GEP from a constant-sized object, compare its byte-offset interval
+Given a resolved base-object ID, compare a direct GEP's byte-offset interval
 with the object size. A complete checker must additionally account for chained
 GEPs and external memory operations.
 
 ```python
 state = self.getAEState(gep.getICFGNode())
 offset = state.getGepByteOffset(gep)
-base_pointer_id = gep.getRHSVarID()
-if not state.inVarToAddrsTable(base_pointer_id):
-    return
-
-for addr in state[base_pointer_id].getAddrs():
-    if (pysvf.AbstractState.isNullMem(addr) or
-            pysvf.AbstractState.isBlackHoleObjAddr(addr)):
-        continue
-
-    base = self.svfir.getBaseObject(state.getIDFromAddr(addr))
-    if (base is not None and not base.isBlackHoleObj() and
-            base.isConstantByteSize() and
-            (int(offset.lb()) < 0 or
-             int(offset.ub()) >= base.getByteSizeOfObj())):
-        self.reportBufOverflow(gep.getICFGNode())
+base = self.svfir.getBaseObject(object_id)
+size = base.getByteSizeOfObj()
+if int(offset.lb()) < 0 or int(offset.ub()) >= size:
+    self.reportBufOverflow(gep.getICFGNode())
 ```
 
 ### Feature 6: Null-pointer-dereference checker
@@ -371,16 +348,13 @@ for addr in state[base_pointer_id].getAddrs():
 For a load, inspect the abstract addresses represented by its pointer operand:
 
 ```python
-if isinstance(stmt, pysvf.LoadStmt):
-    pointer = stmt.getRHSVar()
-    state = self.getAEState(stmt.getICFGNode())
-    value = state.getAbsValue(pointer)
-    if value.isAddr():
-        for addr in value.getAddrs():
-            if (pysvf.AbstractState.isNullMem(addr) or
-                    state.isFreedMem(addr)):
-                self.reportNullDeref(stmt.getICFGNode())
-                break
+pointer = load.getRHSVar()
+state = self.getAEState(load.getICFGNode())
+value = state.getAbsValue(pointer)
+if value.isAddr():
+    for addr in value.getAddrs():
+        if pysvf.AbstractState.isNullMem(addr) or state.isFreedMem(addr):
+            self.reportNullDeref(load.getICFGNode())
 ```
 
 The solution's private helper names are examples of decomposition, not
