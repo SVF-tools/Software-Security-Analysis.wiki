@@ -206,7 +206,7 @@ for that testcase.
 false positive will result in you losing **20%** of the mark for that testcase, up to a final mark of 0.
 
 - For testcases in Level 3, we set a **threshold** of false positives - you are allowed up to 5 false positives
-with no deductions in mark. Any false positives beyond the threshold will incur the same 20% penalty.
+with no deductions in mark. Each false positive beyond the threshold will incur a 10% penalty.
 
 #### Dry run
 - **Level 1:** We provide several small, feature-focused public examples are provided under
