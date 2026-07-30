@@ -212,9 +212,8 @@ with no deductions in mark. Any false positives beyond the threshold will incur 
 - **Level 1:** We provide several small, feature-focused public examples are provided under
   `Tests/level-1/`; we have internal examples to cover the basic six features.
 - **Level 2:** We provide one active `curl` fixture under `Tests/level-2/`.
-  Marking also includes additional programs and imposes a timeout.
-- **Level 3:** No public test is provided. Marking uses larger programs and
-  also imposes a timeout.
+  Marking also includes additional programs.
+- **Level 3:** No public test is provided. Marking uses larger programs.
 
 ### 3.2 Marking harness and implementation requirements
 
@@ -235,8 +234,10 @@ Instead, it uses the supplied harness and reporter:
   Printing a warning or directly modifying reporter internals is not a
   substitute for using these APIs.
 - Real-program marking matches the reporter's source locations against target
-  locations and counts additional reports as false positives. Successful
-  completion within the marking timeout is also assessed.
+  locations and counts additional reports as false positives.
+- We set a timeout. That is to say, performance does matter. This should be of no
+  concern for level 1 (hitting the timeout would indicate an infinite loop, for
+  example) but may matter for larger tests. The timeout is generous.
 
 Preserve the supplied `AEState`, `AEHelper`, `AEReporter`, drivers, and build
 files. Your implementation must:
