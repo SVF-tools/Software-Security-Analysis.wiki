@@ -236,9 +236,9 @@ Instead, it uses the supplied harness and reporter:
   not create that bug kind.
 - Bug checkers must use `reportBufOverflow(node)` and
   `reportNullDeref(node)` with the actual unsafe `ICFGNode`. The supplied
-  reporter preserves the bug kind, node ID, source location, and diagnostic.
-  Printing a warning or directly modifying reporter internals is not a
-  substitute for using these APIs.
+  helper routes each call to the matching bug kind; calling the appropriate
+  function is all your checker needs to report the bug. The supplied reporter
+  preserves the bug kind, node ID, source location, and diagnostic.
 - Real-program marking matches the reporter's source locations against target
   locations and counts additional reports as false positives.
 
