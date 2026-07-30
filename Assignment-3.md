@@ -189,7 +189,7 @@ Assignment 3 is worth 30 points. Public examples are provided for development,
 but they are not the complete marking suite. Additional hidden cases are used;
 their count, distribution, and per-case weights are not published.
 
-### 3.1 Marking levels and test cases
+### 3.1 Marking and internal levels of test cases
 
 | Level | Points | What is assessed |
 |---|---:|---|
@@ -197,11 +197,12 @@ their count, distribution, and per-case weights are not published.
 | Level 2 | 10 | End-to-end analysis of active real-program fixtures: target reporting, report precision, and successful completion. |
 | Level 3 | 10 | Large-program execution, target detection, and report precision. |
 
-- **Level 1:** Small, feature-focused public examples are provided under
-  `Tests/level-1/`; marking also uses hidden examples.
-- **Level 2:** One active `curl` fixture is provided under `Tests/level-2/`.
-  Marking also includes additional fixtures and imposes a timeout.
-- **Level 3:** No public fixture is provided. Marking uses larger programs and
+#### Dry run
+- **Level 1:** We provide several small, feature-focused public examples are provided under
+  `Tests/level-1/`; we have internal examples to cover the basic six features.
+- **Level 2:** We provide one active `curl` fixture under `Tests/level-2/`.
+  Marking also includes additional programs and imposes a timeout.
+- **Level 3:** No public test is provided. Marking uses larger programs and
   also imposes a timeout.
 
 ### 3.2 Marking harness and implementation requirements
