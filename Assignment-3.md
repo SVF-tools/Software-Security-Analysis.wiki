@@ -216,6 +216,11 @@ a final mark of 0 for that testcase.
   Marking also includes additional programs.
 - **Level 3:** No public test is provided. Marking uses larger programs.
 
+#### Timeout
+We set a timeout. That is to say, performance does matter. This should be of no
+concern for level 1 (hitting the timeout would indicate an infinite loop, for
+example) but may matter for larger tests. The timeout is generous.
+
 ### 3.2 Marking harness and implementation requirements
 
 Marking does **not** compare arbitrary text printed by your implementation.
@@ -236,9 +241,6 @@ Instead, it uses the supplied harness and reporter:
   substitute for using these APIs.
 - Real-program marking matches the reporter's source locations against target
   locations and counts additional reports as false positives.
-- We set a timeout. That is to say, performance does matter. This should be of no
-  concern for level 1 (hitting the timeout would indicate an infinite loop, for
-  example) but may matter for larger tests. The timeout is generous.
 
 Preserve the supplied `AEState`, `AEHelper`, `AEReporter`, drivers, and build
 files. Your implementation must:
