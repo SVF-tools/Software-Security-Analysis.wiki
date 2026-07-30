@@ -197,6 +197,17 @@ their count, distribution, and per-case weights are not published.
 | Level 2 | 10 | End-to-end analysis of active real-program fixtures: target reporting, report precision, and successful completion. |
 | Level 3 | 10 | Large-program execution, target detection, and report precision. |
 
+#### Marking with true positives and false positives 
+- For testcases in Level 1, you must correctly identify the bug in the program (the **true positive**),
+and that bug only. If your program detects anything else (**false positives**), then you will get 0
+for that testcase.
+
+- For testcases in Level 2, false positives no longer immediately cause you to get a 0. Instead, each
+false positive will result in you losing **20%** of the mark for that testcase, up to a final mark of 0.
+
+- For testcases in Level 3, we set a **threshold** of false positives - you are allowed up to 5 false positives
+with no deductions in mark. Any false positives beyond the threshold will incur the same 20% penalty.
+
 #### Dry run
 - **Level 1:** We provide several small, feature-focused public examples are provided under
   `Tests/level-1/`; we have internal examples to cover the basic six features.
