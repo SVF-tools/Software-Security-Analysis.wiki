@@ -33,6 +33,11 @@ cd "$HOME/Software-Security-Analysis"
 git pull
 ```
 
+if you use pysvf, update pysvf
+```bash
+pip install -U pysvf
+```
+
 Make sure your IDE/debug configuration runs the `ass3` target. See
 [Configure IDE](Configure-IDE) for setup details.
 
