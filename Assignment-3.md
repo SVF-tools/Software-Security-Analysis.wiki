@@ -74,6 +74,7 @@ handled.
 **What to implement**
 
 - Handle `AddrStmt`, `BinaryOPStmt`, `CmpStmt`, `LoadStmt`, `StoreStmt`, `CopyStmt`, `GepStmt`, `PhiStmt`, `CallPE`, `RetPE`, `SelectStmt`.
+  - In Assignment 3, you are now expected to handle *all* `BinaryOp`, not just a subset as in Assignment 2. `IntervalValue` allows you to pass floats, which get converted internally to `BoundedInt`.
 - Initialise objects and also nullptr (`IRGraph::NullPtr`) as a null memory address (`AddressValue(NullMemAddr)`) and distinguish intervals from address sets.
 
 `handleGlobalNode` should handle global statements. `handleICFGNode` should
@@ -203,7 +204,7 @@ and that bug only. If your program detects anything else (**false positives**), 
 for that testcase.
 
 - For testcases in Level 2, false positives no longer immediately cause you to get a 0. Instead, each
-false positive will result in you losing **20%** of the mark for that testcase, up to a final mark of 0 for that testcase.
+false positive will incur a **20%** penalty of the mark for that testcase, up to a final mark of 0 for that testcase.
 
 - For testcases in Level 3, we set a **threshold** of false positives - you are allowed up to 5 false positives
 with no deductions in mark. Each false positive beyond the threshold will incur a 10% penalty for that testcase, up to
@@ -211,15 +212,15 @@ a final mark of 0 for that testcase.
 
 #### Dry run
 - **Level 1:** We provide several small, feature-focused public examples are provided under
-  `Tests/level-1/`; we have internal examples to cover the basic six features.
-- **Level 2:** We provide one active `curl` fixture under `Tests/level-2/`.
-  Marking also includes additional programs.
+  `Tests/level-1/`. Marking also includes examples that cover the 6 features in the spec.
+- **Level 2:** We provide one example that uses the external library `curl` under `Tests/level-2/`.
+  Marking also includes additional, medium-sized programs.
 - **Level 3:** No public test is provided. Marking uses larger programs.
 
 #### Timeout
 We set a timeout. That is to say, performance does matter. This should be of no
 concern for level 1 (hitting the timeout would indicate an infinite loop, for
-example) but may matter for larger tests. The timeout is generous.
+example), but may matter for larger tests. The timeout is generous.
 
 ### 3.2 Marking harness and implementation requirements
 
