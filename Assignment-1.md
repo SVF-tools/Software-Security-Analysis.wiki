@@ -46,13 +46,19 @@ For Python examples, we use **PyCharm** as the example IDE. For configuration de
 
 
 ## 1. Get the latest Assignment-1 code template
-#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
+Before coding, update your local repository:
 
-If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporary branch and type `git pull ` again. If you want to retrieve your code, type `git stash pop`.
+```bash
+cd "$HOME/Software-Security-Analysis"
+git pull
+```
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
+if you use pysvf, update pysvf
+```bash
+pip install pysvf -U  # or: pip install -U pysvf --force-reinstall
+```
 
-#### If you are working in Python, please remember to update pysvf via `pip install pysvf -U` or install it [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
+If you are working in Python, please refer to the installation of pysvf [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
 
 ## 2. Assignment 1 coding task
 
