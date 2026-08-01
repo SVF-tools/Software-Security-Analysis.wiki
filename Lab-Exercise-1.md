@@ -17,6 +17,7 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
+If you are working in Python, please refer to SVF's python binding pysvf [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#pysvf-python-bindings-for-svf)
 
 ## 2. Lab-Exercise-1 coding task
 
