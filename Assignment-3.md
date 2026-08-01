@@ -35,7 +35,7 @@ git pull
 
 if you use pysvf, update pysvf
 ```bash
-pip install -U pysvf --force-reinstall
+pip install pysvf -U  # or: pip install -U pysvf --force-reinstall
 ```
 
 Make sure your IDE/debug configuration runs the `ass3` target. See
