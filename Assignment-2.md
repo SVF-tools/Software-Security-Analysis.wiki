@@ -25,14 +25,19 @@
             `-- test3.ll
 ```
 
-## 1. Get the latest assignment-2 code template
-#### * Before coding, please type `cd $HOME/Software-Security-Analysis` and `git pull` in your terminal to make sure you always have the latest version of the code template before each assignment.
+## 1. Get the latest code template
 
-If `git pull` fails due to the conflict with your local changes, type `git stash` to store your current code in a temporal branch and type `git pull ` again. If you want to retrieve your code back, type `git stash pop`.
+Before coding, update your local repository:
 
-[[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
+```bash
+cd "$HOME/Software-Security-Analysis"
+git pull
+```
 
-#### If you are working in Python, please remember to update pysvf via `pip install pysvf -U` or install it [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
+if you use pysvf, update pysvf
+```bash
+pip install -U pysvf
+```
 
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
