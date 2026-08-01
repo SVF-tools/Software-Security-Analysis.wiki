@@ -52,6 +52,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
+#### If you are working in Python, please remember to update pysvf via `pip install pysvf -U` or install it [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
+
 ## 2. Assignment 1 coding task
 
 #### - Implement the following methods of class `ICFGTraversal` and `AndersenPTA` in [`Assignment_1.cpp`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/CPP/Assignment_1.cpp) (or [`Assignment_1.py`](https://github.com/SVF-tools/Software-Security-Analysis/blob/main/Assignment-1/Python/Assignment_1.py)) by using some SVF APIs[`For C++`](SVF-CPP-API) (or [`For Python`](Pysvf-API))
