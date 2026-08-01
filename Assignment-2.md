@@ -36,7 +36,7 @@ git pull
 
 if you use pysvf, update pysvf
 ```bash
-pip install -U pysvf
+pip install -U pysvf --force-reinstall
 ```
 
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
