@@ -32,6 +32,8 @@ If `git pull` fails due to the conflict with your local changes, type `git stash
 
 [[https://github.com/SVF-tools/Software-Security-Analysis/blob/slides/images/GitPull.png|width=600px]]
 
+#### If you are working in Python, please remember to update pysvf via `pip install pysvf -U` or install it [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
+
 Make sure to [switch your program to `ass2`](Installation-of-Docker,-VSCode-and-its-extensions#21-switching-programs) before coding.
 
 ## 2. Assignment 2 task
