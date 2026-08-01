@@ -58,7 +58,7 @@ if you use pysvf, update pysvf
 pip install pysvf -U  # or: pip install -U pysvf --force-reinstall
 ```
 
-If you are working in Python, please refer to the installation of pysvf [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#22-installation-command)
+If you are working in Python, please refer to SVF's python binding pysvf [here](https://github.com/SVF-tools/SVF-Python/wiki/Install-Pysvf-from-Pypi#pysvf-python-bindings-for-svf)
 
 ## 2. Assignment 1 coding task
 
