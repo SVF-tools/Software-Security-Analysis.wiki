@@ -210,10 +210,11 @@ for that testcase.
 
 - For testcases in Level 2, false positives no longer immediately cause you to get a 0. Instead, each
 false positive will incur a **20%** penalty of the mark for that testcase, up to a final mark of 0 for that testcase.
+As before, you must identify the true positive.
 
 - For testcases in Level 3, we set a **threshold** of false positives - you are allowed up to 5 false positives
 with no deductions in mark. Each false positive beyond the threshold will incur a 10% penalty for that testcase, up to
-a final mark of 0 for that testcase.
+a final mark of 0 for that testcase. As before, you must identify the true positive.
 
 #### Dry run
 - **Level 1:** We provide several small, feature-focused public examples are provided under
