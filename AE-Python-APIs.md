@@ -71,10 +71,6 @@ same clone-and-wrap operation.
 - `self.getAEState(node)` obtains the current node's post-state.
 - Call value, memory, GEP, and allocation operations on an `AEState`, for
   example `state.loadValue(pointer)` and `state.getGepElementIndex(gep)`.
-- Inherited starting helpers include `initObjVar`, `updateStateOnAddr`,
-  `updateStateOnCmp`, `updateStateOnCall`, `updateStateOnRet`, and
-  `updateStateOnSelect`. You may reuse or override them in `Assignment3`; you
-  remain responsible for complete dispatch and transfer behaviour.
 
 Use `isinstance(obj, pysvf.TypeName)` to test statement and node subtypes.
 
