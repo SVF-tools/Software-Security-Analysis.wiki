@@ -1,6 +1,6 @@
 # AE API
 
-## CPP Implementation (Recommended)
+## CPP Implementation 
 
 Please refer to [AE CPP API](AE-CPP-APIs)
 
